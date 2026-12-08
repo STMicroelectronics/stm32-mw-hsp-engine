@@ -1,9 +1,9 @@
 /**
   ******************************************************************************
   * @file    hsp_memcpy.c
-  * @author  MCD Application Team
   * @brief   This file implements the optimized memcpy function
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.
@@ -16,6 +16,7 @@
   */
 
 /* Includes ------------------------------------------------------------------*/
+#include <string.h>
 #include "hsp_memcpy.h"
 
 /** @addtogroup HSP_ENGINE
@@ -95,47 +96,7 @@ void *stm32_hsp_memcpy(void *pDst, const void *pSrc, uint32_t blockSize)
   }
   else
   {
-    n = blockSize >> 4;
-
-    /* Only Output is 32 bit aligned */
-    while (n-- > 0)
-    {
-      __asm volatile("ldr r3, [%[in]], #4\n\t"
-                     "ldr r4, [%[in]], #4\n\t"
-                     "ldr r5, [%[in]], #4\n\t"
-                     "ldr r6, [%[in]], #4\n\t"
-                     "stmia %[out]!, {r3, r4, r5, r6}\n\t"
-                     : [out] "+r"(pDst_int), [in] "+r"(pSrc_int) :: "r3", "r4", "r5", "r6");
-    }
-
-    if ((blockSize >> 3) & 1)
-    {
-      __asm volatile("ldr r3, [%[in]], #4\n\t"
-                     "ldr r4, [%[in]], #4\n\t"
-                     "stmia %[out]!, {r3, r4}\n\t"
-                     : [out] "+r"(pDst_int), [in] "+r"(pSrc_int) :: "r3", "r4");
-    }
-
-    if ((blockSize >> 2) & 1)
-    {
-      __asm volatile("ldr r3, [%[in]], #4\n\t"
-                     "str r3, [%[out]], #4\n\t"
-                     : [out] "+r"(pDst_int), [in] "+r"(pSrc_int) :: "r3");
-    }
-
-    if ((blockSize >> 1) & 1)
-    {
-      __asm volatile("ldrh r3, [%[in]], #2\n\t"
-                     "strh r3, [%[out]], #2\n\t"
-                     : [out] "+r"(pDst_int), [in] "+r"(pSrc_int) :: "r3");
-    }
-
-    if (blockSize & 1)
-    {
-      __asm volatile("ldrb r3, [%[in]]\n\t"
-                     "strb r3, [%[out]]\n\t"
-                     : [out] "+r"(pDst_int), [in] "+r"(pSrc_int) :: "r3");
-    }
+    memcpy(pDst_int, pSrc_int, blockSize);
   }
 
   return pDst_int;

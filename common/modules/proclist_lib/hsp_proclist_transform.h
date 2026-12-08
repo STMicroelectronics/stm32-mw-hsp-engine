@@ -3,6 +3,7 @@
   * @file    hsp_proclist_transform.h
   * @brief   Header file for hsp_proclist_transform.c
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.

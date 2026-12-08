@@ -45,11 +45,30 @@
 <div class="col-sm-12 col-lg-8">
 <h1 id="update-history">Update History</h1>
 <div class="collapse">
-<input type="checkbox" id="collapse-section2" checked aria-hidden="true"> <label for="collapse-section2" aria-hidden="true"><strong>v1.0.1 / 8-June-2026</strong></label>
+<input type="checkbox" id="collapse-section2" checked aria-hidden="true"> <label for="collapse-section2" aria-hidden="true"><strong>v1.1.0 / 26-May-2026</strong></label>
 <div>
 <h2 id="main-changes">Main Changes</h2>
 <ul>
+<li>Add new HSP RAM firmware v1.7 for STM32U396x and STM32U3A6x
+<ul>
+<li>new <strong>Direct_lib APIs</strong> (<em>not supported for STM32U3C5, STM32U3B5</em>) <span style="color: #0050b3;">
+<ul>
+<li>HSP_ACC_VectF2U8, HSP_ACC_VectF2I8, HSP_ACC_VectF2U8Q, HSP_ACC_VectF2I8Q, HSP_ACC_VectF2I16</li>
+<li>HSP_ACC_VectU82F, HSP_ACC_VectI82F, HSP_ACC_VectF2U16, HSP_ACC_VectU162F, HSP_ACC_VectI162F </span></li>
+</ul></li>
+<li>new <strong>Proclist_lib APIs</strong> (<em>not supported for STM32U3C5, STM32U3B5</em>)
+<ul>
+<li><strong>Scalar</strong>: <span style="color: #0a7f3f;">HSP_SEQ_ScaF2U8Q, HSP_SEQ_ScaF2I8Q</span></li>
+<li><strong>Vector</strong>: <span style="color: #0a7f3f;">HSP_SEQ_VectF2U8, HSP_SEQ_VectF2I8, HSP_SEQ_VectF2U8Q, HSP_SEQ_VectF2I8Q, HSP_SEQ_VectU82F, HSP_SEQ_VectI82F, HSP_SEQ_VectF2U16, HSP_SEQ_VectF2I16, HSP_SEQ_VectU162F, HSP_SEQ_VectI162F</span></li>
+</ul></li>
+</ul></li>
 <li>Add Software Security Level file (<em><span style="color: #0050b3;">SW_Security_Level.md</span></em>)</li>
+<li>Add HSP_BRAM_AllocateHook weak function called by HSP_CORE_Init as an alternative solution for BRAM memory allocation</li>
+<li>Add HSP_SEQ_RecordPLHook weak function called by HSP_CORE_Init as an alternative solution for Processing List recording</li>
+<li>Enhance robustness of CNN functions</li>
+<li>Enhance Code quality</li>
+<li>Fix HSP BRAM unaligned read issue in st_hsp_memcpy utility</li>
+<li>Fix STREAM Buffer TX management</li>
 </ul>
 <p><br />
 </p>
@@ -69,10 +88,31 @@
 </tr>
 </tbody>
 </table>
+<p><strong>Firmware ROM v1.1.10</strong> Support by STM32U396x, STM32U3A6 devices.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">FW RAM version</th>
+<th style="text-align: center;">Comments</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">v1.7</td>
+<td style="text-align: center;">First official release</td>
+</tr>
+</tbody>
+</table>
 <p><br />
 </p>
 <h2 id="known-limitations">Known Limitations</h2>
 <ul>
+<li>wrong parameter type and naming for:
+<ul>
+<li><strong>HSP_ACC_VectMulSin_f32</strong>: 3rd parameter is named <strong>“startBuff”</strong> but should be <em>“p_start_index”</em> and is expected to be in <strong>“int32_t *”</strong> format instead of <strong>“float32_t *”</strong></li>
+<li><strong>HSP_ACC_VectMulCos_f32</strong>: 3rd parameter is named <strong>“startBuff”</strong> but should be <em>“p_start_index”</em> and is expected to be in <strong>“int32_t *”</strong> format instead of <strong>“float32_t *”</strong></li>
+</ul></li>
+<li>Processing function API discrepancy between U3-2M and U3 1.5M</li>
 <li>HSP Plugins not supported</li>
 </ul>
 <p><br />
@@ -80,9 +120,9 @@
 <h2 id="supported-devices">Supported Devices</h2>
 <ul>
 <li>Support of STM32U3C5x/STM32U3B5xx devices.</li>
+<li>Support of STM32U396x/STM32U3A6xx devices.<br />
+</li>
 </ul>
-<p><br />
-</p>
 </div>
 </div>
 <div class="collapse">

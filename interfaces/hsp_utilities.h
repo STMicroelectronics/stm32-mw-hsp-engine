@@ -3,6 +3,7 @@
   * @file    hsp_utilities.h
   * @brief   Header file for hsp_utilities.c.
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.

@@ -3,6 +3,7 @@
   * @file    hsp_bram.h
   * @brief   Header file for hsp_bram.c
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.
@@ -96,6 +97,15 @@ hsp_core_status_t HSP_BRAM_DisableConflictAccessCounter(hsp_engine_context_t *hm
 uint32_t HSP_BRAM_GetConflictAccessCounter(hsp_engine_context_t *hmw);
 hsp_core_status_t HSP_BRAM_SetBandwidthArbitration(hsp_engine_context_t *hmw, hsp_bram_arbitration_t mode);
 hsp_bram_arbitration_t HSP_BRAM_GetBandwidthArbitration(hsp_engine_context_t *hmw);
+
+/**
+  * @}
+  */
+
+/** @defgroup HSP_BRAM_Exported_Functions_Group3 HSP Application BRAM Allocate Management
+  * @{
+  */
+uint32_t HSP_BRAM_AllocateHook(hsp_engine_context_t *hmw);
 
 /**
   * @}

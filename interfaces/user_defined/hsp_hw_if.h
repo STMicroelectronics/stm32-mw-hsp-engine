@@ -146,28 +146,28 @@ typedef enum
 /**
   * @brief EVENT IDs
   */
-#define HSP_HW_IF_EVENT_1  (1U << 1U)
-#define HSP_HW_IF_EVENT_2  (1U << 2U)
-#define HSP_HW_IF_EVENT_3  (1U << 3U)
-#define HSP_HW_IF_EVENT_4  (1U << 4U)
-#define HSP_HW_IF_EVENT_5  (1U << 5U)
-#define HSP_HW_IF_EVENT_6  (1U << 6U)
-#define HSP_HW_IF_EVENT_7  (1U << 7U)
-#define HSP_HW_IF_EVENT_8  (1U << 8U)
-#define HSP_HW_IF_EVENT_9  (1U << 9U)
-#define HSP_HW_IF_EVENT_10  (1U << 10U)
-#define HSP_HW_IF_EVENT_11  (1U << 11U)
-#define HSP_HW_IF_EVENT_12  (1U << 12U)
-#define HSP_HW_IF_EVENT_13  (1U << 13U)
-#define HSP_HW_IF_EVENT_14  (1U << 14U)
-#define HSP_HW_IF_EVENT_15  (1U << 15U)
-#define HSP_HW_IF_EVENT_16  (1U << 16U)
-#define HSP_HW_IF_EVENT_17  (1U << 17U)
-#define HSP_HW_IF_EVENT_18  (1U << 18U)
-#define HSP_HW_IF_EVENT_19  (1U << 19U)
-#define HSP_HW_IF_EVENT_20  (1U << 20U)
-#define HSP_HW_IF_EVENT_21  (1U << 21U)
-#define HSP_HW_IF_EVENT_22  (1U << 22U)
+#define HSP_HW_IF_EVENT_1  (1UL << 1U)
+#define HSP_HW_IF_EVENT_2  (1UL << 2U)
+#define HSP_HW_IF_EVENT_3  (1UL << 3U)
+#define HSP_HW_IF_EVENT_4  (1UL << 4U)
+#define HSP_HW_IF_EVENT_5  (1UL << 5U)
+#define HSP_HW_IF_EVENT_6  (1UL << 6U)
+#define HSP_HW_IF_EVENT_7  (1UL << 7U)
+#define HSP_HW_IF_EVENT_8  (1UL << 8U)
+#define HSP_HW_IF_EVENT_9  (1UL << 9U)
+#define HSP_HW_IF_EVENT_10  (1UL << 10U)
+#define HSP_HW_IF_EVENT_11  (1UL << 11U)
+#define HSP_HW_IF_EVENT_12  (1UL << 12U)
+#define HSP_HW_IF_EVENT_13  (1UL << 13U)
+#define HSP_HW_IF_EVENT_14  (1UL << 14U)
+#define HSP_HW_IF_EVENT_15  (1UL << 15U)
+#define HSP_HW_IF_EVENT_16  (1UL << 16U)
+#define HSP_HW_IF_EVENT_17  (1UL << 17U)
+#define HSP_HW_IF_EVENT_18  (1UL << 18U)
+#define HSP_HW_IF_EVENT_19  (1UL << 19U)
+#define HSP_HW_IF_EVENT_20  (1UL << 20U)
+#define HSP_HW_IF_EVENT_21  (1UL << 21U)
+#define HSP_HW_IF_EVENT_22  (1UL << 22U)
 
 #define HSP_HW_IF_EVENT_SYNC_DISABLE  HAL_HSP_EVENT_SYNC_DISABLE
 #define HSP_HW_IF_EVENT_SYNC_ENABLE  HAL_HSP_EVENT_SYNC_ENABLE
@@ -235,12 +235,13 @@ typedef struct
   * @{
   */
 #define HSP_HW_IF_WriteDirectCommand(hdriver, cmd_id)  \
-  HAL_HSP_DIRECT_WriteCommand((hal_hsp_handle_t *)(hdriver), cmd_id)
+  HAL_HSP_DIRECT_WriteCommand((hal_hsp_handle_t *)(hdriver), (cmd_id))
 
 #define HSP_HW_IF_WriteParameter(hdriver, param_id, value)  \
   HAL_HSP_WriteParameter((hal_hsp_handle_t *)(hdriver), (hal_hsp_param_t)(param_id), (uint32_t)(value))
 
-#define HSP_HW_IF_WaitEndOfDirectCommand(hdriver)  while (((HSP_TypeDef *)(((hal_hsp_handle_t *)(hdriver))->instance))->DCMDSR)
+#define HSP_HW_IF_WaitEndOfDirectCommand(hdriver)  \
+  while (((HSP_TypeDef *)(((hal_hsp_handle_t *)(hdriver))->instance))->DCMDSR)
 
 #define HSP_HW_IF_MSGBOX_IsMsgAvailable(hdriver)  HAL_HSP_MSGBOX_IsMsgAvailable((hal_hsp_handle_t *)(hdriver))
 #define HSP_HW_IF_MSGBOX_ReleaseSemaphore(hdriver)  HAL_HSP_MSGBOX_ReleaseSemaphore((hal_hsp_handle_t *)(hdriver))

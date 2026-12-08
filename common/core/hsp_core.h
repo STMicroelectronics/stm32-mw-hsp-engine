@@ -3,6 +3,7 @@
   * @file    hsp_core.h
   * @brief   Header file for hsp_core.c
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.
@@ -24,7 +25,7 @@ extern "C" {
 
 /* Includes ------------------------------------------------------------------*/
 #include "hsp_conf.h"
-#include "hsp_if_conf.h"
+#include "hsp_engine_rsrc_map.h"
 #include "hsp_api_def.h"
 #include "hsp_hw_if.h"
 
@@ -70,9 +71,12 @@ extern "C" {
   */
 typedef enum
 {
-  HSP_CORE_SMART_CLOCKING_SPE,
-  HSP_CORE_SMART_CLOCKING_MMC,
-  HSP_CORE_SMART_CLOCKING_CTRL
+  HSP_CORE_SMART_CLOCKING_SPE = (HSP_HW_IF_SMARTCLOCKING_SPE),
+  HSP_CORE_SMART_CLOCKING_MMC = (HSP_HW_IF_SMARTCLOCKING_MMC),
+  HSP_CORE_SMART_CLOCKING_CTRL = (HSP_HW_IF_SMARTCLOCKING_CTRL),
+#ifdef __HSP_DMA__
+  HSP_CORE_SMART_CLOCKING_HSPDMA = (HSP_HW_IF_SMARTCLOCKING_HSPDMA)
+#endif /* __HSP_DMA__ */
 } hsp_core_smart_clocking_t;
 
 typedef enum
@@ -111,7 +115,7 @@ hsp_core_status_t HSP_CORE_OUTPUT_SetConfig(hsp_engine_context_t *hmw, uint32_t 
                                             uint32_t source);
 hsp_core_status_t HSP_CORE_OUTPUT_Enable(hsp_engine_context_t *hmw);
 hsp_core_status_t HSP_CORE_OUTPUT_Disable(hsp_engine_context_t *hmw);
-uint32_t HSP_CORE_OUTPUT_IsEnabled(hsp_engine_context_t *hmw);
+uint32_t HSP_CORE_OUTPUT_IsEnabled(const hsp_engine_context_t *hmw);
 
 /**
   * @}
@@ -122,7 +126,7 @@ uint32_t HSP_CORE_OUTPUT_IsEnabled(hsp_engine_context_t *hmw);
   */
 hsp_core_status_t HSP_CORE_EnableSmartClocking(hsp_engine_context_t *hmw, hsp_core_smart_clocking_t clock);
 hsp_core_status_t HSP_CORE_DisableSmartClocking(hsp_engine_context_t *hmw, hsp_core_smart_clocking_t clock);
-hsp_core_smart_clocking_status_t HSP_CORE_GetSmartClockingStatus(hsp_engine_context_t *hmw,
+hsp_core_smart_clocking_status_t HSP_CORE_GetSmartClockingStatus(const hsp_engine_context_t *hmw,
                                                                  hsp_core_smart_clocking_t clock);
 
 /**
@@ -138,11 +142,6 @@ hsp_core_status_t HSP_CORE_Lock(hsp_engine_context_t *hmw);
   * @}
   */
 
-#if defined(USE_HSP_MODULES_PROCLIST) && (USE_HSP_MODULES_PROCLIST == 1U)
-hsp_core_status_t HSP_CORE_EnableProclistEventsIT(hsp_engine_context_t *hmw, uint32_t interrupts);
-hsp_core_status_t HSP_CORE_DisableProclistEventsIT(hsp_engine_context_t *hmw, uint32_t interrupts);
-#endif /* USE_HSP_MODULES_PROCLIST */
-
 /** @defgroup HSP_CORE_Exported_Functions_Group10 Generic and common functions
   * @{
   */
@@ -152,17 +151,10 @@ hsp_core_state_t HSP_CORE_GetState(const hsp_engine_context_t *hmw);
   * @}
   */
 
-/** @defgroup HSP_CORE_Exported_Functions_Group20  HSP Register Callback functions
+/** @defgroup HSP_CORE_Exported_Functions_Group20  HSP Engine Register Callback functions
   * @{
   */
-hsp_core_status_t HSP_CORE_RegisterErrorCallback(hsp_engine_context_t *hmw, p_hsp_engine_two_params_cb_t p_callback);
-
-#if defined(USE_HSP_ENGINE_STREAM_BUFFER) && (USE_HSP_ENGINE_STREAM_BUFFER == 1U)
-hsp_core_status_t HSP_CORE_RegisterStreamBufferWriteCpltCallback(hsp_engine_context_t *hmw,
-                                                                 p_hsp_engine_one_param_cb_t p_callback);
-hsp_core_status_t HSP_CORE_RegisterStreamBufferReadCpltCallback(hsp_engine_context_t *hmw,
-                                                                p_hsp_engine_one_param_cb_t p_callback);
-#endif /* USE_HSP_ENGINE_STREAM_BUFFER */
+hsp_core_status_t HSP_CORE_RegisterErrorCallback(hsp_engine_context_t *hmw, p_hsp_engine_error_cb_t p_callback);
 
 /**
   * @}
@@ -183,7 +175,6 @@ hsp_core_status_t HSP_CORE_RegisterStreamBufferReadCpltCallback(hsp_engine_conte
 /**
   * @}
   */
-
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */

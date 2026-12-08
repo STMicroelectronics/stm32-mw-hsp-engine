@@ -2,8 +2,8 @@
   ******************************************************************************
   * @file hsp_cnn.c
   * @brief API for HSP CNN functions
-  *
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.
@@ -152,54 +152,64 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise0_s8(hsp_engine_context_t *hmw,
   /* Allocate and copy input data in MemA */
   if ((pSrcA = (int8_mema_t *)alloc_in_memA(&(hmw->hbram), (in_c * in_w * in_h))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Allocate output data buffer in MemA */
   if ((pDst = (int8_mema_t *)alloc_in_memA(&(hmw->hbram), (ou_c * ou_w * ou_h))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Allocate and copy bias data in MemA */
   if ((pBias = (int32_mema_t *)alloc_in_memA(&(hmw->hbram), ou_c * sizeof(uint32_t))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Allocate and copy kernel data in MemB */
   if ((pSrcB = (int8_memb_t *)alloc_in_memB(&(hmw->hbram), (ou_c * (in_c + moreChanIn)))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Allocate and copy quantification data in MemA. interleave quant_params */
   if ((pQS = (int32_mema_t *)alloc_in_memA(&(hmw->hbram), (ou_c * sizeof(uint32_t)) * 2)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
 
   /* Parameter must be written before accessing blocking register */
-  HSP_HW_IF_WRITE_PARAMR0(in_w);
-  HSP_HW_IF_WRITE_PARAMR1(in_h);
-  HSP_HW_IF_WRITE_PARAMR2(in_c);
-  HSP_HW_IF_WRITE_PARAMR3(ou_w);
-  HSP_HW_IF_WRITE_PARAMR4(ou_h);
-  HSP_HW_IF_WRITE_PARAMR5(ou_c);
-  HSP_HW_IF_WRITE_PARAMR7(stridex);
-  HSP_HW_IF_WRITE_PARAMR8(stridey);
-  HSP_HW_IF_WRITE_PARAMR9((uint32_t)off_in);
-  HSP_HW_IF_WRITE_PARAMR10((uint32_t)off_ou);
-  HSP_HW_IF_WRITE_PARAMR11((uint32_t)sat_min);
-  HSP_HW_IF_WRITE_PARAMR12((uint32_t)sat_max);
-  HSP_HW_IF_WRITE_PARAMR13((uint32_t)pBias);
-  HSP_HW_IF_WRITE_PARAMR14((uint32_t)pQS);
-  HSP_HW_IF_WRITE_PARAMR15(HSP_CNN_CFG_MODE_0STEP);
+  HSP_HW_IF_WRITE_PARAMR0(hmw, in_w);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, in_h);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, in_c);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, ou_w);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, ou_h);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, ou_c);
+  HSP_HW_IF_WRITE_PARAMR7(hmw, stridex);
+  HSP_HW_IF_WRITE_PARAMR8(hmw, stridey);
+  HSP_HW_IF_WRITE_PARAMR9(hmw, (uint32_t)off_in);
+  HSP_HW_IF_WRITE_PARAMR10(hmw, (uint32_t)off_ou);
+  HSP_HW_IF_WRITE_PARAMR11(hmw, (uint32_t)sat_min);
+  HSP_HW_IF_WRITE_PARAMR12(hmw, (uint32_t)sat_max);
+  HSP_HW_IF_WRITE_PARAMR13(hmw, (uint32_t)pBias);
+  HSP_HW_IF_WRITE_PARAMR14(hmw, (uint32_t)pQS);
+  HSP_HW_IF_WRITE_PARAMR15(hmw, HSP_CNN_CFG_MODE_0STEP);
 
   int8_mema_t *pStartSrc = (int8_mema_t *)pSrcA;
   int8_mema_t *pCurrSrc = pStartSrc;
   int8_mema_t *pStartDst = (int8_mema_t *)pDst;
   int8_mema_t *pCurrDst = pStartDst;
 
-  HSP_HW_IF_WRITE_DCMDPTR0((uint32_t)pSrcA);
-  HSP_HW_IF_WRITE_DCMDPTR1((uint32_t)pSrcB);
-  HSP_HW_IF_WRITE_DCMDPTR2((uint32_t)pDst);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, (uint32_t)pSrcA);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, (uint32_t)pSrcB);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, (uint32_t)pDst);
 
   int8_t *pTmpOutput = (int8_t *)p_output_data;
   uint32_t inLineSize = (in_c * in_w);
@@ -230,12 +240,13 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise0_s8(hsp_engine_context_t *hmw,
   }
 
   HSP_MEMCPY((int8_t *)pBias, (int8_t *)p_bias_data, (ou_c * sizeof(uint32_t)));
-  HSP_HW_IF_WaitEndOfDirectCommand(hmw);
+  HSP_HW_IF_WaitEndOfDirectCommand(&(hmw->hw_if_ctx));
 
   if (HSP_HW_IF_GetFirmwareError(hmw->hdriver))
   {
     /* Free all memory */
     free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Clear sem before send CNN event */
@@ -349,46 +360,56 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise1_s8(hsp_engine_context_t *hmw,
   /* Allocate and copy input data in MemA: 2 input lines in circular buffer  */
   if ((pSrcA = (int8_mema_t *)alloc_in_memA(&(hmw->hbram), ((in_c * in_w)) * 2U)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Allocate output data buffer in MemA: ping pong buffer on destination  */
   if ((pDst = (int8_mema_t *)alloc_in_memA(&(hmw->hbram), ((ou_c * ou_w)) * 2U)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Allocate and copy bias data in MemA */
   if ((pBias = (int32_mema_t *)alloc_in_memA(&(hmw->hbram), ou_c * sizeof(uint32_t))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Allocate and copy kernel data in MemB */
   if ((pSrcB = (int8_memb_t *)alloc_in_memB(&(hmw->hbram), (ou_c * (in_c + moreChanIn)))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Allocate and copy quantification data in MemA interleave quant_params */
   if ((pQS = (int32_mema_t *)alloc_in_memA(&(hmw->hbram), (ou_c * sizeof(uint32_t)) * 2U)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
 
   /* Parameter must be written before accessing blocking register */
-  HSP_HW_IF_WRITE_PARAMR0(in_w);
-  HSP_HW_IF_WRITE_PARAMR1(in_h);
-  HSP_HW_IF_WRITE_PARAMR2(in_c);
-  HSP_HW_IF_WRITE_PARAMR3(ou_w);
-  HSP_HW_IF_WRITE_PARAMR4(ou_h);
-  HSP_HW_IF_WRITE_PARAMR5(ou_c);
-  HSP_HW_IF_WRITE_PARAMR7(stridex);
-  HSP_HW_IF_WRITE_PARAMR8(stridey);
-  HSP_HW_IF_WRITE_PARAMR9((uint32_t)off_in);
-  HSP_HW_IF_WRITE_PARAMR10((uint32_t)off_ou);
-  HSP_HW_IF_WRITE_PARAMR11((uint32_t)sat_min);
-  HSP_HW_IF_WRITE_PARAMR12((uint32_t)sat_max);
-  HSP_HW_IF_WRITE_PARAMR13((uint32_t)pBias);
-  HSP_HW_IF_WRITE_PARAMR14((uint32_t)pQS);
+  HSP_HW_IF_WRITE_PARAMR0(hmw, in_w);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, in_h);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, in_c);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, ou_w);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, ou_h);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, ou_c);
+  HSP_HW_IF_WRITE_PARAMR7(hmw, stridex);
+  HSP_HW_IF_WRITE_PARAMR8(hmw, stridey);
+  HSP_HW_IF_WRITE_PARAMR9(hmw, (uint32_t)off_in);
+  HSP_HW_IF_WRITE_PARAMR10(hmw, (uint32_t)off_ou);
+  HSP_HW_IF_WRITE_PARAMR11(hmw, (uint32_t)sat_min);
+  HSP_HW_IF_WRITE_PARAMR12(hmw, (uint32_t)sat_max);
+  HSP_HW_IF_WRITE_PARAMR13(hmw, (uint32_t)pBias);
+  HSP_HW_IF_WRITE_PARAMR14(hmw, (uint32_t)pQS);
   /* Set the circular input and output size buffer */
-  HSP_HW_IF_WRITE_PARAMR15((2U << HSP_CNN_CFG_NB_OU_LINE_SHIFT) |
+  HSP_HW_IF_WRITE_PARAMR15(hmw, (2U << HSP_CNN_CFG_NB_OU_LINE_SHIFT) |
                            (2U << HSP_CNN_CFG_NB_IN_LINE_SHIFT) | HSP_CNN_CFG_MODE_1STEP);
   int8_mema_t *pStartSrc = (int8_mema_t *)pSrcA;
   int8_mema_t *pCurrSrc = pStartSrc; /* input */
@@ -400,9 +421,9 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise1_s8(hsp_engine_context_t *hmw,
   pEndSrc = pStartSrc + (2U * (in_c * in_w));
   pEndDst = pStartDst + (2U * (ou_c * ou_w));
 
-  HSP_HW_IF_WRITE_DCMDPTR0((uint32_t)pSrcA);
-  HSP_HW_IF_WRITE_DCMDPTR1((uint32_t)pSrcB);
-  HSP_HW_IF_WRITE_DCMDPTR2((uint32_t)pDst);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, (uint32_t)pSrcA);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, (uint32_t)pSrcB);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, (uint32_t)pDst);
 
   int8_t *pTmpOutput = (int8_t *)p_output_data;
   uint32_t inLineSize = (in_c * in_w);
@@ -436,11 +457,12 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise1_s8(hsp_engine_context_t *hmw,
 
   HSP_MEMCPY((int8_t *)pBias, (int8_t *)p_bias_data, (ou_c * sizeof(uint32_t)));
 
-  HSP_HW_IF_WaitEndOfDirectCommand(hmw);
+  HSP_HW_IF_WaitEndOfDirectCommand(&(hmw->hw_if_ctx));
   if (HSP_HW_IF_GetFirmwareError(hmw->hdriver))
   {
     /* Free all memory */
     free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Clear sem before send CNN event */
@@ -584,50 +606,60 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise2_s8(hsp_engine_context_t *hmw,
   /* Allocate and copy input data in MemA */
   if ((pSrcA = (int8_mema_t *)alloc_in_memA(&(hmw->hbram), circiSize)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Allocate output data buffer in MemA */
   if ((pDst = (int8_mema_t *)alloc_in_memA(&(hmw->hbram), (ou_c * ou_w) * nb_line_per_blocks)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Allocate and copy bias data in MemA */
   if ((pBias = (int32_mema_t *)alloc_in_memA(&(hmw->hbram), ou_c * sizeof(uint32_t))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Allocate and copy kernel data in MemB */
   if ((pSrcB = (int8_memb_t *)alloc_in_memB(&(hmw->hbram), (ou_c * (in_c + moreChanIn)))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Allocate and copy quantification data in MemA interleaved quant_params */
   if ((pQS = (int32_mema_t *)alloc_in_memA(&(hmw->hbram), (ou_c * sizeof(uint32_t)) * 2U)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
 
   /* Parameter must be written before accessing blocking register */
-  HSP_HW_IF_WRITE_PARAMR0(in_w);
-  HSP_HW_IF_WRITE_PARAMR1(in_h);
-  HSP_HW_IF_WRITE_PARAMR2(in_c);
-  HSP_HW_IF_WRITE_PARAMR3(ou_w);
-  HSP_HW_IF_WRITE_PARAMR4(ou_h);
-  HSP_HW_IF_WRITE_PARAMR5(ou_c);
-  HSP_HW_IF_WRITE_PARAMR7(stridex);
-  HSP_HW_IF_WRITE_PARAMR8(stridey);
-  HSP_HW_IF_WRITE_PARAMR9((uint32_t)off_in);
-  HSP_HW_IF_WRITE_PARAMR10((uint32_t)off_ou);
-  HSP_HW_IF_WRITE_PARAMR11((uint32_t)sat_min);
-  HSP_HW_IF_WRITE_PARAMR12((uint32_t)sat_max);
-  HSP_HW_IF_WRITE_PARAMR13((uint32_t)pBias);
-  HSP_HW_IF_WRITE_PARAMR14((uint32_t)pQS);
+  HSP_HW_IF_WRITE_PARAMR0(hmw, in_w);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, in_h);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, in_c);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, ou_w);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, ou_h);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, ou_c);
+  HSP_HW_IF_WRITE_PARAMR7(hmw, stridex);
+  HSP_HW_IF_WRITE_PARAMR8(hmw, stridey);
+  HSP_HW_IF_WRITE_PARAMR9(hmw, (uint32_t)off_in);
+  HSP_HW_IF_WRITE_PARAMR10(hmw, (uint32_t)off_ou);
+  HSP_HW_IF_WRITE_PARAMR11(hmw, (uint32_t)sat_min);
+  HSP_HW_IF_WRITE_PARAMR12(hmw, (uint32_t)sat_max);
+  HSP_HW_IF_WRITE_PARAMR13(hmw, (uint32_t)pBias);
+  HSP_HW_IF_WRITE_PARAMR14(hmw, (uint32_t)pQS);
   /* Set circular buffer size and pw cmd mode */
-  HSP_HW_IF_WRITE_PARAMR15((nb_line_per_blocks << HSP_CNN_CFG_NB_OU_LINE_SHIFT) |
+  HSP_HW_IF_WRITE_PARAMR15(hmw, (nb_line_per_blocks << HSP_CNN_CFG_NB_OU_LINE_SHIFT) |
                            (nbinLine << HSP_CNN_CFG_NB_IN_LINE_SHIFT) | HSP_CNN_CFG_MODE_2STEP);
-  HSP_HW_IF_WRITE_DCMDPTR0((uint32_t)pSrcA);
-  HSP_HW_IF_WRITE_DCMDPTR1((uint32_t)pSrcB);
-  HSP_HW_IF_WRITE_DCMDPTR2((uint32_t)pDst);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, (uint32_t)pSrcA);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, (uint32_t)pSrcB);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, (uint32_t)pDst);
 
   align_factor_cmsisnn_fast_ch(in_scale, out_scale, p_wt_scale, (uint16_t)ou_c, (int32_t *)pQS);
 
@@ -661,12 +693,14 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise2_s8(hsp_engine_context_t *hmw,
   pIn += (inLineSize8  * stridey);
   int8_t *pOu = p_output_data;
 
-  HSP_HW_IF_WaitEndOfDirectCommand(hmw);
+  HSP_HW_IF_WaitEndOfDirectCommand(&(hmw->hw_if_ctx));
+
 
   if (HSP_HW_IF_GetFirmwareError(hmw->hdriver))
   {
     /* Free all memory */
     free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Clear sem before send CNN event */
@@ -848,48 +882,58 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise3_s8(hsp_engine_context_t *hmw,
   /* Allocate and copy input data in MemA */
   if ((pSrcA = (int8_mema_t *)alloc_in_memA(&(hmw->hbram), circiSize)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Allocate and copy bias data in MemA */
   if ((pBias = (int32_mema_t *)alloc_in_memA(&(hmw->hbram), ou_c * sizeof(uint32_t))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Allocate and copy kernel data in MemB : Only 2 kernels in ping pong */
   if ((pSrcB = (int8_memb_t *)alloc_in_memB(&(hmw->hbram), ((in_c + moreChanIn) * 2))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Allocate output data buffer in MemB */
   if ((pDst = (int8_memb_t *)alloc_in_memB(&(hmw->hbram), (ou_c * ou_w) * nb_line_per_blocks)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Allocate and copy quantification data in MemA interleave quant_params */
   if ((pQS = (int32_mema_t *)alloc_in_memA(&(hmw->hbram), (ou_c * sizeof(uint32_t)) * 2)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
 
-  HSP_HW_IF_WRITE_PARAMR0(in_w);
-  HSP_HW_IF_WRITE_PARAMR1(in_h);
-  HSP_HW_IF_WRITE_PARAMR2(in_c);
-  HSP_HW_IF_WRITE_PARAMR3(ou_w);
-  HSP_HW_IF_WRITE_PARAMR4(ou_h);
-  HSP_HW_IF_WRITE_PARAMR5(ou_c);
-  HSP_HW_IF_WRITE_PARAMR7(stridex);
-  HSP_HW_IF_WRITE_PARAMR8(stridey);
-  HSP_HW_IF_WRITE_PARAMR9((uint32_t)off_in);
-  HSP_HW_IF_WRITE_PARAMR10((uint32_t)off_ou);
-  HSP_HW_IF_WRITE_PARAMR11((uint32_t)sat_min);
-  HSP_HW_IF_WRITE_PARAMR12((uint32_t)sat_max);
-  HSP_HW_IF_WRITE_PARAMR13((uint32_t)pBias);
-  HSP_HW_IF_WRITE_PARAMR14((uint32_t)pQS);
+  HSP_HW_IF_WRITE_PARAMR0(hmw, in_w);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, in_h);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, in_c);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, ou_w);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, ou_h);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, ou_c);
+  HSP_HW_IF_WRITE_PARAMR7(hmw, stridex);
+  HSP_HW_IF_WRITE_PARAMR8(hmw, stridey);
+  HSP_HW_IF_WRITE_PARAMR9(hmw, (uint32_t)off_in);
+  HSP_HW_IF_WRITE_PARAMR10(hmw, (uint32_t)off_ou);
+  HSP_HW_IF_WRITE_PARAMR11(hmw, (uint32_t)sat_min);
+  HSP_HW_IF_WRITE_PARAMR12(hmw, (uint32_t)sat_max);
+  HSP_HW_IF_WRITE_PARAMR13(hmw, (uint32_t)pBias);
+  HSP_HW_IF_WRITE_PARAMR14(hmw, (uint32_t)pQS);
   /* Set circular buffer size and pw cmd mode */
-  HSP_HW_IF_WRITE_PARAMR15((nb_line_per_blocks << HSP_CNN_CFG_NB_IN_LINE_SHIFT) | HSP_CNN_CFG_MODE_3STEP);
-  HSP_HW_IF_WRITE_DCMDPTR0((uint32_t)pSrcA);
-  HSP_HW_IF_WRITE_DCMDPTR1((uint32_t)pSrcB);
-  HSP_HW_IF_WRITE_DCMDPTR2((uint32_t)pDst);
+  HSP_HW_IF_WRITE_PARAMR15(hmw, (nb_line_per_blocks << HSP_CNN_CFG_NB_IN_LINE_SHIFT) | HSP_CNN_CFG_MODE_3STEP);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, (uint32_t)pSrcA);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, (uint32_t)pSrcB);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, (uint32_t)pDst);
 
   align_factor_cmsisnn_fast_ch(in_scale, out_scale, p_wt_scale, (uint16_t)ou_c, (int32_t *)pQS);
 
@@ -922,11 +966,13 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise3_s8(hsp_engine_context_t *hmw,
   pIn += (inLineSize8  * stridey);
   int8_t *pOu = p_output_data;
 
-  HSP_HW_IF_WaitEndOfDirectCommand(hmw);
+  HSP_HW_IF_WaitEndOfDirectCommand(&(hmw->hw_if_ctx));
+
   if (HSP_HW_IF_GetFirmwareError(hmw->hdriver))
   {
     /* Free all memory */
     free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Clear sem before send CNN event */
@@ -1161,45 +1207,53 @@ hsp_core_status_t HSP_ACC_CnnConv2d0_s8(hsp_engine_context_t *hmw,
   /* Put kernels in MEMB */
   if ((pSrcB = (uint8_memb_t *) alloc_in_memB(&(hmw->hbram), (ou_c * k_h * ((k_w * in_c) + nbPadK0)))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Put input image in MEMA */
   if ((pSrcA = (uint8_mema_t *)alloc_in_memA(&(hmw->hbram), inp_w * inp_h * in_c)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Put output images in MEMA */
   if ((pDst  = (uint8_mema_t *)alloc_in_memA(&(hmw->hbram), ou_w * ou_h * ou_c)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Put bias in MEMA */
   if ((pBQ  = (uint32_mema_t *)alloc_in_memA(&(hmw->hbram), (3 * ou_c) * sizeof(uint32_t))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
 
-  HSP_HW_IF_WRITE_PARAMR0(inp_w);
-  HSP_HW_IF_WRITE_PARAMR1(inp_h);
-  HSP_HW_IF_WRITE_PARAMR2(in_c);
-  HSP_HW_IF_WRITE_PARAMR3(k_w);
-  HSP_HW_IF_WRITE_PARAMR4(k_h);
-  HSP_HW_IF_WRITE_PARAMR5(ou_w);
-  HSP_HW_IF_WRITE_PARAMR6(ou_h);
-  HSP_HW_IF_WRITE_PARAMR7(ou_c);
-  HSP_HW_IF_WRITE_PARAMR8(stridex);
-  HSP_HW_IF_WRITE_PARAMR9(stridey);
-  HSP_HW_IF_WRITE_PARAMR10(off_in);
-  HSP_HW_IF_WRITE_PARAMR11(off_ou);
-  HSP_HW_IF_WRITE_PARAMR12(sat_min);
-  HSP_HW_IF_WRITE_PARAMR13(sat_max);
-  HSP_HW_IF_WRITE_PARAMR14((uint32_t) pBQ);
-  HSP_HW_IF_WRITE_PARAMR15(HSP_CNN_CFG_MODE_0STEP);
+  HSP_HW_IF_WRITE_PARAMR0(hmw, inp_w);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, inp_h);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, in_c);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, k_w);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, k_h);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, ou_w);
+  HSP_HW_IF_WRITE_PARAMR6(hmw, ou_h);
+  HSP_HW_IF_WRITE_PARAMR7(hmw, ou_c);
+  HSP_HW_IF_WRITE_PARAMR8(hmw, stridex);
+  HSP_HW_IF_WRITE_PARAMR9(hmw, stridey);
+  HSP_HW_IF_WRITE_PARAMR10(hmw, off_in);
+  HSP_HW_IF_WRITE_PARAMR11(hmw, off_ou);
+  HSP_HW_IF_WRITE_PARAMR12(hmw, sat_min);
+  HSP_HW_IF_WRITE_PARAMR13(hmw, sat_max);
+  HSP_HW_IF_WRITE_PARAMR14(hmw, (uint32_t) pBQ);
+  HSP_HW_IF_WRITE_PARAMR15(hmw, HSP_CNN_CFG_MODE_0STEP);
 
   /* And finally sync with DCMD using DCMDPTR registers */
-  HSP_HW_IF_WRITE_DCMDPTR0((uint32_t)pSrcA);
-  HSP_HW_IF_WRITE_DCMDPTR1((uint32_t)pSrcB);
-  HSP_HW_IF_WRITE_DCMDPTR2((uint32_t)pDst);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, (uint32_t)pSrcA);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, (uint32_t)pSrcB);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, (uint32_t)pDst);
 
   /* Load all coeffs */
   if (nbPadK0)
@@ -1251,11 +1305,13 @@ hsp_core_status_t HSP_ACC_CnnConv2d0_s8(hsp_engine_context_t *hmw,
   HSP_MEMSET(inPad, val, (pady_b * (in_w + (padx_l + padx_r)) * in_c));
 
   /* Wait H2CSEMR for HSP done, check FWERR */
-  HSP_HW_IF_WaitEndOfDirectCommand(hmw);
+  HSP_HW_IF_WaitEndOfDirectCommand(&(hmw->hw_if_ctx));
+
   if (HSP_HW_IF_GetFirmwareError(hmw->hdriver))
   {
     /* Free all memory */
     free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Clear sem before send event */
@@ -1367,51 +1423,55 @@ hsp_core_status_t HSP_ACC_CnnConv2d1_s8(hsp_engine_context_t *hmw,
   uint32_t nbPadK0 = (4U - ((k_w * in_c) & 0x3U)) & 0x3U;
 
   /* Put kernels in MEMB */
-#if defined(__HSP_DMA__)
   if ((pSrcB = (uint8_memb_t *) alloc_in_memB(&(hmw->hbram), (ou_c * k_h * ((k_w * in_c) + nbPadK0)))) == NULL)
-#else /* __HSP_DMA__ */
-  if ((pSrcB = (uint8_memb_t *) alloc_in_memB(&(hmw->hbram), (ou_c * k_h * ((k_w * in_c) + 3)))) == NULL)
-#endif /* __HSP_DMA__ */
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Put input image in MEMA */
   if ((pSrcA = (uint8_mema_t *)alloc_in_memA(&(hmw->hbram), circiSize)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Put output images in MEMA */
   if ((pDst = (uint8_mema_t *)alloc_in_memA(&(hmw->hbram), nbLinePerBlocks * outLineSize8)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Put bias in MEMA */
   if ((pBQ = (uint32_mema_t *)alloc_in_memA(&(hmw->hbram), (3 * ou_c) * sizeof(uint32_t))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
 
-  HSP_HW_IF_WRITE_PARAMR0(inp_w);
-  HSP_HW_IF_WRITE_PARAMR1(inp_h);
-  HSP_HW_IF_WRITE_PARAMR2(in_c);
-  HSP_HW_IF_WRITE_PARAMR3(k_w);
-  HSP_HW_IF_WRITE_PARAMR4(k_h);
-  HSP_HW_IF_WRITE_PARAMR5(ou_w);
-  HSP_HW_IF_WRITE_PARAMR6(ou_h);
-  HSP_HW_IF_WRITE_PARAMR7(ou_c);
-  HSP_HW_IF_WRITE_PARAMR8(stridex);
-  HSP_HW_IF_WRITE_PARAMR9(stridey);
-  HSP_HW_IF_WRITE_PARAMR10(off_in);
-  HSP_HW_IF_WRITE_PARAMR11(off_ou);
-  HSP_HW_IF_WRITE_PARAMR12(sat_min);
-  HSP_HW_IF_WRITE_PARAMR13(sat_max);
-  HSP_HW_IF_WRITE_PARAMR14((uint32_t) pBQ);
-  HSP_HW_IF_WRITE_PARAMR15((circiLines << HSP_CNN_CFG_NB_IN_LINE_SHIFT) |
+  HSP_HW_IF_WRITE_PARAMR0(hmw, inp_w);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, inp_h);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, in_c);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, k_w);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, k_h);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, ou_w);
+  HSP_HW_IF_WRITE_PARAMR6(hmw, ou_h);
+  HSP_HW_IF_WRITE_PARAMR7(hmw, ou_c);
+  HSP_HW_IF_WRITE_PARAMR8(hmw, stridex);
+  HSP_HW_IF_WRITE_PARAMR9(hmw, stridey);
+  HSP_HW_IF_WRITE_PARAMR10(hmw, off_in);
+  HSP_HW_IF_WRITE_PARAMR11(hmw, off_ou);
+  HSP_HW_IF_WRITE_PARAMR12(hmw, sat_min);
+  HSP_HW_IF_WRITE_PARAMR13(hmw, sat_max);
+  HSP_HW_IF_WRITE_PARAMR14(hmw, (uint32_t) pBQ);
+  HSP_HW_IF_WRITE_PARAMR15(hmw, (circiLines << HSP_CNN_CFG_NB_IN_LINE_SHIFT) |
                            (nbLinePerBlocks << HSP_CNN_CFG_NB_OU_LINE_SHIFT) | HSP_CNN_CFG_MODE_1STEP);
   /* And finally sync with DCMD using DCMDPTR registers */
-  HSP_HW_IF_WRITE_DCMDPTR0((uint32_t)pSrcA);
-  HSP_HW_IF_WRITE_DCMDPTR1((uint32_t)pSrcB);
-  HSP_HW_IF_WRITE_DCMDPTR2((uint32_t)pDst);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, (uint32_t)pSrcA);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, (uint32_t)pSrcB);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, (uint32_t)pDst);
 
   /* Load all coeffs */
   if (nbPadK0)
@@ -1485,11 +1545,13 @@ hsp_core_status_t HSP_ACC_CnnConv2d1_s8(hsp_engine_context_t *hmw,
   }
 
   /* Wait H2CSEMR for HSP done, check FWERR */
-  HSP_HW_IF_WaitEndOfDirectCommand(hmw);
+  HSP_HW_IF_WaitEndOfDirectCommand(&(hmw->hw_if_ctx));
+
   if (HSP_HW_IF_GetFirmwareError(hmw->hdriver))
   {
     /* Free all memory */
     free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
 
@@ -1534,10 +1596,10 @@ hsp_core_status_t HSP_ACC_CnnConv2d1_s8(hsp_engine_context_t *hmw,
           p_input_data += inLineSize8;
           pSrcCur += inLineSize8;
         }
-        if (pSrcCur == pSrcEnd)
-        {
-          pSrcCur = pSrcA;
-        }
+      }
+      if (pSrcCur == pSrcEnd)
+      {
+        pSrcCur = pSrcA;
       }
     }
     /* Wait output line */
@@ -1655,50 +1717,54 @@ hsp_core_status_t HSP_ACC_CnnConv2d2_s8(hsp_engine_context_t *hmw,
   uint32_t nbPadK0 = (4U - ((k_w * in_c) & 0x3U)) & 0x3U;
 
   /* Put kernels in MEMB */
-#if defined(__HSP_DMA__)
   if ((pSrcB = (uint8_memb_t *) alloc_in_memB(&(hmw->hbram), (ou_c * k_h * ((k_w * in_c) + nbPadK0)))) == NULL)
-#else /* __HSP_DMA__ */
-  if ((pSrcB = (uint8_memb_t *) alloc_in_memB(&(hmw->hbram), (ou_c * k_h * ((k_w * in_c) + 3)))) == NULL)
-#endif /* __HSP_DMA__ */
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Put input image in MEMA */
   if ((pSrcA = (uint8_mema_t *) alloc_in_memA(&(hmw->hbram), circiSize)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Put output images in MEMA */
   if ((pDst  = (uint8_mema_t *) alloc_in_memA(&(hmw->hbram), nbLinePerBlocks * outLineSize8)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Put bias in MEMA */
   if ((pBQ  = (uint32_mema_t *)alloc_in_memA(&(hmw->hbram), (3U * ou_c) * sizeof(uint32_t))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
 
-  HSP_HW_IF_WRITE_PARAMR0(inp_w);
-  HSP_HW_IF_WRITE_PARAMR1(inp_h);
-  HSP_HW_IF_WRITE_PARAMR2(in_c);
-  HSP_HW_IF_WRITE_PARAMR3(k_w);
-  HSP_HW_IF_WRITE_PARAMR4(k_h);
-  HSP_HW_IF_WRITE_PARAMR5(ou_w);
-  HSP_HW_IF_WRITE_PARAMR6(ou_h);
-  HSP_HW_IF_WRITE_PARAMR7(ou_c);
-  HSP_HW_IF_WRITE_PARAMR8(stridex);
-  HSP_HW_IF_WRITE_PARAMR9(stridey);
-  HSP_HW_IF_WRITE_PARAMR10(off_in);
-  HSP_HW_IF_WRITE_PARAMR11(off_ou);
-  HSP_HW_IF_WRITE_PARAMR12(sat_min);
-  HSP_HW_IF_WRITE_PARAMR13(sat_max);
-  HSP_HW_IF_WRITE_PARAMR14((uint32_t) pBQ);
-  HSP_HW_IF_WRITE_PARAMR15((circiLines << HSP_CNN_CFG_NB_IN_LINE_SHIFT) |
+  HSP_HW_IF_WRITE_PARAMR0(hmw, inp_w);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, inp_h);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, in_c);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, k_w);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, k_h);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, ou_w);
+  HSP_HW_IF_WRITE_PARAMR6(hmw, ou_h);
+  HSP_HW_IF_WRITE_PARAMR7(hmw, ou_c);
+  HSP_HW_IF_WRITE_PARAMR8(hmw, stridex);
+  HSP_HW_IF_WRITE_PARAMR9(hmw, stridey);
+  HSP_HW_IF_WRITE_PARAMR10(hmw, off_in);
+  HSP_HW_IF_WRITE_PARAMR11(hmw, off_ou);
+  HSP_HW_IF_WRITE_PARAMR12(hmw, sat_min);
+  HSP_HW_IF_WRITE_PARAMR13(hmw, sat_max);
+  HSP_HW_IF_WRITE_PARAMR14(hmw, (uint32_t) pBQ);
+  HSP_HW_IF_WRITE_PARAMR15(hmw, (circiLines << HSP_CNN_CFG_NB_IN_LINE_SHIFT) |
                            (nbLinePerBlocks << HSP_CNN_CFG_NB_OU_LINE_SHIFT) | HSP_CNN_CFG_MODE_2STEP);
-  HSP_HW_IF_WRITE_DCMDPTR0((uint32_t)pSrcA);
-  HSP_HW_IF_WRITE_DCMDPTR1((uint32_t)pSrcB);
-  HSP_HW_IF_WRITE_DCMDPTR2((uint32_t)pDst);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, (uint32_t)pSrcA);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, (uint32_t)pSrcB);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, (uint32_t)pDst);
 
   /* Load only first channel out coeffs */
   if (nbPadK0)
@@ -1770,11 +1836,13 @@ hsp_core_status_t HSP_ACC_CnnConv2d2_s8(hsp_engine_context_t *hmw,
     p_input_data += (inLineSize8 * k_h);
   }
   /* Wait H2CSEMR for HSP done, check FWERR */
-  HSP_HW_IF_WaitEndOfDirectCommand(hmw);
+  HSP_HW_IF_WaitEndOfDirectCommand(&(hmw->hw_if_ctx));
+
   if (HSP_HW_IF_GetFirmwareError(hmw->hdriver))
   {
     /* Free all memory */
     free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Clear sem before send CNN event */
@@ -1861,10 +1929,10 @@ hsp_core_status_t HSP_ACC_CnnConv2d2_s8(hsp_engine_context_t *hmw,
           p_input_data += inLineSize8;
           pSrcCur += inLineSize8;
         }
-        if (pSrcCur == pSrcEnd)
-        {
-          pSrcCur = pSrcA;
-        }
+      }
+      if (pSrcCur == pSrcEnd)
+      {
+        pSrcCur = pSrcA;
       }
     }
     /* Wait output line */
@@ -1989,50 +2057,54 @@ hsp_core_status_t HSP_ACC_CnnConv2d3_s8(hsp_engine_context_t *hmw,
   uint32_t nbPadK0 = (4U - ((k_w * in_c) & 0x3U)) & 0x3U;
 
   /* Put kernels in MEMB */
-#if defined(__HSP_DMA__)
   if ((pSrcB = (uint8_memb_t *) alloc_in_memB(&(hmw->hbram), (2 * k_h * ((k_w * in_c) + nbPadK0)))) == NULL)
-#else /* __HSP_DMA__ */
-  if ((pSrcB = (uint8_memb_t *) alloc_in_memB(&(hmw->hbram), (2 * k_h * ((k_w * in_c) + 3)))) == NULL)
-#endif /* __HSP_DMA__ */
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Put input image in MEMA */
   if ((pSrcA = (uint8_mema_t *) alloc_in_memA(&(hmw->hbram), circiSize)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Put output images in MEMB */
   if ((pDst  = (uint8_memb_t *) alloc_in_memB(&(hmw->hbram), nb_line_per_blocks * outLineSize8)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Put bias in MEMA */
   if ((pBQ  = (uint32_mema_t *)alloc_in_memA(&(hmw->hbram), (3U * ou_c) * sizeof(uint32_t))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
 
-  HSP_HW_IF_WRITE_PARAMR0(inp_w);
-  HSP_HW_IF_WRITE_PARAMR1(inp_h);
-  HSP_HW_IF_WRITE_PARAMR2(in_c);
-  HSP_HW_IF_WRITE_PARAMR3(k_w);
-  HSP_HW_IF_WRITE_PARAMR4(k_h);
-  HSP_HW_IF_WRITE_PARAMR5(ou_w);
-  HSP_HW_IF_WRITE_PARAMR6(ou_h);
-  HSP_HW_IF_WRITE_PARAMR7(ou_c);
-  HSP_HW_IF_WRITE_PARAMR8(stridex);
-  HSP_HW_IF_WRITE_PARAMR9(stridey);
-  HSP_HW_IF_WRITE_PARAMR10(off_in);
-  HSP_HW_IF_WRITE_PARAMR11(off_ou);
-  HSP_HW_IF_WRITE_PARAMR12(sat_min);
-  HSP_HW_IF_WRITE_PARAMR13(sat_max);
-  HSP_HW_IF_WRITE_PARAMR14((uint32_t) pBQ);
-  HSP_HW_IF_WRITE_PARAMR15((circiLines << HSP_CNN_CFG_NB_IN_LINE_SHIFT) |
+  HSP_HW_IF_WRITE_PARAMR0(hmw, inp_w);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, inp_h);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, in_c);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, k_w);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, k_h);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, ou_w);
+  HSP_HW_IF_WRITE_PARAMR6(hmw, ou_h);
+  HSP_HW_IF_WRITE_PARAMR7(hmw, ou_c);
+  HSP_HW_IF_WRITE_PARAMR8(hmw, stridex);
+  HSP_HW_IF_WRITE_PARAMR9(hmw, stridey);
+  HSP_HW_IF_WRITE_PARAMR10(hmw, off_in);
+  HSP_HW_IF_WRITE_PARAMR11(hmw, off_ou);
+  HSP_HW_IF_WRITE_PARAMR12(hmw, sat_min);
+  HSP_HW_IF_WRITE_PARAMR13(hmw, sat_max);
+  HSP_HW_IF_WRITE_PARAMR14(hmw, (uint32_t) pBQ);
+  HSP_HW_IF_WRITE_PARAMR15(hmw, (circiLines << HSP_CNN_CFG_NB_IN_LINE_SHIFT) |
                            (nb_line_per_blocks << HSP_CNN_CFG_NB_OU_LINE_SHIFT) | HSP_CNN_CFG_MODE_3STEP);
-  HSP_HW_IF_WRITE_DCMDPTR0((uint32_t) pSrcA);
-  HSP_HW_IF_WRITE_DCMDPTR1((uint32_t) pSrcB);
-  HSP_HW_IF_WRITE_DCMDPTR2((uint32_t) pDst);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, (uint32_t) pSrcA);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, (uint32_t) pSrcB);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, (uint32_t) pDst);
 
   /* Load all coeffs needed for first channel out */
   if (nbPadK0)
@@ -2105,11 +2177,12 @@ hsp_core_status_t HSP_ACC_CnnConv2d3_s8(hsp_engine_context_t *hmw,
   }
 
   /* Wait H2CSEMR for HSP done, check FWERR */
-  HSP_HW_IF_WaitEndOfDirectCommand(hmw);
+  HSP_HW_IF_WaitEndOfDirectCommand(&(hmw->hw_if_ctx));
   if (HSP_HW_IF_GetFirmwareError(hmw->hdriver))
   {
     /* Free all memory */
     free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Clear sem */
@@ -2122,7 +2195,6 @@ hsp_core_status_t HSP_ACC_CnnConv2d3_s8(hsp_engine_context_t *hmw,
   uint8_t *pSrcEnd = pSrcA + (circiSize);
   uint8_t *pSrcCur = pSrcA + (inLineSize8 * k_h);
   uint8_t *pDstCur = pDst;
-  uint8_t *pDstEnd = (uint8_t *)(pDst + (nb_line_per_blocks * ou_c * ou_w));
   uint8_t *pKerCur = (uint8_t *)(p_filter_data + (k_w * k_h * in_c));
   uint8_t *pSrcbCur = pSrcB + (k_h * ((in_c * k_w) + nbPadK0));
   uint8_t *pSrcbEnd = pSrcB + (k_h * ((in_c * k_w) + nbPadK0) * 2);
@@ -2191,10 +2263,10 @@ hsp_core_status_t HSP_ACC_CnnConv2d3_s8(hsp_engine_context_t *hmw,
             p_input_data += inLineSize8;
             pSrcCur += inLineSize8;
           }
-          if (pSrcCur == pSrcEnd)
-          {
-            pSrcCur = pSrcA;
-          }
+        }
+        if (pSrcCur == pSrcEnd)
+        {
+          pSrcCur = pSrcA;
         }
       }
     }
@@ -2241,10 +2313,10 @@ hsp_core_status_t HSP_ACC_CnnConv2d3_s8(hsp_engine_context_t *hmw,
             p_input_data += inLineSize8;
             pSrcCur += inLineSize8;
           }
-          if (pSrcCur == pSrcEnd)
-          {
-            pSrcCur = pSrcA;
-          }
+        }
+        if (pSrcCur == pSrcEnd)
+        {
+          pSrcCur = pSrcA;
         }
       }
       /* Wait output line */
@@ -2308,10 +2380,6 @@ hsp_core_status_t HSP_ACC_CnnConv2d3_s8(hsp_engine_context_t *hmw,
       HSP_MEMCPY((int8_t *)p_output_data, (int8_t *)pDstCur, outLineSize8);
       p_output_data += outLineSize8;
       pDstCur += outLineSize8;
-      if (pDstCur == pDstEnd)
-      {
-        pDstCur = pDst;
-      }
     }
     /* Wait output line */
     HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
@@ -2321,11 +2389,7 @@ hsp_core_status_t HSP_ACC_CnnConv2d3_s8(hsp_engine_context_t *hmw,
 
     HSP_MEMCPY((int8_t *)p_output_data, (int8_t *)pDstCur, outLineSize8);
     p_output_data += outLineSize8;
-    pDstCur += outLineSize8;
-    if (pDstCur == pDstEnd)
-    {
-      pDstCur = pDst;
-    }
+    pDstCur = pDst;
   } while (nbLinesBlck < ou_h); /* End of input block loop */
 
   HSP_HW_IF_CNN_End(hmw->hdriver);
@@ -2416,19 +2480,19 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise1_s8(hsp_engine_context_t *hmw,
   uint32_t inp_h = in_h + (pady_t + pady_b);
 
   /* Then update all parameters */
-  HSP_HW_IF_WRITE_PARAMR0(inp_w);
-  HSP_HW_IF_WRITE_PARAMR1(inp_h);
-  HSP_HW_IF_WRITE_PARAMR2(in_c);
-  HSP_HW_IF_WRITE_PARAMR3(k_w);
-  HSP_HW_IF_WRITE_PARAMR4(k_h);
-  HSP_HW_IF_WRITE_PARAMR5(ou_w);
-  HSP_HW_IF_WRITE_PARAMR6(ou_h);
-  HSP_HW_IF_WRITE_PARAMR7(ou_c);
-  HSP_HW_IF_WRITE_PARAMR8((stridex << 16U) | (stridey & 0x000000ff));
-  HSP_HW_IF_WRITE_PARAMR9(off_in);
-  HSP_HW_IF_WRITE_PARAMR10(off_ou);
-  HSP_HW_IF_WRITE_PARAMR11(sat_min);
-  HSP_HW_IF_WRITE_PARAMR12(sat_max);
+  HSP_HW_IF_WRITE_PARAMR0(hmw, inp_w);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, inp_h);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, in_c);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, k_w);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, k_h);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, ou_w);
+  HSP_HW_IF_WRITE_PARAMR6(hmw, ou_h);
+  HSP_HW_IF_WRITE_PARAMR7(hmw, ou_c);
+  HSP_HW_IF_WRITE_PARAMR8(hmw, (stridex << 16U) | (stridey & 0x000000ff));
+  HSP_HW_IF_WRITE_PARAMR9(hmw, off_in);
+  HSP_HW_IF_WRITE_PARAMR10(hmw, off_ou);
+  HSP_HW_IF_WRITE_PARAMR11(hmw, sat_min);
+  HSP_HW_IF_WRITE_PARAMR12(hmw, sat_max);
 
   uint32_t k_c = in_c;
   uint32_t inLineSize8 = in_c * inp_w; /* 1 input line */
@@ -2439,35 +2503,45 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise1_s8(hsp_engine_context_t *hmw,
 
   if ((pSrcB = (int8_memb_t *)alloc_in_memB(&(hmw->hbram), (in_c  + nbPadK0) * k_h * k_w)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   if ((pSrcA = (int8_mema_t *)alloc_in_memA(&(hmw->hbram), circiSize)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Ping pong buffer on destination */
   if ((pDst  = (int8_mema_t *)alloc_in_memA(&(hmw->hbram), (2U * outLineSize8))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   if ((pBias = (int32_mema_t *)alloc_in_memA(&(hmw->hbram), (ou_c * sizeof(uint32_t)))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   if ((pQuant = (int32_mema_t *)alloc_in_memA(&(hmw->hbram), (ou_c * sizeof(uint32_t)) * 2U)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
 
-  HSP_HW_IF_WRITE_PARAMR13((uint32_t)pBias); /* bias followed by quant */
-  HSP_HW_IF_WRITE_PARAMR14((uint32_t)pQuant);
-  HSP_HW_IF_WRITE_PARAMR15((circiLines << HSP_CNN_CFG_NB_IN_LINE_SHIFT) |
+  HSP_HW_IF_WRITE_PARAMR13(hmw, (uint32_t)pBias); /* bias followed by quant */
+  HSP_HW_IF_WRITE_PARAMR14(hmw, (uint32_t)pQuant);
+  HSP_HW_IF_WRITE_PARAMR15(hmw, (circiLines << HSP_CNN_CFG_NB_IN_LINE_SHIFT) |
                            (2U << HSP_CNN_CFG_NB_OU_LINE_SHIFT) | HSP_CNN_CFG_MODE_1STEP);
 
   /* And finally sync with DCMD using DCMDPTR registers */
-  HSP_HW_IF_WRITE_DCMDPTR0((uint32_t)pSrcA);
-  HSP_HW_IF_WRITE_DCMDPTR1((uint32_t)pSrcB);
-  HSP_HW_IF_WRITE_DCMDPTR2((uint32_t)pDst);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, (uint32_t)pSrcA);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, (uint32_t)pSrcB);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, (uint32_t)pDst);
 
   /* Load all coeffs */
   /* Depthwise works 4 by 4 then we need to load (4*k_h*k_w) kernel */
@@ -2569,11 +2643,12 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise1_s8(hsp_engine_context_t *hmw,
   }
 
   /* Wait H2CSEMR for HSP done, check FWERR */
-  HSP_HW_IF_WaitEndOfDirectCommand(hmw);
+  HSP_HW_IF_WaitEndOfDirectCommand(&(hmw->hw_if_ctx));
   if (HSP_HW_IF_GetFirmwareError(hmw->hdriver))
   {
     /* Free all memory */
     free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Clear sem */
@@ -2744,19 +2819,19 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise2_s8(hsp_engine_context_t *hmw,
   uint32_t inp_h = in_h + (pady_t + pady_b);
 
   /* Then update all parameters */
-  HSP_HW_IF_WRITE_PARAMR0(inp_w);
-  HSP_HW_IF_WRITE_PARAMR1(inp_h);
-  HSP_HW_IF_WRITE_PARAMR2(in_c);
-  HSP_HW_IF_WRITE_PARAMR3(k_w);
-  HSP_HW_IF_WRITE_PARAMR4(k_h);
-  HSP_HW_IF_WRITE_PARAMR5(ou_w);
-  HSP_HW_IF_WRITE_PARAMR6(ou_h);
-  HSP_HW_IF_WRITE_PARAMR7(ou_c);
-  HSP_HW_IF_WRITE_PARAMR8((stridex << 16U) | (stridey & 0x000000ff));
-  HSP_HW_IF_WRITE_PARAMR9(off_in);
-  HSP_HW_IF_WRITE_PARAMR10(off_ou);
-  HSP_HW_IF_WRITE_PARAMR11(sat_min);
-  HSP_HW_IF_WRITE_PARAMR12(sat_max);
+  HSP_HW_IF_WRITE_PARAMR0(hmw, inp_w);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, inp_h);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, in_c);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, k_w);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, k_h);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, ou_w);
+  HSP_HW_IF_WRITE_PARAMR6(hmw, ou_h);
+  HSP_HW_IF_WRITE_PARAMR7(hmw, ou_c);
+  HSP_HW_IF_WRITE_PARAMR8(hmw, (stridex << 16U) | (stridey & 0x000000ff));
+  HSP_HW_IF_WRITE_PARAMR9(hmw, off_in);
+  HSP_HW_IF_WRITE_PARAMR10(hmw, off_ou);
+  HSP_HW_IF_WRITE_PARAMR11(hmw, sat_min);
+  HSP_HW_IF_WRITE_PARAMR12(hmw, sat_max);
 
   uint32_t k_c = in_c;
   uint32_t inLineSize8 = in_c * inp_w; /* 1 input line */
@@ -2767,36 +2842,46 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise2_s8(hsp_engine_context_t *hmw,
 
   if ((pSrcB = (int8_memb_t *)alloc_in_memB(&(hmw->hbram), (in_c  + nbPadK0) * k_h * k_w)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* 2 input lines in circular buffer */
   if ((pSrcA = (int8_mema_t *)alloc_in_memA(&(hmw->hbram), circiSize)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* ping pong buffer on destination */
   if ((pDst  = (int8_mema_t *)alloc_in_memA(&(hmw->hbram), (nb_line_per_blocks * outLineSize8))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   if ((pBias = (int32_mema_t *)alloc_in_memA(&(hmw->hbram), (ou_c * sizeof(uint32_t)))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   if ((pQuant = (int32_mema_t *)alloc_in_memA(&(hmw->hbram), (ou_c * sizeof(uint32_t)) * 2U)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
 
-  HSP_HW_IF_WRITE_PARAMR13((uint32_t)pBias); /* bias followed by quant */
-  HSP_HW_IF_WRITE_PARAMR14((uint32_t)pQuant);
-  HSP_HW_IF_WRITE_PARAMR15((circiLines << HSP_CNN_CFG_NB_IN_LINE_SHIFT) |
+  HSP_HW_IF_WRITE_PARAMR13(hmw, (uint32_t)pBias); /* bias followed by quant */
+  HSP_HW_IF_WRITE_PARAMR14(hmw, (uint32_t)pQuant);
+  HSP_HW_IF_WRITE_PARAMR15(hmw, (circiLines << HSP_CNN_CFG_NB_IN_LINE_SHIFT) |
                            (nb_line_per_blocks << HSP_CNN_CFG_NB_OU_LINE_SHIFT) | HSP_CNN_CFG_MODE_2STEP);
 
   /* And finally sync with DCMD using DCMDPTR registers */
-  HSP_HW_IF_WRITE_DCMDPTR0((uint32_t) pSrcA);
-  HSP_HW_IF_WRITE_DCMDPTR1((uint32_t) pSrcB);
-  HSP_HW_IF_WRITE_DCMDPTR2((uint32_t) pDst);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, (uint32_t) pSrcA);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, (uint32_t) pSrcB);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, (uint32_t) pDst);
 
   /* Depthwise works  4 by 4 then we need to load (4*k_h*k_w) kernel for first line */
   int8_t *ptmp = (int8_t *)p_filter_data;
@@ -2897,11 +2982,12 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise2_s8(hsp_engine_context_t *hmw,
     inPad += (nbPadTop * ((in_w + (padx_l + padx_r)) * in_c));
   }
   /* Wait H2CSEMR for HSP done, check FWERR */
-  HSP_HW_IF_WaitEndOfDirectCommand(hmw);
+  HSP_HW_IF_WaitEndOfDirectCommand(&(hmw->hw_if_ctx));
   if (HSP_HW_IF_GetFirmwareError(hmw->hdriver))
   {
     /* Free all memory */
     free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Clear sem */
@@ -3132,19 +3218,19 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise3_s8(hsp_engine_context_t *hmw,
   uint32_t nbLineInPerBlocks = (nb_line_per_blocks * stridey) + k_h - stridey; /* For circular mode */
 
   /* Then update all parameters */
-  HSP_HW_IF_WRITE_PARAMR0(inp_w);
-  HSP_HW_IF_WRITE_PARAMR1(inp_h);
-  HSP_HW_IF_WRITE_PARAMR2(in_c);
-  HSP_HW_IF_WRITE_PARAMR3(k_w);
-  HSP_HW_IF_WRITE_PARAMR4(k_h);
-  HSP_HW_IF_WRITE_PARAMR5(ou_w);
-  HSP_HW_IF_WRITE_PARAMR6(ou_h);
-  HSP_HW_IF_WRITE_PARAMR7(ou_c);
-  HSP_HW_IF_WRITE_PARAMR8((stridex << 16U) | (stridey & 0x000000ff));
-  HSP_HW_IF_WRITE_PARAMR9(off_in);
-  HSP_HW_IF_WRITE_PARAMR10(off_ou);
-  HSP_HW_IF_WRITE_PARAMR11(sat_min);
-  HSP_HW_IF_WRITE_PARAMR12(sat_max);
+  HSP_HW_IF_WRITE_PARAMR0(hmw, inp_w);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, inp_h);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, in_c);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, k_w);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, k_h);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, ou_w);
+  HSP_HW_IF_WRITE_PARAMR6(hmw, ou_h);
+  HSP_HW_IF_WRITE_PARAMR7(hmw, ou_c);
+  HSP_HW_IF_WRITE_PARAMR8(hmw, (stridex << 16U) | (stridey & 0x000000ff));
+  HSP_HW_IF_WRITE_PARAMR9(hmw, off_in);
+  HSP_HW_IF_WRITE_PARAMR10(hmw, off_ou);
+  HSP_HW_IF_WRITE_PARAMR11(hmw, sat_min);
+  HSP_HW_IF_WRITE_PARAMR12(hmw, sat_max);
 
   uint32_t k_c = in_c;
   uint32_t inLineSize8 = in_c * inp_w; /* 1 input line */
@@ -3156,29 +3242,39 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise3_s8(hsp_engine_context_t *hmw,
 
   if ((pSrcB = (int8_memb_t *)alloc_in_memB(&(hmw->hbram), (4U * k_h * k_w) * 2U)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Nb input lines in buffer */
   if ((pSrcA = (int8_mema_t *)alloc_in_memA(&(hmw->hbram), circiSize)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   if ((pDst  = (int8_memb_t *)alloc_in_memB(&(hmw->hbram), (outLineSize8 * nb_line_per_blocks))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   if ((pBias = (int32_mema_t *)alloc_in_memA(&(hmw->hbram), (ou_c * sizeof(uint32_t)))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   if ((pQuant = (int32_mema_t *)alloc_in_memA(&(hmw->hbram), (ou_c * sizeof(uint32_t)) * 2U)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
 
-  HSP_HW_IF_WRITE_PARAMR13((uint32_t)pBias); /* bias followed by quant */
-  HSP_HW_IF_WRITE_PARAMR14((uint32_t)pQuant);
-  HSP_HW_IF_WRITE_PARAMR15((circiLines << HSP_CNN_CFG_NB_IN_LINE_SHIFT) |
+  HSP_HW_IF_WRITE_PARAMR13(hmw, (uint32_t)pBias); /* bias followed by quant */
+  HSP_HW_IF_WRITE_PARAMR14(hmw, (uint32_t)pQuant);
+  HSP_HW_IF_WRITE_PARAMR15(hmw, (circiLines << HSP_CNN_CFG_NB_IN_LINE_SHIFT) |
                            (nb_line_per_blocks << HSP_CNN_CFG_NB_OU_LINE_SHIFT) | HSP_CNN_CFG_MODE_3STEP);
 
   /* WARNING copy bias and quant before DCMDPTR for FW needs */
@@ -3190,9 +3286,9 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise3_s8(hsp_engine_context_t *hmw,
   align_factor_cmsisnn_fast_ch(in_scale, out_scale, p_wt_scale, (uint16_t)ou_c, (int32_t *)pQuant);
 
   /* And finally sync with DCMD using DCMDPTR registers */
-  HSP_HW_IF_WRITE_DCMDPTR0((uint32_t) pSrcA);
-  HSP_HW_IF_WRITE_DCMDPTR1((uint32_t) pSrcB);
-  HSP_HW_IF_WRITE_DCMDPTR2((uint32_t) pDst);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, (uint32_t) pSrcA);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, (uint32_t) pSrcB);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, (uint32_t) pDst);
 
   /* Depthwise works  4 by 4 then we need to load (4*k_h*k_w) kernel for first line */
   int8_t *ptmp = (int8_t *)p_filter_data;
@@ -3253,11 +3349,12 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise3_s8(hsp_engine_context_t *hmw,
     inPad += (nbPadTop * ((in_w + (padx_l + padx_r)) * in_c));
   }
   /* Wait H2CSEMR for HSP done, check FWERR */
-  HSP_HW_IF_WaitEndOfDirectCommand(hmw);
+  HSP_HW_IF_WaitEndOfDirectCommand(&(hmw->hw_if_ctx));
   if (HSP_HW_IF_GetFirmwareError(hmw->hdriver))
   {
     /* Free all memory */
     free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Clear sem */
@@ -3543,21 +3640,29 @@ hsp_core_status_t HSP_ACC_CnnFullyConnected0_s8(hsp_engine_context_t *hmw, uint3
   /* Put kernels in MEMB */
   if ((pSrcB = (uint8_memb_t *) alloc_in_memB(&(hmw->hbram), k_c)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Put input image in MEMA */
   if ((pSrcA = (uint8_mema_t *) alloc_in_memA(&(hmw->hbram), in_c)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Put output images in MEMA */
   if ((pDst  = (uint8_mema_t *) alloc_in_memA(&(hmw->hbram), ou_c)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Put bias in MEMA */
   if ((pBQ  = (uint32_mema_t *)alloc_in_memA(&(hmw->hbram), ou_c * sizeof(uint32_t))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
 
@@ -3566,20 +3671,20 @@ hsp_core_status_t HSP_ACC_CnnFullyConnected0_s8(hsp_engine_context_t *hmw, uint3
   align_factor_cmsisnn_fast_ch_v3(in_scale, out_scale, wt_scale, (int32_t *)&qMul, (int32_t *)&qShift);
 
   /* Then update all parameters */
-  HSP_HW_IF_WRITE_PARAMR2(in_c);
-  HSP_HW_IF_WRITE_PARAMR7(ou_c);
-  HSP_HW_IF_WRITE_PARAMR8(qMul);
-  HSP_HW_IF_WRITE_PARAMR9(qShift);
-  HSP_HW_IF_WRITE_PARAMR10(off_in);
-  HSP_HW_IF_WRITE_PARAMR11(off_ou);
-  HSP_HW_IF_WRITE_PARAMR12(sat_min);
-  HSP_HW_IF_WRITE_PARAMR13(sat_max);
-  HSP_HW_IF_WRITE_PARAMR14((uint32_t)pBQ);
-  HSP_HW_IF_WRITE_PARAMR15(HSP_CNN_CFG_MODE_0STEP);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, in_c);
+  HSP_HW_IF_WRITE_PARAMR7(hmw, ou_c);
+  HSP_HW_IF_WRITE_PARAMR8(hmw, qMul);
+  HSP_HW_IF_WRITE_PARAMR9(hmw, qShift);
+  HSP_HW_IF_WRITE_PARAMR10(hmw, off_in);
+  HSP_HW_IF_WRITE_PARAMR11(hmw, off_ou);
+  HSP_HW_IF_WRITE_PARAMR12(hmw, sat_min);
+  HSP_HW_IF_WRITE_PARAMR13(hmw, sat_max);
+  HSP_HW_IF_WRITE_PARAMR14(hmw, (uint32_t)pBQ);
+  HSP_HW_IF_WRITE_PARAMR15(hmw, HSP_CNN_CFG_MODE_0STEP);
   /* And finally sync with DCMD using DCMDPTR registers */
-  HSP_HW_IF_WRITE_DCMDPTR0((uint32_t)pSrcA);
-  HSP_HW_IF_WRITE_DCMDPTR1((uint32_t)pSrcB);
-  HSP_HW_IF_WRITE_DCMDPTR2((uint32_t)pDst);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, (uint32_t)pSrcA);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, (uint32_t)pSrcB);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, (uint32_t)pDst);
 
   /* Load all coeffs */
   uint32_t nbPadK0 = 0U;
@@ -3611,11 +3716,12 @@ hsp_core_status_t HSP_ACC_CnnFullyConnected0_s8(hsp_engine_context_t *hmw, uint3
   HSP_MEMCPY((int8_t *)pSrcA, (int8_t *)p_input_data, (in_c));
 
   /* Wait H2CSEMR for HSP done, check FWERR */
-  HSP_HW_IF_WaitEndOfDirectCommand(hmw);
+  HSP_HW_IF_WaitEndOfDirectCommand(&(hmw->hw_if_ctx));
   if (HSP_HW_IF_GetFirmwareError(hmw->hdriver))
   {
     /* Free all memory */
     free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Clear sem before send event */
@@ -3692,26 +3798,34 @@ hsp_core_status_t HSP_ACC_CnnFullyConnected1_s8(hsp_engine_context_t *hmw, uint3
   HSP_HW_IF_CNN_Begin(hmw->hdriver, (uint32_t) HSP_DIRECT_CMD_CNN_FC_I8);
 
   /* Force BARB here for the moment */
-  HSP_HW_IF_BRAM_SetBandwidthArbitration(hmw->hdriver, HAL_HSP_BRAM_ARBITRATION_LATENCY_4_CYCLES);
+  HSP_HW_IF_BRAM_SetBandwidthArbitration(hmw->hdriver, HSP_HW_IF_BRAM_ARBITRATION_LATENCY_4_CYCLES);
 
   /* Put kernels in MEMB */
   if ((pSrcB = (uint8_memb_t *)alloc_in_memB(&(hmw->hbram), in_c * 2U)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Put input image in MEMA */
   if ((pSrcA = (uint8_mema_t *)alloc_in_memA(&(hmw->hbram), in_c)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Put output images in MEMA */
   if ((pDst  = (uint8_mema_t *)alloc_in_memA(&(hmw->hbram), ou_c)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Put bias in MEMA */
   if ((pBQ  = (uint32_mema_t *)alloc_in_memA(&(hmw->hbram), ou_c * sizeof(uint32_t))) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
 
@@ -3720,20 +3834,20 @@ hsp_core_status_t HSP_ACC_CnnFullyConnected1_s8(hsp_engine_context_t *hmw, uint3
   align_factor_cmsisnn_fast_ch_v3(in_scale, out_scale, wt_scale, (int32_t *)&qMul, (int32_t *)&qShift);
 
   /* Then update all parameters */
-  HSP_HW_IF_WRITE_PARAMR2(in_c);
-  HSP_HW_IF_WRITE_PARAMR7(ou_c);
-  HSP_HW_IF_WRITE_PARAMR8(qMul);
-  HSP_HW_IF_WRITE_PARAMR9(qShift);
-  HSP_HW_IF_WRITE_PARAMR10(off_in);
-  HSP_HW_IF_WRITE_PARAMR11(off_ou);
-  HSP_HW_IF_WRITE_PARAMR12(sat_min);
-  HSP_HW_IF_WRITE_PARAMR13(sat_max);
-  HSP_HW_IF_WRITE_PARAMR14((uint32_t)pBQ);
-  HSP_HW_IF_WRITE_PARAMR15(HSP_CNN_CFG_MODE_FCPP);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, in_c);
+  HSP_HW_IF_WRITE_PARAMR7(hmw, ou_c);
+  HSP_HW_IF_WRITE_PARAMR8(hmw, qMul);
+  HSP_HW_IF_WRITE_PARAMR9(hmw, qShift);
+  HSP_HW_IF_WRITE_PARAMR10(hmw, off_in);
+  HSP_HW_IF_WRITE_PARAMR11(hmw, off_ou);
+  HSP_HW_IF_WRITE_PARAMR12(hmw, sat_min);
+  HSP_HW_IF_WRITE_PARAMR13(hmw, sat_max);
+  HSP_HW_IF_WRITE_PARAMR14(hmw, (uint32_t)pBQ);
+  HSP_HW_IF_WRITE_PARAMR15(hmw, HSP_CNN_CFG_MODE_FCPP);
   /* And finally sync with DCMD using DCMDPTR registers */
-  HSP_HW_IF_WRITE_DCMDPTR0((uint32_t)pSrcA);
-  HSP_HW_IF_WRITE_DCMDPTR1((uint32_t)pSrcB);
-  HSP_HW_IF_WRITE_DCMDPTR2((uint32_t)pDst);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, (uint32_t)pSrcA);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, (uint32_t)pSrcB);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, (uint32_t)pDst);
 
   /* Load all coeffs */
   uint32_t nbPadK0 = 0U;
@@ -3761,11 +3875,12 @@ hsp_core_status_t HSP_ACC_CnnFullyConnected1_s8(hsp_engine_context_t *hmw, uint3
   HSP_MEMCPY((int8_t *)pSrcA, (int8_t *)p_input_data, (in_c));
 
   /* Wait H2CSEMR for HSP done, check FWERR */
-  HSP_HW_IF_WaitEndOfDirectCommand(hmw);
+  HSP_HW_IF_WaitEndOfDirectCommand(&(hmw->hw_if_ctx));
   if (HSP_HW_IF_GetFirmwareError(hmw->hdriver))
   {
     /* Free all memory */
     free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Clear sem before send event */
@@ -3815,7 +3930,7 @@ hsp_core_status_t HSP_ACC_CnnFullyConnected1_s8(hsp_engine_context_t *hmw, uint3
     /* Send event through CDEG */
     HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
   }
-  HSP_HW_IF_BRAM_SetBandwidthArbitration(hmw->hdriver, HAL_HSP_BRAM_ARBITRATION_LATENCY_16_CYCLES);
+  HSP_HW_IF_BRAM_SetBandwidthArbitration(hmw->hdriver, HSP_HW_IF_BRAM_ARBITRATION_LATENCY_16_CYCLES);
   /* Wait last output line */
   HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
 #ifdef STM32H7P5xx
@@ -3883,42 +3998,47 @@ hsp_core_status_t HSP_ACC_CnnPool0_s8(hsp_engine_context_t *hmw,
   /* Put input image in MEMA */
   if ((pSrcA = (uint8_mema_t *)alloc_in_memA(&(hmw->hbram), in_w * in_h * in_c)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Put output images in MEMB */
   if ((pDst  = (uint8_memb_t *)alloc_in_memB(&(hmw->hbram), ou_w * ou_h * ou_c)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
 
   /* Then update all parameters */
-  HSP_HW_IF_WRITE_PARAMR0(in_w);
-  HSP_HW_IF_WRITE_PARAMR1(in_h);
-  HSP_HW_IF_WRITE_PARAMR2(in_c);
-  HSP_HW_IF_WRITE_PARAMR3(k_w);
-  HSP_HW_IF_WRITE_PARAMR4(k_h);
-  HSP_HW_IF_WRITE_PARAMR5(ou_w);
-  HSP_HW_IF_WRITE_PARAMR6(ou_h);
-  HSP_HW_IF_WRITE_PARAMR7(ou_c);
-  HSP_HW_IF_WRITE_PARAMR8(stridex);
-  HSP_HW_IF_WRITE_PARAMR9(stridey);
-  HSP_HW_IF_WRITE_PARAMR12(sat_min);
-  HSP_HW_IF_WRITE_PARAMR13(sat_max);
-  HSP_HW_IF_WRITE_PARAMR14(pool_type); /* type; */
-  HSP_HW_IF_WRITE_PARAMR15((circiLines << HSP_CNN_CFG_NB_IN_LINE_SHIFT) |
+  HSP_HW_IF_WRITE_PARAMR0(hmw, in_w);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, in_h);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, in_c);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, k_w);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, k_h);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, ou_w);
+  HSP_HW_IF_WRITE_PARAMR6(hmw, ou_h);
+  HSP_HW_IF_WRITE_PARAMR7(hmw, ou_c);
+  HSP_HW_IF_WRITE_PARAMR8(hmw, stridex);
+  HSP_HW_IF_WRITE_PARAMR9(hmw, stridey);
+  HSP_HW_IF_WRITE_PARAMR12(hmw, sat_min);
+  HSP_HW_IF_WRITE_PARAMR13(hmw, sat_max);
+  HSP_HW_IF_WRITE_PARAMR14(hmw, pool_type); /* type; */
+  HSP_HW_IF_WRITE_PARAMR15(hmw, (circiLines << HSP_CNN_CFG_NB_IN_LINE_SHIFT) |
                            (nbLinePerBlocks << HSP_CNN_CFG_NB_OU_LINE_SHIFT));
   /* And finally sync with DCMD using DCMDPTR registers */
-  HSP_HW_IF_WRITE_DCMDPTR0((uint32_t)pSrcA);
-  HSP_HW_IF_WRITE_DCMDPTR2((uint32_t)pDst);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, (uint32_t)pSrcA);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, (uint32_t)pDst);
 
   /* Load first input tile */
   HSP_MEMCPY((int8_t *)pSrcA, (int8_t *)p_input_data, (in_c * in_h * in_w));
   /* Wait H2CSEMR for HSP done, check FWERR */
-  HSP_HW_IF_WaitEndOfDirectCommand(hmw);
+  HSP_HW_IF_WaitEndOfDirectCommand(&(hmw->hw_if_ctx));
   if (HSP_HW_IF_GetFirmwareError(hmw->hdriver))
   {
     /* Free all memory */
     free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Clear sem before send event */
@@ -4017,32 +4137,36 @@ hsp_core_status_t HSP_ACC_CnnPool1_s8(hsp_engine_context_t *hmw,
   /* Put input image in MEMA */
   if ((pSrcA = (uint8_mema_t *)alloc_in_memA(&(hmw->hbram), circiSize)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
   /* Put output images in MEMB */
   if ((pDst  = (uint8_memb_t *)alloc_in_memB(&(hmw->hbram), nb_line_per_blocks * outLineSize8)) == NULL)
   {
+    free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
 
-  HSP_HW_IF_WRITE_PARAMR0(inp_w);
-  HSP_HW_IF_WRITE_PARAMR1(inp_h);
-  HSP_HW_IF_WRITE_PARAMR2(in_c);
-  HSP_HW_IF_WRITE_PARAMR3(k_w);
-  HSP_HW_IF_WRITE_PARAMR4(k_h);
-  HSP_HW_IF_WRITE_PARAMR5(ou_w);
-  HSP_HW_IF_WRITE_PARAMR6(ou_h);
-  HSP_HW_IF_WRITE_PARAMR7(ou_c);
-  HSP_HW_IF_WRITE_PARAMR8(stridex);
-  HSP_HW_IF_WRITE_PARAMR9(stridey);
-  HSP_HW_IF_WRITE_PARAMR12(sat_min);
-  HSP_HW_IF_WRITE_PARAMR13(sat_max);
-  HSP_HW_IF_WRITE_PARAMR14(pool_type); /* pool type; */
-  HSP_HW_IF_WRITE_PARAMR15((circiLines << HSP_CNN_CFG_NB_IN_LINE_SHIFT) |
+  HSP_HW_IF_WRITE_PARAMR0(hmw, inp_w);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, inp_h);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, in_c);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, k_w);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, k_h);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, ou_w);
+  HSP_HW_IF_WRITE_PARAMR6(hmw, ou_h);
+  HSP_HW_IF_WRITE_PARAMR7(hmw, ou_c);
+  HSP_HW_IF_WRITE_PARAMR8(hmw, stridex);
+  HSP_HW_IF_WRITE_PARAMR9(hmw, stridey);
+  HSP_HW_IF_WRITE_PARAMR12(hmw, sat_min);
+  HSP_HW_IF_WRITE_PARAMR13(hmw, sat_max);
+  HSP_HW_IF_WRITE_PARAMR14(hmw, pool_type); /* pool type; */
+  HSP_HW_IF_WRITE_PARAMR15(hmw, (circiLines << HSP_CNN_CFG_NB_IN_LINE_SHIFT) |
                            (nbLinePerBlocks << HSP_CNN_CFG_NB_OU_LINE_SHIFT) | HSP_CNN_CFG_MODE_PCIRC);
   /* And finally sync with DCMD using DCMDPTR registers */
-  HSP_HW_IF_WRITE_DCMDPTR0((uint32_t)pSrcA);
-  HSP_HW_IF_WRITE_DCMDPTR2((uint32_t)pDst);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, (uint32_t)pSrcA);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, (uint32_t)pDst);
 
   /* Load first input tile */
   uint8_t val = 0x80;
@@ -4087,11 +4211,12 @@ hsp_core_status_t HSP_ACC_CnnPool1_s8(hsp_engine_context_t *hmw,
     p_input_data += (inLineSize8 * k_h);
   }
   /* Wait H2CSEMR for HSP done, check FWERR */
-  HSP_HW_IF_WaitEndOfDirectCommand(hmw);
+  HSP_HW_IF_WaitEndOfDirectCommand(&(hmw->hw_if_ctx));
   if (HSP_HW_IF_GetFirmwareError(hmw->hdriver))
   {
     /* Free all memory */
     free_all_ai(&(hmw->hbram));
+    HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
 

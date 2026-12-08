@@ -19,8 +19,8 @@
 /* Includes ------------------------------------------------------------------*/
 #include "mw_hsp_valid.h"
 #include "mw_hsp_valid_e_param.h"
-#include "mw_valid_assert.h"
-#include "mw_hsp_valid_util.h"
+#include "mw_hsp_valid_assert.h"
+//#include "mw_hsp_valid_util.h"
 
 /* Private macro -------------------------------------------------------------*/
 /* Cube 2 to Cube 1 conversion */
@@ -65,14 +65,31 @@ uint32_t MW_HSP_E_Test_CheckParam(void)
     /******************************************************************************************************************/
     /*-- HAL_HSP_Init --------------------------------------------------------*/
     status = HAL_HSP_Init((hal_hsp_handle_t *)NULL);
-    if (status != HAL_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
+    if (status != HAL_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
 
     hhsp.Instance = NULL;
     status = HAL_HSP_Init(&hhsp);
-    if (status != HAL_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
-    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
-    hhsp.last_error_codes = 0U; /* Reset for next test */
+    if (status != HAL_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
 
+
+    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
+    hhsp.last_error_codes = 0U; /* Reset for next test */
     hhsp.Instance = HSP1;
 
     /*-- HAL_HSP_LoadFirmware ------------------------------------------------*/
@@ -81,19 +98,54 @@ uint32_t MW_HSP_E_Test_CheckParam(void)
     hhsp.global_state = HAL_HSP_STATE_INIT;
 
     status = HAL_HSP_LoadFirmware(&hhsp, NULL, 1U, &binary, 1U);
-    if (status != HAL_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
-    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
+    if (status != HAL_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
     hhsp.last_error_codes = 0U; /* Reset for next test */
 
     status = HAL_HSP_LoadFirmware(&hhsp, &binary, 0U, NULL, 1U);
-    if (status != HAL_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
-    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
+    if (status != HAL_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
+    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
     hhsp.last_error_codes = 0U; /* Reset for next test */
 
     /*-- HAL_HSP_LoadPlugin --------------------------------------------------*/
     status = HAL_HSP_LoadPlugin(&hhsp, NULL, 1U);
-    if (status != HAL_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
-    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
+    if (status != HAL_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
+    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
     hhsp.last_error_codes = 0U; /* Reset for next test */
 
     hhsp.global_state = HAL_HSP_STATE_READY_TO_BOOT;
@@ -101,8 +153,20 @@ uint32_t MW_HSP_E_Test_CheckParam(void)
     uint32_t cram_fake_address;
     hhsp.cram_address_for_plugin = (uint32_t)&cram_fake_address;
     status = HAL_HSP_Boot(&hhsp, (hal_hsp_boot_config_t *)NULL, 1U);
-    if (status != HAL_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
-    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
+    if (status != HAL_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
+    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
     hhsp.last_error_codes = 0U; /* Reset for next test */
 
     /* Force State to RUNNING for the rest of API */
@@ -117,15 +181,39 @@ uint32_t MW_HSP_E_Test_CheckParam(void)
     /******************************************************************************************************************/
     /* -- HAL_HSP_STREAM_SetConfig ----------------------------------------------------------*/
     status = HAL_HSP_STREAM_SetConfig(&hhsp, HAL_HSP_STREAM_BUFFER_0, (hal_hsp_stream_buffer_config_t *)NULL);
-    if (status != HAL_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
-    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
+    if (status != HAL_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
+    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
     hhsp.last_error_codes = 0U; /* Reset for next test */
 
     /* -- HAL_HSP_STREAM_GetConfig -------------------------------------------*/
     hhsp.Instance = HSP1;
     status = HAL_HSP_STREAM_GetConfig(&hhsp, HAL_HSP_STREAM_BUFFER_0, (hal_hsp_stream_buffer_config_t *)NULL);
-    if (status != HAL_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
-    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
+    if (status != HAL_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
+    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
     hhsp.last_error_codes = 0U; /* Reset for next test */
 
     /* -- HAL_HSP_STREAM_Enable ----------------------------------------------*/
@@ -137,15 +225,39 @@ uint32_t MW_HSP_E_Test_CheckParam(void)
     /* -- HAL_HSP_TRGIN_SetConfig --------------------------------------------*/
     hhsp.Instance = HSP1;
     status = HAL_HSP_TRGIN_SetConfig(&hhsp, HAL_HSP_TRGIN_0, (hal_hsp_trgin_config_t *)NULL);
-    if (status != HAL_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
-    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
+    if (status != HAL_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
+    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
     hhsp.last_error_codes = 0U; /* Reset for next test */
 
     /* -- HAL_HSP_TRGIN_GetConfig --------------------------------------------*/
     hhsp.Instance = HSP1;
     status = HAL_HSP_TRGIN_GetConfig(&hhsp, HAL_HSP_TRGIN_0, (hal_hsp_trgin_config_t *)NULL);
-    if (status != HAL_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
-    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
+    if (status != HAL_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
+    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
     hhsp.last_error_codes = 0U; /* Reset for next test */
 
     /* -- HAL_HSP_TRGIN_Enable -----------------------------------------------*/
@@ -159,14 +271,38 @@ uint32_t MW_HSP_E_Test_CheckParam(void)
     /******************************************************************************************************************/
     /* -- HAL_HSP_EVENT_SetConfig --------------------------------------------*/
     status = HAL_HSP_EVENT_SetConfig(&hhsp, (hal_hsp_event_config_t *)NULL);
-    if (status != HAL_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
-    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
+    if (status != HAL_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
+    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
     hhsp.last_error_codes = 0U; /* Reset for next test */
 
     /* -- HAL_HSP_EVENT_GetConfig --------------------------------------------*/
     status = HAL_HSP_EVENT_GetConfig(&hhsp, HAL_HSP_EVENT_1, (hal_hsp_event_config_t *)NULL);
-    if (status != HAL_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
-    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
+    if (status != HAL_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
+    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
     hhsp.last_error_codes = 0U; /* Reset for next test */
 
     /* -- HAL_HSP_EVENT_Enable -----------------------------------------------*/
@@ -177,8 +313,20 @@ uint32_t MW_HSP_E_Test_CheckParam(void)
     /* -- HAL_HSP_EVENT_PollForPending ----------------------------------------------*/
     hhsp.Instance = HSP1;
     status = HAL_HSP_EVENT_PollForPending(&hhsp, HAL_HSP_POLLING_FOR_ALL_EVENT, HAL_HSP_EVENT_1, 0U, NULL);
-    if (status != HAL_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
-    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
+    if (status != HAL_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
+    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
     hhsp.last_error_codes = 0U; /* Reset for next test */
 
     /* -- HAL_HSP_SMARTCLOCKING_Enable ---------------------------------------*/
@@ -200,8 +348,20 @@ uint32_t MW_HSP_E_Test_CheckParam(void)
     /* -- HAL_HSP_TCU_PollForEvent -------------------------------------------*/
     hhsp.Instance = HSP1;
     status =  HAL_HSP_TCU_PollForEvent(&hhsp, HAL_HSP_POLLING_FOR_ALL_EVENT, 0U, 0U, NULL);
-    if (status != HAL_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
-    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
+    if (status != HAL_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
+    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
     hhsp.last_error_codes = 0U; /* Reset for next test */
 
     /* -- HAL_HSP_TCU_EnableIT -----------------------------------------------*/
@@ -217,15 +377,39 @@ uint32_t MW_HSP_E_Test_CheckParam(void)
     /* -- HAL_HSP_TSC_SetConfig ----------------------------------------------*/
     hhsp.Instance = HSP1;
     status =  HAL_HSP_TSC_SetConfig(&hhsp, NULL);
-    if (status != HAL_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
-    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
+    if (status != HAL_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
+    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
     hhsp.last_error_codes = 0U; /* Reset for next test */
 
     /* -- HAL_HSP_TSC_GetConfig ----------------------------------------------*/
     hhsp.Instance = HSP1;
     status =  HAL_HSP_TSC_GetConfig(&hhsp, NULL);
-    if (status != HAL_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
-    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
+    if (status != HAL_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
+    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
     hhsp.last_error_codes = 0U; /* Reset for next test */
 
     /* -- HAL_HSP_TSC_Enable -------------------------------------------------*/
@@ -256,8 +440,20 @@ uint32_t MW_HSP_E_Test_CheckParam(void)
     /* -- HAL_HSP_PROCLIST_PollForNotification -------------------------------*/
     hhsp.Instance = HSP1;
     status =  HAL_HSP_PROCLIST_PollForNotification(&hhsp, HAL_HSP_POLLING_FOR_ALL_EVENT, 0U, 0U, NULL);
-    if (status != HAL_ERROR) {VALIDATION_CHECK_FAIL(__LINE__);}
-    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
+    if (status != HAL_ERROR)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
+    if ((hhsp.last_error_codes & HAL_HSP_ERROR_INVALID_PARAM) != HAL_HSP_ERROR_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
     hhsp.last_error_codes = 0U; /* Reset for next test */
 
     /* -- HAL_HSP_PROCLIST_EnableIT ------------------------------------------*/
@@ -268,16 +464,40 @@ uint32_t MW_HSP_E_Test_CheckParam(void)
     /* Callbacks registering                           */
     /***************************************************/
     // status = HAL_HSP_RegisterSWTriggerWriteCpltCallback(&hhsp, (hal_hsp_cb_t)NULL);
-    // if (status != HAL_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
+    // if (status != HAL_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
 
     // status = HAL_HSP_RegisterEdgeTriggerWriteCpltCallback(&hhsp, (hal_hsp_cb_t)NULL);
-    // if (status != HAL_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
+    // if (status != HAL_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
 
     // status = HAL_HSP_RegisterLUTOutputRisingCallback(&hhsp, (hal_hsp_lut_output_cb_t)NULL);
-    // if (status != HAL_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
+    // if (status != HAL_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
 
     // status = HAL_HSP_RegisterLUTOutputFallingCallback(&hhsp, (hal_hsp_lut_output_cb_t)NULL);
-    // if (status != HAL_INVALID_PARAM) {VALIDATION_CHECK_FAIL(__LINE__);}
+    // if (status != HAL_INVALID_PARAM)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+      goto _end;
+    }
+
+
   }
 
   ValidCheckRunning = VALID_DEFAULT_CHECK;

@@ -18,8 +18,10 @@
 /* Includes ------------------------------------------------------------------*/
 #include "hsp_core.h"
 #include "hsp_bram_if.h"
-#include "hsp_hw_if.h"
 #include "hsp_fw_ram.h"
+#if defined(USE_HSP_PROCLIST) && (USE_HSP_PROCLIST == 1)
+#include "hsp_proclist.h"
+#endif /* USE_HSP_PROCLIST */
 
 /** @addtogroup HSP_ENGINE
   * @{
@@ -116,13 +118,19 @@ hsp_core_status_t HSP_CORE_Init(hsp_engine_context_t *hmw, void *hdriver)
 #endif /* USE_HSP_CHECK_PARAM */
 
   /* Link the HSP Driver to the MW Context -----------------------------------*/
-  hmw->hdriver = hdriver;
+  hmw->hdriver = hdriver; /* to remove asap and replace by hw_if_ctx.hdriver */
 
   /* Interfaces Initialization -----------------------------------------------*/
-  HSP_HW_IF_Init(hmw->hdriver, 0U);
-
+#if defined(USE_HAL_HSP_CUBE1_LEGACY)
+  HSP_HW_IF_Init(&(hmw->hw_if_ctx), hdriver, hmw, 0U);
+#else
+  HSP_HW_IF_Init(&(hmw->hw_if_ctx), hdriver, hmw);
+  HSP_HW_IF_GetDCMDHWInfo(&(hmw->hw_if_ctx),
+                          &(hmw->p_send_dcmdid), &(hmw->p_send_dcmd_data_ptr),
+                          &(hmw->p_send_parameter_data));
+#endif /* USE_HAL_HSP_CUBE1_LEGACY */
   /* Initialize the BRAM memory interface */
-  if (HSP_BRAM_IF_Init(&(hmw->hbram), hmw->hdriver) != HSP_IF_OK)
+  if (HSP_BRAM_IF_Init(&(hmw->hbram), hdriver) != HSP_IF_OK)
   {
     return HSP_CORE_ERROR;
   }
@@ -146,13 +154,27 @@ hsp_core_status_t HSP_CORE_Init(hsp_engine_context_t *hmw, void *hdriver)
   hmw->global_state = HSP_CORE_STATE_READY;
 
   /* Boot the HSP */
-  if (HSP_HW_IF_Boot(hmw->hdriver, ENABLE_HSP_PERFORMANCE_MONITOR) != HSP_IF_OK)
+  if (HSP_HW_IF_Boot(&(hmw->hw_if_ctx), ENABLE_HSP_PERFORMANCE_MONITOR) != HSP_IF_OK)
   {
     return HSP_CORE_ERROR;
   }
 
   /* Change HSP Middleware state */
   hmw->global_state = HSP_CORE_STATE_IDLE;
+
+  /* Call the weak function to allocate BRAM */
+  if (HSP_BRAM_AllocateHook(hmw) != 0U)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  /* Call the weak function to record and configure all Processing lists */
+#if defined(USE_HSP_PROCLIST) && (USE_HSP_PROCLIST == 1)
+  if (HSP_SEQ_RecordPLHook(hmw) != 0U)
+  {
+    return HSP_CORE_ERROR;
+  }
+#endif /* USE_HSP_PROCLIST */
 
   return HSP_CORE_OK;
 }
@@ -166,7 +188,7 @@ void HSP_CORE_DeInit(hsp_engine_context_t *hmw)
   HSP_ASSERT_DBG_PARAM((hmw != NULL));
 
   /* DeInit the Hardware interface */
-  HSP_HW_IF_DeInit(hmw->hdriver);
+  HSP_HW_IF_DeInit(&(hmw->hw_if_ctx));
 
   /* DeInit the BRAM Memory interface */
   HSP_BRAM_IF_DeInit(&(hmw->hbram));
@@ -193,7 +215,7 @@ hsp_core_status_t HSP_CORE_OUTPUT_SetConfig(hsp_engine_context_t *hmw, uint32_t 
   HSP_ASSERT_DBG_PARAM((hmw != NULL));
   HSP_ASSERT_DBG_STATE(hmw->global_state, (uint32_t)HSP_CORE_STATE_IDLE);
 
-  if (HSP_HW_IF_OUTPUT_SetConfig(hmw->hdriver, trgo_id, source) != HSP_IF_OK)
+  if (HSP_HW_IF_OUTPUT_SetConfig(&(hmw->hw_if_ctx), trgo_id, source) != HSP_IF_OK)
   {
     return HSP_CORE_ERROR;
   }
@@ -212,7 +234,7 @@ hsp_core_status_t HSP_CORE_OUTPUT_Enable(hsp_engine_context_t *hmw)
   HSP_ASSERT_DBG_PARAM((hmw != NULL));
   HSP_ASSERT_DBG_STATE(hmw->global_state, (uint32_t)HSP_CORE_STATE_IDLE);
 
-  if (HSP_HW_IF_OUTPUT_Enable(hmw->hdriver) != HSP_IF_OK)
+  if (HSP_HW_IF_OUTPUT_Enable(&(hmw->hw_if_ctx)) != HSP_IF_OK)
   {
     return HSP_CORE_ERROR;
   }
@@ -231,7 +253,7 @@ hsp_core_status_t HSP_CORE_OUTPUT_Disable(hsp_engine_context_t *hmw)
   HSP_ASSERT_DBG_PARAM((hmw != NULL));
   HSP_ASSERT_DBG_STATE(hmw->global_state, (uint32_t)HSP_CORE_STATE_IDLE);
 
-  if (HSP_HW_IF_OUTPUT_Disable(hmw->hdriver) != HSP_IF_OK)
+  if (HSP_HW_IF_OUTPUT_Disable(&(hmw->hw_if_ctx)) != HSP_IF_OK)
   {
     return HSP_CORE_ERROR;
   }
@@ -242,14 +264,14 @@ hsp_core_status_t HSP_CORE_OUTPUT_Disable(hsp_engine_context_t *hmw)
 /**
   * @brief Get the HSP Outputs enabling status.
   * @param  hmw  Pointer to a @ref hsp_engine_context_t.
-  * @retval HSP_CORE_OK     Operation successful.
-  * @retval HSP_CORE_ERROR  Operation failed.
+  * @retval 0U  TRGO Disabled.
+  * @retval > 0U TRGO Enabled.
   */
-uint32_t HSP_CORE_OUTPUT_IsEnabled(hsp_engine_context_t *hmw)
+uint32_t HSP_CORE_OUTPUT_IsEnabled(const hsp_engine_context_t *hmw)
 {
   HSP_ASSERT_DBG_PARAM((hmw != NULL));
 
-  return HSP_HW_IF_OUTPUT_IsEnabled(hmw->hdriver);
+  return (uint32_t)HSP_HW_IF_OUTPUT_IsEnabled(&(hmw->hw_if_ctx));
 }
 
 /**
@@ -272,7 +294,7 @@ hsp_core_status_t HSP_CORE_EnableSmartClocking(hsp_engine_context_t *hmw, hsp_co
 
   HSP_ASSERT_DBG_STATE(hmw->global_state, (uint32_t)HSP_CORE_STATE_IDLE);
 
-  if (HSP_HW_IF_EnableSmartClocking(hmw->hdriver, (uint32_t)clock) != HSP_IF_OK)
+  if (HSP_HW_IF_EnableSmartClocking(&(hmw->hw_if_ctx), (uint32_t)clock) != HSP_IF_OK)
   {
     return HSP_CORE_ERROR;
   }
@@ -293,7 +315,7 @@ hsp_core_status_t HSP_CORE_DisableSmartClocking(hsp_engine_context_t *hmw, hsp_c
 
   HSP_ASSERT_DBG_STATE(hmw->global_state, (uint32_t)HSP_CORE_STATE_IDLE);
 
-  if (HSP_HW_IF_DisableSmartClocking(hmw->hdriver, (uint32_t)clock) != HSP_IF_OK)
+  if (HSP_HW_IF_DisableSmartClocking(&(hmw->hw_if_ctx), (uint32_t)clock) != HSP_IF_OK)
   {
     return HSP_CORE_ERROR;
   }
@@ -308,12 +330,13 @@ hsp_core_status_t HSP_CORE_DisableSmartClocking(hsp_engine_context_t *hmw, hsp_c
   * @retval HSP_CORE_SMART_CLOCKING_DISABLED  SmartClocking is disabled.
   * @retval HSP_CORE_SMART_CLOCKING_ENABLED   SmartClocking is enabled.
   */
-hsp_core_smart_clocking_status_t HSP_CORE_GetSmartClockingStatus(hsp_engine_context_t *hmw,
+hsp_core_smart_clocking_status_t HSP_CORE_GetSmartClockingStatus(const hsp_engine_context_t *hmw,
                                                                  hsp_core_smart_clocking_t clock)
 {
   HSP_ASSERT_DBG_PARAM((hmw != NULL));
 
-  return HSP_CORE_SMART_CLOCKING_ENABLED;
+  return ((HSP_HW_IF_IsEnabledSmartClocking(&(hmw->hw_if_ctx), (uint32_t)clock) == 0U) ?
+          HSP_CORE_SMART_CLOCKING_DISABLED : HSP_CORE_SMART_CLOCKING_ENABLED);
 }
 
 /**
@@ -334,7 +357,7 @@ hsp_core_status_t HSP_CORE_Lock(hsp_engine_context_t *hmw)
   HSP_ASSERT_DBG_PARAM((hmw != NULL));
   HSP_ASSERT_DBG_STATE(hmw->global_state, (uint32_t)HSP_CORE_STATE_IDLE);
 
-  if (HSP_HW_IF_Lock(hmw->hdriver) != HSP_IF_OK)
+  if (HSP_HW_IF_Lock(&(hmw->hw_if_ctx)) != HSP_IF_OK)
   {
     return HSP_CORE_ERROR;
   }
@@ -348,17 +371,14 @@ hsp_core_status_t HSP_CORE_Lock(hsp_engine_context_t *hmw)
 
 /** @addtogroup HSP_CORE_Exported_Functions_Group10
   * @{
+A set of functions allowing to retrieve middleware state and BRAM resources information.
+ - HSP_CORE_GetState()         : return the HSP Engine state.
+ - HSP_CORE_GetBRAMResources() : return the HSP Engine BRAM resources pointer.
   */
 /**
-  * @brief Retrieve the Middleware state.
+  * @brief  Return the HSP Engine state.
   * @param  hmw  Pointer to a @ref hsp_engine_context_t.
-  * @retval HSP_CORE_STATE_RESET
-  * @retval HSP_CORE_STATE_FW_LOADED
-  * @retval HSP_CORE_STATE_READY
-  * @retval HSP_CORE_STATE_IDLE
-  * @retval HSP_CORE_STATE_PROCLIST_RECORDING
-  * @retval HSP_CORE_STATE_CNN_ACTIVE
-  * @retval HSP_CORE_STATE_FAULT
+  * @return hsp_core_state_t enum value.
   */
 hsp_core_state_t HSP_CORE_GetState(const hsp_engine_context_t *hmw)
 {
@@ -381,59 +401,17 @@ hsp_core_state_t HSP_CORE_GetState(const hsp_engine_context_t *hmw)
   * @retval HSP_CORE_OK     Operation successful.
   * @retval HSP_CORE_ERROR  Operation failed.
   */
-hsp_core_status_t HSP_CORE_RegisterErrorCallback(hsp_engine_context_t *hmw, p_hsp_engine_two_params_cb_t p_callback)
+hsp_core_status_t HSP_CORE_RegisterErrorCallback(hsp_engine_context_t *hmw, p_hsp_engine_error_cb_t p_callback)
 {
   HSP_ASSERT_DBG_PARAM((hmw != NULL));
 
-  if (HSP_HW_IF_RegisterErrorCallback(hmw->hdriver, p_callback) != HSP_IF_OK)
+  if (HSP_HW_IF_RegisterErrorCallback(&(hmw->hw_if_ctx), p_callback) != HSP_IF_OK)
   {
     return HSP_CORE_ERROR;
   }
 
   return HSP_CORE_OK;
 }
-
-#if defined(USE_HSP_ENGINE_STREAM_BUFFER) && (USE_HSP_ENGINE_STREAM_BUFFER == 1U)
-/**
-  * @brief  Register a User HSP callback for STREAM Buffer Write complete interrupt.
-  * @param  hmw  Pointer to a @ref hsp_engine_context_t.
-  * @param  p_callback  Pointer to the callback function.
-  * @retval HSP_CORE_OK     Operation successful.
-  * @retval HSP_CORE_ERROR  Operation failed.
-  */
-hsp_core_status_t HSP_CORE_RegisterStreamBufferWriteCpltCallback(hsp_engine_context_t *hmw,
-                                                                 p_hsp_engine_one_param_cb_t p_callback)
-{
-  HSP_ASSERT_DBG_PARAM((hmw != NULL));
-
-  if (HSP_HW_IF_RegisterStreamBufferWriteCpltCallback(hmw->hdriver, p_callback) != HSP_IF_OK)
-  {
-    return HSP_CORE_ERROR;
-  }
-
-  return HSP_CORE_OK;
-}
-
-/**
-  * @brief  Register a User HSP callback for STREAM Buffer Read complete interrupt.
-  * @param  hmw  Pointer to a @ref hsp_engine_context_t.
-  * @param  p_callback  Pointer to the callback function.
-  * @retval HSP_CORE_OK     Operation successful.
-  * @retval HSP_CORE_ERROR  Operation failed.
-  */
-hsp_core_status_t HSP_CORE_RegisterStreamBufferReadCpltCallback(hsp_engine_context_t *hmw,
-                                                                p_hsp_engine_one_param_cb_t p_callback)
-{
-  HSP_ASSERT_DBG_PARAM((hmw != NULL));
-
-  if (HSP_HW_IF_RegisterStreamBufferReadCpltCallback(hmw->hdriver, p_callback) != HSP_IF_OK)
-  {
-    return HSP_CORE_ERROR;
-  }
-
-  return HSP_CORE_OK;
-}
-#endif /* USE_HSP_ENGINE_STREAM_BUFFER */
 
 /**
   * @}
@@ -454,7 +432,7 @@ static hsp_core_status_t HSP_CORE_LoadFW(hsp_engine_context_t *hmw)
   HSP_ASSERT_DBG_PARAM((hmw != NULL));
   HSP_ASSERT_DBG_STATE(hmw->global_state, (uint32_t)HSP_CORE_STATE_RESET);
 
-  if (HSP_HW_IF_LoadFW(hmw->hdriver, hsp_fw_getcram(), hsp_fw_getdram()) != HSP_IF_OK)
+  if (HSP_HW_IF_LoadFW(&(hmw->hw_if_ctx), hsp_fw_getcram(), hsp_fw_getdram()) != HSP_IF_OK)
   {
     return HSP_CORE_ERROR;
   }
@@ -473,20 +451,29 @@ static hsp_core_status_t HSP_CORE_LoadFW(hsp_engine_context_t *hmw)
 static hsp_core_status_t HSP_CORE_LoadPlugins(hsp_engine_context_t *hmw)
 {
   HSP_ASSERT_DBG_PARAM((hmw != NULL));
+  uint32_t *p_cmd_id;
 
   /* Load a set of Plugins */
-  for (uint32_t id = 0UL; id < HSP_PLUGIN_ARRAY_SIZE; id++)
+  for (uint32_t id = 0UL; id < HSP_PLUGINS_COUNT; id++)
   {
-    hsp_core_plugin_t plugin = HSP_PLUGIN_ARRAY_NAME[id];
-    if (HSP_HW_IF_LoadPlugin(hmw->hdriver, plugin.p_bin, plugin.size_byte) != HSP_IF_OK)
+    if (HSP_HW_IF_LoadPlugin(hmw->hdriver, a_hsp_plugins[id]->p_binary, a_hsp_plugins[id]->size_byte) != HSP_IF_OK)
     {
       return HSP_CORE_ERROR;
     }
+    /* Build plugin cmd id according index of the load */
+    p_cmd_id = (uint32_t *)a_hsp_plugins[id]->cmd_plug;
+    p_cmd_id[0] = p_cmd_id[0] + (id << HSP_KER_PLG_IDX_SHIFT);
+    p_cmd_id[1] = p_cmd_id[1] + (id << HSP_KER_PLG_IDX_SHIFT);
+    p_cmd_id[1] = (p_cmd_id[1] & HSP_KER_PLG_IDX_MSK) >> HSP_KER_PLG_IDX_SHIFT;
+    /* Multiply plug ID number by scaling factor */
+    p_cmd_id[1] = p_cmd_id[1] * HSP_DIRECT_CMD_PLUG_ID_SCALE;
+    /* Then add plug ID offset */
+    p_cmd_id[1] = p_cmd_id[1] + HSP_DIRECT_CMD_PLUG_ID_OFFSET;
   }
+
   return HSP_CORE_OK;
 }
 #endif /* USE_HSP_PLUGIN */
-
 /**
   * @}
   */

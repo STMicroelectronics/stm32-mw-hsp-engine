@@ -23,7 +23,7 @@ extern "C" {
 
 /* Includes ------------------------------------------------------------------*/
 #include "hsp_conf.h"
-#include "hsp_if_conf.h"
+#include "hsp_engine_rsrc_map.h"
 #include "hsp_core.h"
 #include "hsp_bram.h"
 #if (USE_HSP_MODULES_PROCLIST_COMPLEX == 1)   || (USE_HSP_MODULES_PROCLIST_CONDITIONAL == 1)  \

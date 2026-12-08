@@ -3,6 +3,7 @@
   * @file    hsp_direct_command.c
   * @brief   This file implements the HSP Direct Command functions
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.
@@ -75,12 +76,12 @@ static uint32_t get_fft_attr(uint32_t log2Nbp, uint32_t bitrev, uint32_t ifftFla
 void HSP_ACC_Rfft_WriteParam(hsp_engine_context_t *hmw, float32_t *buff, uint32_t log2Nbp, uint8_t ifftFlag,
                              uint8_t bitrev, uint8_t fftVariant)
 {
-  HSP_HW_IF_WRITE_PARAMR2((get_fft_attr(log2Nbp - 1U, bitrev, ifftFlag)));
-  HSP_HW_IF_WRITE_PARAMR3(((uint32_t)(1U << (log2Nbp - 1U))));
-  HSP_HW_IF_WRITE_PARAMR4(((uint32_t)log2Nbp - 1U));
-  HSP_HW_IF_WRITE_PARAMR5(((uint32_t)ifftFlag));
-  HSP_HW_IF_WRITE_PARAMR6(((uint32_t)fftVariant));
-  HSP_HW_IF_WRITE_DCMDPTR0(((uint32_t)buff));
+  HSP_HW_IF_WRITE_PARAMR2(hmw, (get_fft_attr(log2Nbp - 1U, bitrev, ifftFlag)));
+  HSP_HW_IF_WRITE_PARAMR3(hmw, ((uint32_t)(1U << (log2Nbp - 1U))));
+  HSP_HW_IF_WRITE_PARAMR4(hmw, ((uint32_t)log2Nbp - 1U));
+  HSP_HW_IF_WRITE_PARAMR5(hmw, ((uint32_t)ifftFlag));
+  HSP_HW_IF_WRITE_PARAMR6(hmw, ((uint32_t)fftVariant));
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, ((uint32_t)buff));
 }
 
 /**
@@ -94,11 +95,11 @@ void HSP_ACC_Rfft_WriteParam(hsp_engine_context_t *hmw, float32_t *buff, uint32_
 void HSP_ACC_Fft_WriteParam(hsp_engine_context_t *hmw, float32_t *buff, uint32_t log2Nbp, uint8_t ifftFlag,
                             uint8_t bitrev)
 {
-  HSP_HW_IF_WRITE_PARAMR2((get_fft_attr(log2Nbp, bitrev, ifftFlag)));
-  HSP_HW_IF_WRITE_PARAMR3((uint32_t)(1U << log2Nbp));
-  HSP_HW_IF_WRITE_PARAMR4((uint32_t)log2Nbp);
-  HSP_HW_IF_WRITE_PARAMR5((uint32_t)ifftFlag);
-  HSP_HW_IF_WRITE_DCMDPTR0((uint32_t)buff);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, (get_fft_attr(log2Nbp, bitrev, ifftFlag)));
+  HSP_HW_IF_WRITE_PARAMR3(hmw, (uint32_t)(1U << log2Nbp));
+  HSP_HW_IF_WRITE_PARAMR4(hmw, (uint32_t)log2Nbp);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, (uint32_t)ifftFlag);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, (uint32_t)buff);
 }
 
 /**
@@ -109,11 +110,11 @@ void HSP_ACC_Fft_WriteParam(hsp_engine_context_t *hmw, float32_t *buff, uint32_t
   */
 void HSP_ACC_Dct_WriteParam(hsp_engine_context_t *hmw, float32_t *buff, uint32_t log2Nbp)
 {
-  HSP_HW_IF_WRITE_PARAMR2((get_fft_attr(log2Nbp, 1U, 0U)));
-  HSP_HW_IF_WRITE_PARAMR3((uint32_t)(1U << log2Nbp));
-  HSP_HW_IF_WRITE_PARAMR4((uint32_t)log2Nbp);
-  HSP_HW_IF_WRITE_PARAMR5((uint32_t)0U);
-  HSP_HW_IF_WRITE_DCMDPTR0((uint32_t)buff);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, (get_fft_attr(log2Nbp, 1U, 0U)));
+  HSP_HW_IF_WRITE_PARAMR3(hmw, (uint32_t)(1U << log2Nbp));
+  HSP_HW_IF_WRITE_PARAMR4(hmw, (uint32_t)log2Nbp);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, (uint32_t)0U);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, (uint32_t)buff);
 }
 
 /**
@@ -124,11 +125,11 @@ void HSP_ACC_Dct_WriteParam(hsp_engine_context_t *hmw, float32_t *buff, uint32_t
   */
 void HSP_ACC_IDct_WriteParam(hsp_engine_context_t *hmw, float32_t *buff, uint32_t log2Nbp)
 {
-  HSP_HW_IF_WRITE_PARAMR2((get_fft_attr(log2Nbp, 1U, 1U)));
-  HSP_HW_IF_WRITE_PARAMR3((uint32_t)(1U << log2Nbp));
-  HSP_HW_IF_WRITE_PARAMR4((uint32_t)log2Nbp);
-  HSP_HW_IF_WRITE_PARAMR5((uint32_t)1U);
-  HSP_HW_IF_WRITE_DCMDPTR0((uint32_t)buff);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, (get_fft_attr(log2Nbp, 1U, 1U)));
+  HSP_HW_IF_WRITE_PARAMR3(hmw, (uint32_t)(1U << log2Nbp));
+  HSP_HW_IF_WRITE_PARAMR4(hmw, (uint32_t)log2Nbp);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, (uint32_t)1U);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, (uint32_t)buff);
 }
 
 /**
@@ -141,9 +142,9 @@ void HSP_ACC_IDct_WriteParam(hsp_engine_context_t *hmw, float32_t *buff, uint32_
 void HSP_ACC_VectIOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, uint32_t outBuff,
                                 uint32_t nbSamples)
 {
-  HSP_HW_IF_WRITE_PARAMR2(nbSamples);
-  HSP_HW_IF_WRITE_DCMDPTR0(inBuff);
-  HSP_HW_IF_WRITE_DCMDPTR1(outBuff);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, nbSamples);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, inBuff);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, outBuff);
 }
 
 /**
@@ -157,10 +158,10 @@ void HSP_ACC_VectIOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, uint
 void HSP_ACC_VectIIOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inABuff, uint32_t inBBuff,
                                  uint32_t outBuff, uint32_t nbSamples)
 {
-  HSP_HW_IF_WRITE_PARAMR3(nbSamples);
-  HSP_HW_IF_WRITE_DCMDPTR0(inABuff);
-  HSP_HW_IF_WRITE_DCMDPTR1(inBBuff);
-  HSP_HW_IF_WRITE_DCMDPTR2(outBuff);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, nbSamples);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, inABuff);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, inBBuff);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, outBuff);
 }
 
 /**
@@ -175,11 +176,11 @@ void HSP_ACC_VectIIOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inABuff, ui
 void HSP_ACC_VectIIOOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inABuff, uint32_t inBBuff,
                                   uint32_t outBuffA, uint32_t outBuffB, uint32_t nbSamples)
 {
-  HSP_HW_IF_WRITE_PARAMR3(outBuffB);
-  HSP_HW_IF_WRITE_PARAMR4(nbSamples);
-  HSP_HW_IF_WRITE_DCMDPTR0(inABuff);
-  HSP_HW_IF_WRITE_DCMDPTR1(inBBuff);
-  HSP_HW_IF_WRITE_DCMDPTR2(outBuffA);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, outBuffB);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, nbSamples);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, inABuff);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, inBBuff);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, outBuffA);
 }
 
 /**
@@ -193,10 +194,10 @@ void HSP_ACC_VectIIOOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inABuff, u
 void HSP_ACC_VectIIVOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, uint32_t uValue, uint32_t outBuff,
                                   uint32_t nbSamples)
 {
-  HSP_HW_IF_WRITE_PARAMR1(uValue);
-  HSP_HW_IF_WRITE_PARAMR3(nbSamples);
-  HSP_HW_IF_WRITE_DCMDPTR0(inBuff);
-  HSP_HW_IF_WRITE_DCMDPTR1(outBuff);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, uValue);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, nbSamples);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, inBuff);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, outBuff);
 }
 
 /**
@@ -211,11 +212,11 @@ void HSP_ACC_VectIIVOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, ui
 void HSP_ACC_VectIIOSS_WriteParam(hsp_engine_context_t *hmw, uint32_t inABuff, uint32_t inBBuff,
                                   uint32_t outBuff, uint32_t nbSamplesA, uint32_t nbSamplesB)
 {
-  HSP_HW_IF_WRITE_PARAMR3(nbSamplesA);
-  HSP_HW_IF_WRITE_PARAMR4(nbSamplesB);
-  HSP_HW_IF_WRITE_DCMDPTR0(inABuff);
-  HSP_HW_IF_WRITE_DCMDPTR1(inBBuff);
-  HSP_HW_IF_WRITE_DCMDPTR2(outBuff);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, nbSamplesA);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, nbSamplesB);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, inABuff);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, inBBuff);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, outBuff);
 }
 
 /**
@@ -232,10 +233,10 @@ void HSP_ACC_VectIFVOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, fl
   hsp_u32_f32_t val;
 
   val.f32 = fValue;
-  HSP_HW_IF_WRITE_PARAMR1(val.u32);
-  HSP_HW_IF_WRITE_PARAMR3(nbSamples);
-  HSP_HW_IF_WRITE_DCMDPTR0(inBuff);
-  HSP_HW_IF_WRITE_DCMDPTR1(outBuff);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, val.u32);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, nbSamples);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, inBuff);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, outBuff);
 }
 
 /**
@@ -249,13 +250,13 @@ void HSP_ACC_VectIFVOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, fl
 void HSP_ACC_MatInv_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, uint32_t outBuff, uint32_t nRows,
                                uint32_t nCols)
 {
-  HSP_HW_IF_WRITE_PARAMR0(nRows);
-  HSP_HW_IF_WRITE_PARAMR1(nCols);
-  HSP_HW_IF_WRITE_PARAMR3(nRows);
-  HSP_HW_IF_WRITE_PARAMR4(nCols);
-  HSP_HW_IF_WRITE_PARAMR6(1U);
-  HSP_HW_IF_WRITE_DCMDPTR0(inBuff);
-  HSP_HW_IF_WRITE_DCMDPTR1(outBuff);
+  HSP_HW_IF_WRITE_PARAMR0(hmw, nRows);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, nCols);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, nRows);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, nCols);
+  HSP_HW_IF_WRITE_PARAMR6(hmw, 1U);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, inBuff);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, outBuff);
 }
 
 /**
@@ -273,15 +274,15 @@ void HSP_ACC_MatMult_WriteParam(hsp_engine_context_t *hmw, uint32_t inABuff, uin
                                 uint32_t outBuff, uint32_t nRowsA, uint32_t nColsA,
                                 uint32_t nRowsB, uint32_t nColsB)
 {
-  HSP_HW_IF_WRITE_PARAMR0(nRowsA);
-  HSP_HW_IF_WRITE_PARAMR1(nColsA);
-  HSP_HW_IF_WRITE_PARAMR3(nRowsB);
-  HSP_HW_IF_WRITE_PARAMR4(nColsB);
-  HSP_HW_IF_WRITE_PARAMR6(nRowsA);
-  HSP_HW_IF_WRITE_PARAMR7(nColsB);
-  HSP_HW_IF_WRITE_DCMDPTR0(inABuff);
-  HSP_HW_IF_WRITE_DCMDPTR1(inBBuff);
-  HSP_HW_IF_WRITE_DCMDPTR2(outBuff);
+  HSP_HW_IF_WRITE_PARAMR0(hmw, nRowsA);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, nColsA);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, nRowsB);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, nColsB);
+  HSP_HW_IF_WRITE_PARAMR6(hmw, nRowsA);
+  HSP_HW_IF_WRITE_PARAMR7(hmw, nColsB);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, inABuff);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, inBBuff);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, outBuff);
 }
 
 /**
@@ -295,12 +296,12 @@ void HSP_ACC_MatMult_WriteParam(hsp_engine_context_t *hmw, uint32_t inABuff, uin
 void HSP_ACC_MatTrans_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, uint32_t outBuff, uint32_t nRows,
                                  uint32_t nCols)
 {
-  HSP_HW_IF_WRITE_PARAMR0(nRows);
-  HSP_HW_IF_WRITE_PARAMR1(nCols);
-  HSP_HW_IF_WRITE_PARAMR3(nCols);
-  HSP_HW_IF_WRITE_PARAMR4(nRows);
-  HSP_HW_IF_WRITE_DCMDPTR0(inBuff);
-  HSP_HW_IF_WRITE_DCMDPTR1(outBuff);
+  HSP_HW_IF_WRITE_PARAMR0(hmw, nRows);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, nCols);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, nCols);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, nRows);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, inBuff);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, outBuff);
 }
 
 /**
@@ -315,11 +316,11 @@ void HSP_ACC_MatTrans_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, uin
 void HSP_ACC_Filter_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, uint32_t coefBBuff,
                                hsp_filter_state_identifier_t stateId, uint32_t outBuff, uint32_t nbSamples)
 {
-  HSP_HW_IF_WRITE_PARAMR4(nbSamples);
-  HSP_HW_IF_WRITE_DCMDPTR0(inBuff);
-  HSP_HW_IF_WRITE_DCMDPTR1(coefBBuff);
-  HSP_HW_IF_WRITE_PARAMR3((uint32_t)((hsp_hw_if_filter_state_t *)stateId)->addrHsp);
-  HSP_HW_IF_WRITE_DCMDPTR2(outBuff);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, nbSamples);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, inBuff);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, coefBBuff);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, (uint32_t)((hsp_hw_if_filter_state_t *)stateId)->addrHsp);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, outBuff);
 
 }
 
@@ -337,12 +338,12 @@ void HSP_ACC_FirDecimate_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, 
                                     hsp_filter_state_identifier_t stateId, uint32_t outBuff,
                                     uint32_t nbSamples, uint32_t decimFactor)
 {
-  HSP_HW_IF_WRITE_PARAMR4(nbSamples);
-  HSP_HW_IF_WRITE_DCMDPTR0(inBuff);
-  HSP_HW_IF_WRITE_DCMDPTR1(coefBBuff);
-  HSP_HW_IF_WRITE_PARAMR3((uint32_t)((hsp_hw_if_fir_decimate_filter_state_t *)stateId)->addrHsp);
-  HSP_HW_IF_WRITE_PARAMR5(decimFactor);
-  HSP_HW_IF_WRITE_DCMDPTR2(outBuff);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, nbSamples);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, inBuff);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, coefBBuff);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, (uint32_t)((hsp_hw_if_fir_decimate_filter_state_t *)stateId)->addrHsp);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, decimFactor);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, outBuff);
 }
 
 /**
@@ -357,11 +358,11 @@ void HSP_ACC_FirDecimate_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, 
 void HSP_ACC_Conv_WriteParam(hsp_engine_context_t *hmw, uint32_t inABuff, uint32_t inBBuff,
                              uint32_t outBuff, uint32_t sizeA, uint32_t sizeB)
 {
-  HSP_HW_IF_WRITE_PARAMR3(sizeA);
-  HSP_HW_IF_WRITE_PARAMR4(sizeB);
-  HSP_HW_IF_WRITE_DCMDPTR0(inABuff);
-  HSP_HW_IF_WRITE_DCMDPTR1(inBBuff);
-  HSP_HW_IF_WRITE_DCMDPTR2(outBuff);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, sizeA);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, sizeB);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, inABuff);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, inBBuff);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, outBuff);
 }
 
 /**
@@ -378,12 +379,12 @@ void HSP_ACC_FltBank_WriteParam(hsp_engine_context_t *hmw, uint32_t spectrCol, u
                                 uint32_t idxSize, uint32_t coef, uint32_t fltbankCol,
                                 uint32_t nFltbanks)
 {
-  HSP_HW_IF_WRITE_PARAMR5(nFltbanks);
-  HSP_HW_IF_WRITE_DCMDPTR0(spectrCol);
-  HSP_HW_IF_WRITE_DCMDPTR1(coef);
-  HSP_HW_IF_WRITE_PARAMR2(startIdx);
-  HSP_HW_IF_WRITE_PARAMR3(idxSize);
-  HSP_HW_IF_WRITE_DCMDPTR2(fltbankCol);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, nFltbanks);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, spectrCol);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, coef);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, startIdx);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, idxSize);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, fltbankCol);
 }
 
 #if defined(__HSP_DMA__)
@@ -404,14 +405,14 @@ void HSP_ACC_FltBankExtC_WriteParam(hsp_engine_context_t *hmw, uint32_t spectrCo
                                     uint32_t idxSize, uint32_t coef, uint32_t fltbankCol,
                                     uint32_t nFltbanks, uint32_t dmaAdd, uint32_t dmaSize)
 {
-  HSP_HW_IF_WRITE_PARAMR5(nFltbanks);
-  HSP_HW_IF_WRITE_DCMDPTR0(spectrCol);
-  HSP_HW_IF_WRITE_PARAMR6(dmaAdd);
-  HSP_HW_IF_WRITE_DCMDPTR1(coef);
-  HSP_HW_IF_WRITE_PARAMR2(startIdx);
-  HSP_HW_IF_WRITE_PARAMR3(idxSize);
-  HSP_HW_IF_WRITE_PARAMR7(dmaSize / 2U);
-  HSP_HW_IF_WRITE_DCMDPTR2(fltbankCol);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, nFltbanks);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, spectrCol);
+  HSP_HW_IF_WRITE_PARAMR6(hmw, dmaAdd);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, coef);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, startIdx);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, idxSize);
+  HSP_HW_IF_WRITE_PARAMR7(hmw, dmaSize / 2U);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, fltbankCol);
 }
 #endif /* __HSP_DMA__ */
 
@@ -434,14 +435,14 @@ void HSP_ACC_Lms_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, uint32_t
   hsp_u32_f32_t val;
   val.f32 = mu;
 
-  HSP_HW_IF_WRITE_PARAMR6(nbSamples);
-  HSP_HW_IF_WRITE_DCMDPTR0(inBuff);
-  HSP_HW_IF_WRITE_PARAMR3((uint32_t)((hsp_hw_if_filter_state_t *)stateId)->addrHsp);
-  HSP_HW_IF_WRITE_DCMDPTR1(coefBBuff);
-  HSP_HW_IF_WRITE_PARAMR4(refBuff);
-  HSP_HW_IF_WRITE_PARAMR5(errBuff);
-  HSP_HW_IF_WRITE_PARAMR7(val.u32);
-  HSP_HW_IF_WRITE_DCMDPTR2(outBuff);
+  HSP_HW_IF_WRITE_PARAMR6(hmw, nbSamples);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, inBuff);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, (uint32_t)((hsp_hw_if_filter_state_t *)stateId)->addrHsp);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, coefBBuff);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, refBuff);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, errBuff);
+  HSP_HW_IF_WRITE_PARAMR7(hmw, val.u32);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, outBuff);
 }
 
 /**
@@ -458,12 +459,12 @@ void HSP_ACC_IirLattice_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, u
                                    uint32_t svCoeff, hsp_filter_state_identifier_t stateId,
                                    uint32_t outBuff, uint32_t nbSamples)
 {
-  HSP_HW_IF_WRITE_PARAMR4(nbSamples);
-  HSP_HW_IF_WRITE_DCMDPTR0(inBuff);
-  HSP_HW_IF_WRITE_DCMDPTR1(skCoeff);
-  HSP_HW_IF_WRITE_PARAMR5(svCoeff);
-  HSP_HW_IF_WRITE_PARAMR3((uint32_t)((hsp_hw_if_filter_state_t *)stateId)->addrHsp);
-  HSP_HW_IF_WRITE_DCMDPTR2(outBuff);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, nbSamples);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, inBuff);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, skCoeff);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, svCoeff);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, (uint32_t)((hsp_hw_if_filter_state_t *)stateId)->addrHsp);
+  HSP_HW_IF_WRITE_DCMDPTR2(hmw, outBuff);
 }
 
 /**
@@ -478,9 +479,9 @@ void HSP_ACC_StateBuffer_WriteParam(hsp_engine_context_t *hmw, hsp_filter_state_
                                     uint32_t mulSize, uint32_t addSize, uint32_t buffer)
 {
   hsp_hw_if_filter_state_t *pFilter = (hsp_hw_if_filter_state_t *)stateId;
-  HSP_HW_IF_WRITE_PARAMR1((uint32_t)pFilter->addrHsp);
-  HSP_HW_IF_WRITE_PARAMR2((uint32_t)((pFilter->size) * mulSize) + addSize);
-  HSP_HW_IF_WRITE_DCMDPTR0(buffer);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, (uint32_t)pFilter->addrHsp);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, (uint32_t)((pFilter->size) * mulSize) + addSize);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, buffer);
 }
 
 /**
@@ -493,9 +494,9 @@ void HSP_ACC_FirDecimateStateBuffer_WriteParam(hsp_engine_context_t *hmw, uint32
                                                uint32_t buffer)
 {
   hsp_hw_if_fir_decimate_filter_state_t *pFilter = (hsp_hw_if_fir_decimate_filter_state_t *)stateId;
-  HSP_HW_IF_WRITE_PARAMR1((uint32_t)pFilter->addrHsp);
-  HSP_HW_IF_WRITE_PARAMR2((uint32_t)pFilter->size);
-  HSP_HW_IF_WRITE_DCMDPTR0(buffer);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, (uint32_t)pFilter->addrHsp);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, (uint32_t)pFilter->size);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, buffer);
 }
 
 #if defined(__HSP_DMA__)
@@ -514,12 +515,12 @@ void HSP_ACC_FirDecimateStateBuffer_WriteParam(hsp_engine_context_t *hmw, uint32
 void HSP_ACC_Crc32_WriteParam(hsp_engine_context_t *hmw, uint32_t pState, uint32_t pCRC, uint32_t blockSize,
                               uint32_t posFEOR, uint32_t posFEOB, uint32_t memType)
 {
-  HSP_HW_IF_WRITE_PARAMR2(blockSize);
-  HSP_HW_IF_WRITE_PARAMR3(memType);
-  HSP_HW_IF_WRITE_PARAMR4(posFEOR);
-  HSP_HW_IF_WRITE_PARAMR5(posFEOB);
-  HSP_HW_IF_WRITE_DCMDPTR0(pState);
-  HSP_HW_IF_WRITE_DCMDPTR1(pCRC);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, blockSize);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, memType);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, posFEOR);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, posFEOB);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, pState);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, pCRC);
 }
 
 /**
@@ -540,16 +541,16 @@ void HSP_ACC_BackgroundExt2Int_WriteParam(hsp_engine_context_t *hmw, uint32_t in
                                           uint32_t nbElem, uint32_t eltFormat, uint32_t pingpong,
                                           uint32_t dmaChan, uint32_t perIdx, uint32_t pingPl, uint32_t pongPl)
 {
-  HSP_HW_IF_WRITE_PARAMR0(dmaChan);
-  HSP_HW_IF_WRITE_PARAMR1(inAddr);
-  HSP_HW_IF_WRITE_PARAMR2(nbElem);
-  HSP_HW_IF_WRITE_PARAMR3(eltFormat);
-  HSP_HW_IF_WRITE_PARAMR4(pingpong);
-  HSP_HW_IF_WRITE_PARAMR5(pingPl);
-  HSP_HW_IF_WRITE_PARAMR6(pongPl);
-  HSP_HW_IF_WRITE_PARAMR7(perIdx);
-  HSP_HW_IF_WRITE_PARAMR8(HSP_DMA_DC_PER2MEM);
-  HSP_HW_IF_WRITE_DCMDPTR0(ouAddr);
+  HSP_HW_IF_WRITE_PARAMR0(hmw, dmaChan);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, inAddr);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, nbElem);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, eltFormat);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, pingpong);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, pingPl);
+  HSP_HW_IF_WRITE_PARAMR6(hmw, pongPl);
+  HSP_HW_IF_WRITE_PARAMR7(hmw, perIdx);
+  HSP_HW_IF_WRITE_PARAMR8(hmw, HSP_DMA_DC_PER2MEM);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, ouAddr);
 }
 
 /**
@@ -570,16 +571,16 @@ void HSP_ACC_BackgroundInt2Ext_WriteParam(hsp_engine_context_t *hmw, uint32_t in
                                           uint32_t nbElem, uint32_t eltFormat, uint32_t pingpong,
                                           uint32_t dmaChan, uint32_t perIdx, uint32_t pingPl, uint32_t pongPl)
 {
-  HSP_HW_IF_WRITE_PARAMR0(dmaChan);
-  HSP_HW_IF_WRITE_PARAMR1(ouAddr);
-  HSP_HW_IF_WRITE_PARAMR2(nbElem);
-  HSP_HW_IF_WRITE_PARAMR3(eltFormat);
-  HSP_HW_IF_WRITE_PARAMR4(pingpong);
-  HSP_HW_IF_WRITE_PARAMR5(pingPl);
-  HSP_HW_IF_WRITE_PARAMR6(pongPl);
-  HSP_HW_IF_WRITE_PARAMR7(perIdx);
-  HSP_HW_IF_WRITE_PARAMR8(HSP_DMA_DC_MEM2PER);
-  HSP_HW_IF_WRITE_DCMDPTR0(inAddr);
+  HSP_HW_IF_WRITE_PARAMR0(hmw, dmaChan);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, ouAddr);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, nbElem);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, eltFormat);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, pingpong);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, pingPl);
+  HSP_HW_IF_WRITE_PARAMR6(hmw, pongPl);
+  HSP_HW_IF_WRITE_PARAMR7(hmw, perIdx);
+  HSP_HW_IF_WRITE_PARAMR8(hmw, HSP_DMA_DC_MEM2PER);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, inAddr);
 }
 
 /**
@@ -592,9 +593,9 @@ void HSP_ACC_BackgroundInt2Ext_WriteParam(hsp_engine_context_t *hmw, uint32_t in
   */
 void HSP_ACC_BackgroundSuspendResumeExt2Int_WriteParam(hsp_engine_context_t *hmw, uint32_t dmaChan, uint32_t flag)
 {
-  HSP_HW_IF_WRITE_PARAMR0(dmaChan);
-  HSP_HW_IF_WRITE_PARAMR1(flag);
-  HSP_HW_IF_WRITE_DCMDPTR0(flag);
+  HSP_HW_IF_WRITE_PARAMR0(hmw, dmaChan);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, flag);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, flag);
 }
 
 /**
@@ -614,11 +615,11 @@ void HSP_ACC_VectIFVFVOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, 
 
   valA.f32 = fValueA;
   valB.f32 = fValueB;
-  HSP_HW_IF_WRITE_PARAMR2(valA.u32);
-  HSP_HW_IF_WRITE_PARAMR3(nbSamples);
-  HSP_HW_IF_WRITE_PARAMR4(valB.u32);
-  HSP_HW_IF_WRITE_DCMDPTR0(inBuff);
-  HSP_HW_IF_WRITE_DCMDPTR1(outBuff);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, valA.u32);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, nbSamples);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, valB.u32);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, inBuff);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, outBuff);
 }
 #endif /* __HSPDMA__ */
 
@@ -631,10 +632,10 @@ void HSP_ACC_VectIFVFVOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, 
   */
 void HSP_ACC_Counter_WriteParam(hsp_engine_context_t *hmw, uint32_t cntIdx, uint32_t val, uint32_t type)
 {
-  HSP_HW_IF_WRITE_PARAMR0(cntIdx);
-  HSP_HW_IF_WRITE_PARAMR1(val);
-  HSP_HW_IF_WRITE_PARAMR2(type);
-  HSP_HW_IF_WRITE_DCMDPTR0(0U);
+  HSP_HW_IF_WRITE_PARAMR0(hmw, cntIdx);
+  HSP_HW_IF_WRITE_PARAMR1(hmw, val);
+  HSP_HW_IF_WRITE_PARAMR2(hmw, type);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, 0U);
 }
 
 /**

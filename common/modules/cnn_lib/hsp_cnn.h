@@ -3,6 +3,7 @@
   * @file    hsp_cnn.h
   * @brief   API for HSP CNN functions
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.

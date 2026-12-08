@@ -25,6 +25,10 @@ extern "C" {
 /* Includes ------------------------------------------------------------------*/
 #include <stdint.h>
 #include <string.h>
+#if defined(USE_HSP_ENGINE_LEGACY_NAMES) && (USE_HSP_ENGINE_LEGACY_NAMES == 1)
+#include "legacy/hsp_engine_legacy.h"  /* Aliases file for old names compatibility */
+#endif /* USE_HSP_ENGINE_LEGACY_NAMES */
+#include "interface.h"
 #include "hsp_fw_def.h"
 
 #if defined(USE_HSP_ARM_MATH_TYPES) && (USE_HSP_ARM_MATH_TYPES == 1)
@@ -112,42 +116,6 @@ extern "C" {
   * @return mask
   */
 #define HSP_CORE_EVENT_ID_TO_BITMASK(event_id)  (1UL << event_id)
-
-#if defined(USE_HSP_ASSERT_DBG_PARAM) && (USE_HSP_ASSERT_DBG_PARAM == 1)
-/**
-  * @brief  The HSP_ASSERT_DBG_PARAM macro is used for function's parameters check.
-  * @param  expr If expr is false, it calls hsp_assert_dbg_param_failed function
-  *         which reports the name of the source file and the source
-  *         line number of the call that failed.
-  *         If expr is true, it returns no value.
-  * @retval None
-  */
-#define HSP_ASSERT_DBG_PARAM(expr) ((expr) ? (void)0U : hsp_assert_dbg_param_failed((uint8_t *)__FILE__, __LINE__))
-/* Exported functions ------------------------------------------------------- */
-void hsp_assert_dbg_param_failed(uint8_t *file, uint32_t line);
-#else /* USE_HSP_ASSERT_DBG_PARAM */
-#define HSP_ASSERT_DBG_PARAM(expr) ((void)0U)
-#endif /* USE_HSP_ASSERT_DBG_PARAM */
-
-#if defined(USE_HSP_ASSERT_DBG_STATE) && (USE_HSP_ASSERT_DBG_STATE == 1)
-/**
-  * @brief  The HSP_ASSERT_DBG_STATE macro is used for function's states check.
-  * @param  __STATE__ the state filed within the PPP handle
-  * @param  __VAL__ the authorized states value(s) to be checked
-  *                 can be a combination of states
-  * @note   if __STATE__ & __VAL__ is zero (unauthorized state) then
-  * @note   assert_dbg_state_failed function is called which reports
-  *         the name of the source file and the source line number of the call that failed.
-  *         if __STATE__ & __VAL__ is zero (unauthorized state) then, the HSP_ASSERT_DBG_STATE macro returns no value.
-  */
-#define HSP_ASSERT_DBG_STATE(__STATE__,__VAL__) (((((uint32_t)(__STATE__)) &  ((uint32_t)(__VAL__))) != 0U) ?  \
-                                                 (void)0U :                                                    \
-                                                 hsp_assert_dbg_state_failed((uint8_t *)__FILE__, __LINE__))
-/* Exported functions ------------------------------------------------------- */
-void hsp_assert_dbg_state_failed(uint8_t *file, uint32_t line);
-#else /* USE_HSP_ASSERT_DBG_STATE */
-#define HSP_ASSERT_DBG_STATE(__STATE__,__VAL__) ((void)0U)
-#endif /* USE_HSP_ASSERT_DBG_STATE */
 
 /** @brief Check the current Middleware handle state and move it to new state in an atomic way.
   * @param handle specifies the Middleware Handle.
@@ -287,34 +255,6 @@ typedef struct
 } hyp_dc_ppr1_sta_t;
 
 #endif /* __HSP_DMA__ */
-
-/**
-  * @brief HSP BRAM Handle Type Structure Definition
-  */
-typedef struct hsp_bram_handle_s hsp_bram_handle_t;
-
-/**
-  * @brief HSP BRAM Handle Structure Definition
-  */
-struct hsp_bram_handle_s
-{
-  uint32_t baseSharedAddr;          /*!< Base address of the shared memory */
-  uint32_t topSharedAddr;           /*!< Top address of the shared memory */
-  uint32_t currentSharedAddr;       /*!< Current top address of the shared memory */
-  uint32_t maxSizeToAllocate;       /*!< Maximum size that can be allocated */
-  uint32_t maxSizePersistent;       /*!< Maximum size that can be allocated in persistent memory */
-  uint32_t currentSharedOffset;     /*!< Start offset to allocate shared memory buffer */
-  uint32_t currentPersistentOffset; /*!< Start offset to allocate shared memory buffer */
-  int32_t  bramOffset;              /*!< Offset used to calculate HSP shared address */
-  uint32_t baseSharedAddrA;         /*!< Base address of the MEMA memory */
-  uint32_t baseSharedAddrB;         /*!< Base address of the MEMB memory */
-  uint32_t maxSizeToAllocateA;      /*!< Maximum size that can be allocated in MEMA */
-  uint32_t maxSizeToAllocateB;      /*!< Maximum size that can be allocated in MEMB */
-  uint32_t currentSharedAddrA;      /*!< Current top address of the shared memory MEMA */
-  uint32_t currentSharedAddrB;      /*!< Current top address of the shared memory MEMB */
-  uint32_t currentSharedOffsetA;    /*!< Start offset to allocate shared memory buffer in MEMA */
-  uint32_t currentSharedOffsetB;    /*!< Start offset to allocate shared memory buffer in MEMB */
-};
 
 /**
   * @}
@@ -496,37 +436,13 @@ struct hsp_engine_context_s
   void *hdriver;
   volatile hsp_core_state_t global_state;
 
-  hsp_bram_handle_t hbram; /*!< Handle for BRAM */
+  hsp_bram_handle_t hbram; /*!< Context for BRAM Interface */
+  hsp_hw_if_ctx_t hw_if_ctx; /*!< Context for HSP Hardware Interface */
 
-  void (* ErrorCallback)(uint32_t fw_error_code, uint32_t spe_error_inf);
-
-#if defined(USE_HSP_MODULES_PROCLIST) && (USE_HSP_MODULES_PROCLIST == 1U)
-  void (* ProcListEventCallback)(uint32_t pfct_events);
-#endif /* USE_HSP_MODULES_PROCLIST */
-#if defined(USE_HSP_ENGINE_STREAM_BUFFER) && (USE_HSP_ENGINE_STREAM_BUFFER == 1U)
-  int32_t *p_stream_tx_data[HSP_STREAM_BUFFER_NBR];
-  uint32_t p_stream_tx_data_size[HSP_STREAM_BUFFER_NBR];
-
-  float *p_stream_rx_data[HSP_STREAM_BUFFER_NBR];
-  uint32_t p_stream_rx_data_size[HSP_STREAM_BUFFER_NBR];
-#endif /* USE_HSP_ENGINE_STREAM_BUFFER */
-
+  volatile uint32_t *p_send_dcmdid;
+  volatile uint32_t *p_send_dcmd_data_ptr;
+  volatile uint32_t *p_send_parameter_data;
 };
-
-typedef void (*p_hsp_engine_cb_t)(uint32_t mw_id);
-typedef void (*p_hsp_engine_one_param_cb_t)(uint32_t mw_id, uint32_t value);
-typedef void (*p_hsp_engine_two_params_cb_t)(uint32_t mw_id, uint32_t value1, uint32_t value2);
-
-#if defined(USE_HSP_PLUGIN)
-/**
-  * @brief HSP Plugin Structure Definition
-  */
-typedef struct
-{
-  const uint8_t *p_bin;
-  uint32_t size_byte;
-} hsp_core_plugin_t;
-#endif /* USE_HSP_PLUGIN */
 
 #if defined(__HSP_DMA__)
 /**

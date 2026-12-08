@@ -29,12 +29,14 @@
 #include "hsp_proclist.h"
 
 /* Private constants ---------------------------------------------------------*/
-#define VALID_HSP_TIMEOUT_MS  500U  /* timeout in millisecond */
+#define VALID_HSP_TIMEOUT_MS  50U  /* timeout in millisecond */
 #define HSP_SEQ_PL_ID_STREAM_RX  HSP_SEQ_EVENT_1
+#define HSP_SEQ_PL_ID_STREAM_TX  HSP_SEQ_EVENT_2
 
 /* Private typedef -----------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
 #define HSP_BRAM_RSRC_INPUT_SIGNAL_SAMPLES_SIZE  250U
+#define HSP_OUTPUT_DATA_FOR_STREAM_TX_SIZE  21U
 /* Private macro -------------------------------------------------------------*/
 
 /* Private variables ---------------------------------------------------------*/
@@ -66,6 +68,8 @@ const float32_t input_signal_samples[HSP_BRAM_RSRC_INPUT_SIGNAL_SAMPLES_SIZE] = 
   -241.0f, -242.0f, -243.0f, -244.0f, -245.0f, -246.0f, -247.0f, -248.0f, -249.0f, -250.0f
 };
 
+uint32_t a_output_data[HSP_OUTPUT_DATA_FOR_STREAM_TX_SIZE] = {0xFFFFU};
+
 uint32_t *p_hsp_bram_rsrc_plcall;
 float32_t *p_hsp_bram_rsrc_buff_out;
 uint32_t *p_hsp_bram_rsrc_pop_out;
@@ -74,9 +78,18 @@ uint32_t volatile stream_buffer_cplt;
 
 
 /* Private function prototypes -----------------------------------------------*/
-uint32_t MW_HSP_VALID_StreamBuffer_BRAM_Allocate(hsp_engine_context_t *hmw);
-uint32_t MW_HSP_VALID_Record_PL_StreamRX(hsp_engine_context_t *hmw);
-void stream_write_cplt_cb(uint32_t mw_id, uint32_t value);
+static uint32_t MW_HSP_VALID_StreamBuffer_BRAM_Allocate(hsp_engine_context_t *hmw);
+static uint32_t MW_HSP_VALID_Record_PL_StreamRX(hsp_engine_context_t *hmw);
+static uint32_t MW_HSP_VALID_Record_PL_StreamTX(hsp_engine_context_t *hmw);
+
+void stream_write_cplt_cb(void *p_mw_ctx, uint32_t value);
+void stream_read_cplt_cb(void *p_mw_ctx, uint32_t value);
+#if defined(STM32U3C5xx) || defined(STM32U3B5xx)
+void hsp_error_cb(void *p_mw_ctx, uint32_t value1, uint32_t value2);
+#else
+void hsp_error_cb(void *p_mw_ctx, uint32_t error_status, uint32_t value1, uint32_t value2);
+#endif /* STM32U3C5, STM32U3B5, ... */
+
 
 /* Exported functions --------------------------------------------------------*/
 /**
@@ -114,8 +127,11 @@ uint32_t MW_HSP_VALID_Test_Stream_Int2Float(void)
   {
     VALIDATION_CHECK_FAIL(__LINE__);
   }
-  
-  HSP_TypeDef *hsp_instance = (HSP_TypeDef *)(hhsp->Instance);
+#if defined(USE_HAL_HSP_CUBE1_LEGACY)
+    HSP_TypeDef *hsp_instance = (HSP_TypeDef *)(hhsp->Instance);
+#else
+  HSP_TypeDef *hsp_instance = (HSP_TypeDef *)(hhsp->instance);
+#endif /* USE_HAL_HSP_CUBE1_LEGACY */
   if (STM32_IS_BIT_SET(hsp_instance->BUFFCFGR, HSP_BUFFCFGR_I2FEN) == 0U)
   {
     VALIDATION_CHECK_FAIL(__LINE__);
@@ -185,7 +201,7 @@ uint32_t MW_HSP_VALID_Test_Stream_RX(void)
   }
 
   /* Register the Stream Buffer Write Complete Callback */
-  if (HSP_CORE_RegisterStreamBufferWriteCpltCallback(&hhspmw, stream_write_cplt_cb) != HSP_CORE_OK)
+  if (HSP_SEQ_RegisterStreamBufferWriteCpltCallback(&hhspmw, stream_write_cplt_cb) != HSP_CORE_OK)
   {
     VALIDATION_CHECK_FAIL(__LINE__);
   }
@@ -250,13 +266,134 @@ uint32_t MW_HSP_VALID_Test_Stream_RX(void)
   return VALIDATION_RETURN_TEST_DONE;
 }
 
+/**
+  * @brief Check the STREAM Buffer in TX mode
+  * @par Test Description
+  *   - Check the MW initialization without Plugin
+  *   Only HSP FW RAM is loaded.
+  * @par Required Preconditions
+  * None
+  * @par Expected Results
+  *   The Middleware must returned HPS_CORE_OK
+  * @retval
+  * 0: Test passed
+  * Value different from 0: Test failed
+  */
+uint32_t MW_HSP_VALID_Test_Stream_TX(void)
+{
+  hsp_core_status_t ret_mw = HSP_CORE_ERROR;
+
+  hal_hsp_handle_t *hhsp = mw_hsp_valid_hsp1_hal_gethandle();
+  hsp_engine_context_t hhspmw;
+
+  /* Init the HAL HSP */
+  mw_hsp_valid_hsp1_hal_init();
+
+  /* Init the MW HSP Engine */
+  ret_mw = HSP_CORE_Init(&hhspmw, hhsp);
+  if (ret_mw != HSP_CORE_OK)
+  {
+    VALIDATION_CHECK_FAIL(__LINE__);
+  }
+
+  /* Allocate resources in HSP BRAMAB */
+  if (MW_HSP_VALID_StreamBuffer_BRAM_Allocate(&hhspmw) != 0U)
+  {
+    VALIDATION_CHECK_FAIL(__LINE__);
+  }
+
+  /* Record the Processing List triggered by the STREAM Buffer */
+  if (MW_HSP_VALID_Record_PL_StreamTX(&hhspmw) != 0U)
+  {
+    VALIDATION_CHECK_FAIL(__LINE__);
+  }
+
+  if (HSP_CORE_RegisterErrorCallback(&hhspmw, hsp_error_cb) != HSP_CORE_OK)
+  {
+    VALIDATION_CHECK_FAIL(__LINE__);
+  }
+
+  /* Register the Stream Buffer Write Complete Callback */
+  if (HSP_SEQ_RegisterStreamBufferReadCpltCallback(&hhspmw, stream_read_cplt_cb) != HSP_CORE_OK)
+  {
+    VALIDATION_CHECK_FAIL(__LINE__);
+  }
+
+  /* Reset the counters */
+  *p_hsp_bram_rsrc_plcall = 0U;
+  stream_buffer_cplt = 0U;
+
+  if (HSP_SEQ_STREAM_Buffer_Start(&hhspmw, HSP_SEQ_STREAM_BUFFER_1, (int32_t *)a_output_data, HSP_OUTPUT_DATA_FOR_STREAM_TX_SIZE) != HSP_CORE_OK)
+  {
+    return 1;
+  }
+
+  /* Enable the HSP Event linked to the PL Buffer capabilities */
+  /* The enable should be done after Start_IT to allow to start all StreamBuffers at the same time */
+  if (HSP_SEQ_EVENT_Enable(&hhspmw, HSP_SEQ_EVENT_ID_TO_BITMASK(HSP_SEQ_PL_ID_STREAM_TX)) != HSP_CORE_OK)
+  {
+    VALIDATION_CHECK_FAIL(__LINE__);
+  }
+
+  /* Enable the HSP Stream Buffer capabilities */
+  /* The enable should be done after Start_IT to allow to start all StreamBuffers at the same time */
+  if (HSP_SEQ_STREAM_Enable(&hhspmw) != HSP_CORE_OK)
+  {
+    VALIDATION_CHECK_FAIL(__LINE__);
+  }
+
+  /* Run the Processing List to fill the STREAM Buffer TX */
+//  for(uint32_t idx = 0U; idx < (HSP_OUTPUT_DATA_FOR_STREAM_TX_SIZE + 1); idx++)
+  {
+    if (HSP_SEQ_RunTask(&hhspmw, HSP_SEQ_PL_ID_STREAM_TX, VALID_HSP_TIMEOUT_MS) != HSP_CORE_OK)
+    {
+      VALIDATION_CHECK_FAIL(__LINE__);
+    }
+    
+    
+  }
+
+  /* Wait until the result buffer is full */
+  while(stream_buffer_cplt == 0U);
+
+  /* Disable the HSP Stream Buffer capabilities to avoid any OVR/UDR error */
+  if (HSP_SEQ_STREAM_Disable(&hhspmw) != HSP_CORE_OK)
+  {
+    VALIDATION_CHECK_FAIL(__LINE__);
+  }
+
+  /* ----- Check the results -----*/
+  uint32_t error = 0U;
+  for (uint32_t idx = 0; idx < HSP_OUTPUT_DATA_FOR_STREAM_TX_SIZE; idx++)
+  {
+    if (p_hsp_bram_rsrc_buff_out[idx] != (idx + 1))
+    {
+      error++;
+    }
+  }
+
+  if (error > 0)
+  {
+    return 1;
+  }
+
+  /* DeInit the MW HSP Engine */
+  HSP_CORE_DeInit(&hhspmw);
+
+  /* Deinit the HAL HSP */
+  mw_hsp_valid_hsp1_hal_deinit();
+
+  /* Test end */
+  return VALIDATION_RETURN_TEST_DONE;
+}
+
 
 /**
  * @brief Record FIR Processing list
  * @param hsp_engine_context_t
  * @retval uint32_t
  */
-uint32_t MW_HSP_VALID_StreamBuffer_BRAM_Allocate(hsp_engine_context_t *hmw)
+static uint32_t MW_HSP_VALID_StreamBuffer_BRAM_Allocate(hsp_engine_context_t *hmw)
 {
   uint32_t error = 0U;
 
@@ -277,7 +414,7 @@ uint32_t MW_HSP_VALID_StreamBuffer_BRAM_Allocate(hsp_engine_context_t *hmw)
  * @param hsp_engine_context_t
  * @retval uint32_t
  */
-uint32_t MW_HSP_VALID_Record_PL_StreamRX(hsp_engine_context_t *hmw)
+static uint32_t MW_HSP_VALID_Record_PL_StreamRX(hsp_engine_context_t *hmw)
 {
   uint32_t error = 0UL;
   hsp_core_status_t mw_status;
@@ -314,7 +451,62 @@ uint32_t MW_HSP_VALID_Record_PL_StreamRX(hsp_engine_context_t *hmw)
   return error;
 }
 
-void stream_write_cplt_cb(uint32_t mw_id, uint32_t value)
+/**
+ * @brief Record a Processing list storing data into a Stream Buffer TX
+ * @param hsp_engine_context_t
+ * @retval uint32_t
+ */
+static uint32_t MW_HSP_VALID_Record_PL_StreamTX(hsp_engine_context_t *hmw)
+{
+  uint32_t error = 0UL;
+  hsp_core_status_t mw_status;
+
+  mw_status = HSP_SEQ_StartRecordPL(hmw, HSP_SEQ_PL_ID_STREAM_TX);
+  if (mw_status != HSP_CORE_OK) error++;
+
+  mw_status = HSP_SEQ_ScaInc_u32(hmw, p_hsp_bram_rsrc_plcall, p_hsp_bram_rsrc_plcall, HSP_SEQ_IOTYPE_DEFAULT);
+  if (mw_status != HSP_CORE_OK) error++;
+
+  /* Read the sample stored in the STREAM Buffer to perform a HSP processing */
+  volatile uint32_t *p_stream_buffer1 = HSP_SEQ_STREAM_GetBufferAddress(hmw, HSP_SEQ_STREAM_BUFFER_1);
+
+  mw_status = HSP_SEQ_ScaSet_u32(hmw, p_hsp_bram_rsrc_plcall, (uint32_t *)p_stream_buffer1, HSP_SEQ_IOTYPE_RXTX_1);
+  if (mw_status != HSP_CORE_OK) error++;
+
+  mw_status = HSP_SEQ_StopRecordPL(hmw);
+  if (mw_status != HSP_CORE_OK) error++;
+
+  /* Configure the Event with STREAM_Buffer RX as trigger */
+  hsp_seq_event_stream_buffer_config_t event_cfg;
+  event_cfg.instance = HSP_SEQ_STREAM_BUFFER_1;
+  event_cfg.direction = HSP_SEQ_STREAM_BUFFER_TX;
+  event_cfg.sync = HSP_SEQ_STREAM_BUFFER_SYNC_DISABLE;
+  event_cfg.evt_sync = HSP_SEQ_EVENT_SYNC_TCU_DISABLED;
+
+  mw_status = HSP_SEQ_EVENT_SetConfig_StreamBuffer(hmw, HSP_SEQ_PL_ID_STREAM_TX, &event_cfg);
+  if (mw_status != HSP_CORE_OK) error++;
+
+  return error;
+}
+
+void stream_write_cplt_cb(void *p_mw_ctx, uint32_t value)
 {
   stream_buffer_cplt = value;
 }
+
+void stream_read_cplt_cb(void *p_mw_ctx, uint32_t value)
+{
+  stream_buffer_cplt = value;
+}
+
+#if defined(STM32U3C5xx) || defined(STM32U3B5xx)
+void hsp_error_cb(void *p_mw_ctx, uint32_t value1, uint32_t value2)
+{
+  stream_buffer_cplt = 0xBAD00BAD;
+}
+#else
+void hsp_error_cb(void *p_mw_ctx, uint32_t error_status, uint32_t value1, uint32_t value2)
+{
+  stream_buffer_cplt = 0xBAD00BAD;
+}
+#endif /* STM32U3C5xx, STM32U3B5xx */

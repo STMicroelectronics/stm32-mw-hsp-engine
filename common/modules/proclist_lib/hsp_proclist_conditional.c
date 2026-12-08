@@ -19,7 +19,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "hsp_proclist_conditional.h"
 #include "hsp_hw_if.h"
-#include "hsp_utilities.h"
+#include "hsp_services.h"
 #include "hsp_bram.h"
 
 /** @addtogroup HSP_ENGINE

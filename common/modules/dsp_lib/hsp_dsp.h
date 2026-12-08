@@ -2,8 +2,8 @@
   ******************************************************************************
   * @file hsp_dsp.h
   * @brief API for STM32 HSP DSP function
-  *
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.
@@ -192,7 +192,7 @@ extern hsp_engine_context_t *stm32_cmsis_handle;
 __STATIC_FORCEINLINE void stm32_hsp_rfft_fast_f32(stm32_hsp_rfft_fast_instance_f32 *rfft_instance, float32_t *input,
                                                   float32_t *output, uint8_t ifftFlag)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_RFFT_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_RFFT_F32);
   HSP_ACC_Rfft_WriteParam(stm32_cmsis_handle, input, (rfft_instance)->Sint.fftLen, ifftFlag, 1U, HSP_RFFT_TYPE_2);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -212,7 +212,7 @@ __STATIC_FORCEINLINE void stm32_hsp_cfft_f32(stm32_hsp_cfft_instance_f32 *cfft_i
                                              uint8_t ifftFlag,
                                              uint8_t bitReverseFlag)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_FFT_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_FFT_F32);
   HSP_ACC_Fft_WriteParam(stm32_cmsis_handle, input, (cfft_instance)->fftLen, ifftFlag, bitReverseFlag);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -235,8 +235,8 @@ __STATIC_FORCEINLINE void stm32_hsp_cfft_f32(stm32_hsp_cfft_instance_f32 *cfft_i
 __STATIC_FORCEINLINE void stm32_hsp_fir_f32(stm32_hsp_fir_instance_f32 *fir_instance, float32_t *pSrc, float32_t *pDst,
                                             uint32_t blockSize)
 {
-  HSP_HW_IF_WRITE_DCMDIDR((uint32_t)((hsp_hw_if_filter_state_t *)((uint32_t) * ((uint32_t *)(&
-                                                                                (fir_instance)->pState[0]))))->dirCmd);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, (uint32_t)((hsp_hw_if_filter_state_t *)((uint32_t) * ((uint32_t *)(&
+                                                         (fir_instance)->pState[0]))))->dirCmd);
   HSP_ACC_Filter_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)((fir_instance)->pCoeffs),
                             ((hsp_filter_state_identifier_t) * ((uint32_t *)(&(fir_instance)->pState[0]))),
                             (uint32_t)pDst, blockSize);
@@ -253,7 +253,8 @@ __STATIC_FORCEINLINE void stm32_hsp_fir_f32(stm32_hsp_fir_instance_f32 *fir_inst
 __STATIC_FORCEINLINE void stm32_hsp_fir_decimate_f32(stm32_hsp_fir_decimate_instance_f32 *fir_instance, float32_t *pSrc,
                                                      float32_t *pDst, uint32_t blockSize)
 {
-  HSP_HW_IF_WRITE_DCMDIDR((uint32_t)((hsp_hw_if_fir_decimate_filter_state_t *)((uint32_t) * ((uint32_t *)(&
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle,
+                          (uint32_t)((hsp_hw_if_fir_decimate_filter_state_t *)((uint32_t) * ((uint32_t *)(&
                                                                                (fir_instance)->pState[0]))))->dirCmd);
   HSP_ACC_FirDecimate_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)((fir_instance)->pCoeffs),
                                  ((hsp_filter_state_identifier_t) * ((uint32_t *)(&(fir_instance)->pState[0]))),
@@ -271,8 +272,8 @@ __STATIC_FORCEINLINE void stm32_hsp_fir_decimate_f32(stm32_hsp_fir_decimate_inst
 __STATIC_FORCEINLINE void stm32_hsp_biquad_cascade_df1_f32(stm32_hsp_biquad_casd_df1_inst_f32 *biq_instance,
                                                            float32_t *pSrc, float32_t *pDst, uint32_t blockSize)
 {
-  HSP_HW_IF_WRITE_DCMDIDR((uint32_t)((hsp_hw_if_filter_state_t *)((uint32_t) * ((uint32_t *)(&
-                                                                                (biq_instance)->pState[0]))))->dirCmd);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, (uint32_t)((hsp_hw_if_filter_state_t *)((uint32_t) * ((uint32_t *)(&
+                                                         (biq_instance)->pState[0]))))->dirCmd);
   HSP_ACC_Filter_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)((biq_instance)->pCoeffs),
                             ((hsp_filter_state_identifier_t) * ((uint32_t *)(&(biq_instance)->pState[0]))),
                             (uint32_t)pDst, blockSize);
@@ -289,8 +290,8 @@ __STATIC_FORCEINLINE void stm32_hsp_biquad_cascade_df1_f32(stm32_hsp_biquad_casd
 __STATIC_FORCEINLINE void stm32_hsp_biquad_cascade_df2T_f32(stm32_hsp_biquad_cascade_df2T_instance_f32 *biq_instance,
                                                             float32_t *pSrc, float32_t *pDst, uint32_t blockSize)
 {
-  HSP_HW_IF_WRITE_DCMDIDR((uint32_t)((hsp_hw_if_filter_state_t *)((uint32_t) * ((uint32_t *)(&
-                                                                                (biq_instance)->pState[0]))))->dirCmd);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, (uint32_t)((hsp_hw_if_filter_state_t *)((uint32_t) * ((uint32_t *)(&
+                                                         (biq_instance)->pState[0]))))->dirCmd);
   HSP_ACC_Filter_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)((biq_instance)->pCoeffs),
                             ((hsp_filter_state_identifier_t) * ((uint32_t *)(&(biq_instance)->pState[0]))),
                             (uint32_t)pDst, blockSize);
@@ -308,7 +309,7 @@ __STATIC_FORCEINLINE void stm32_hsp_biquad_cascade_df2T_f32(stm32_hsp_biquad_cas
 __STATIC_FORCEINLINE void stm32_hsp_conv_f32(float32_t *pSrcA, uint32_t srcALen, float32_t *pSrcB, uint32_t srcBLen,
                                              float32_t *pDst)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_CONV_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_CONV_F32);
   HSP_ACC_VectIIOSS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrcA, (uint32_t)pSrcB, (uint32_t)pDst, srcALen, srcBLen);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -324,7 +325,7 @@ __STATIC_FORCEINLINE void stm32_hsp_conv_f32(float32_t *pSrcA, uint32_t srcALen,
 __STATIC_FORCEINLINE void stm32_hsp_correlate_f32(float32_t *pSrcA, uint32_t srcALen, float32_t *pSrcB,
                                                   uint32_t srcBLen, float32_t *pDst)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_CORR_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_CORR_F32);
   HSP_ACC_VectIIOSS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrcA, (uint32_t)pSrcB, (uint32_t)pDst, srcALen, srcBLen);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -341,7 +342,7 @@ __STATIC_FORCEINLINE void stm32_hsp_correlate_f32(float32_t *pSrcA, uint32_t src
 __STATIC_FORCEINLINE void stm32_hsp_lms_f32(stm32_hsp_lms_instance_f32 *lms_instance, float32_t *pSrc, float32_t *pRef,
                                             float32_t *pOut, float32_t *pErr, uint32_t blockSize)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_LMS_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_LMS_F32);
   HSP_ACC_Lms_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)((lms_instance)->pCoeffs),
                          ((hsp_filter_state_identifier_t) * ((uint32_t *)(&(lms_instance)->pState[0]))), (uint32_t)pOut,
                          (uint32_t)pRef, (uint32_t)pErr, blockSize, ((lms_instance)->mu));
@@ -358,7 +359,7 @@ __STATIC_FORCEINLINE void stm32_hsp_lms_f32(stm32_hsp_lms_instance_f32 *lms_inst
 __STATIC_FORCEINLINE void stm32_hsp_iir_lattice_f32(stm32_hsp_iir_lattice_instance_f32 *iir_instance, float32_t *pSrc,
                                                     float32_t *pDst, uint32_t blockSize)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_IIR_LATTICE_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_IIR_LATTICE_F32);
   HSP_ACC_IirLattice_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)((iir_instance)->pkCoeffs),
                                 (uint32_t)((iir_instance)->pvCoeffs),
                                 ((uint32_t) * ((uint32_t *)(&(iir_instance)->pState[0]))), (uint32_t)pDst, blockSize);
@@ -380,7 +381,7 @@ __STATIC_FORCEINLINE void stm32_hsp_iir_lattice_f32(stm32_hsp_iir_lattice_instan
   */
 __STATIC_FORCEINLINE void stm32_hsp_cmplx_conj_f32(float32_t *pSrc, float32_t *pDst, uint32_t numSamples)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_CMPLX_CONJ_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_CMPLX_CONJ_F32);
   HSP_ACC_VectIOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)pDst, (numSamples * 2U));
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -396,7 +397,7 @@ __STATIC_FORCEINLINE void stm32_hsp_cmplx_conj_f32(float32_t *pSrc, float32_t *p
 __STATIC_FORCEINLINE void stm32_hsp_cmplx_dot_prod_f32(float32_t *pSrcA, float32_t *pSrcB, uint32_t numSamples,
                                                        float32_t *realResult, float32_t *imagResult)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_CMPLX_CMSIS_DOTPROD_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_CMPLX_CMSIS_DOTPROD_F32);
   HSP_ACC_VectIIOOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrcA, (uint32_t)pSrcB, (uint32_t)realResult,
                                (uint32_t)imagResult, (numSamples * 2));
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
@@ -410,7 +411,7 @@ __STATIC_FORCEINLINE void stm32_hsp_cmplx_dot_prod_f32(float32_t *pSrcA, float32
   */
 __STATIC_FORCEINLINE void stm32_hsp_cmplx_mag_f32(float32_t *pSrc, float32_t *pDst, uint32_t numSamples)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_CMPLX_MAG_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_CMPLX_MAG_F32);
   HSP_ACC_VectIOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)pDst, (numSamples * 2U));
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -423,7 +424,7 @@ __STATIC_FORCEINLINE void stm32_hsp_cmplx_mag_f32(float32_t *pSrc, float32_t *pD
   */
 __STATIC_FORCEINLINE void stm32_hsp_cmplx_mag_squared_f32(float32_t *pSrc, float32_t *pDst, uint32_t numSamples)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_CMPLX_MAGSQUARED_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_CMPLX_MAGSQUARED_F32);
   HSP_ACC_VectIOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)pDst, (numSamples * 2U));
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -438,7 +439,7 @@ __STATIC_FORCEINLINE void stm32_hsp_cmplx_mag_squared_f32(float32_t *pSrc, float
 __STATIC_FORCEINLINE void stm32_hsp_cmplx_mult_cmplx_f32(float32_t *pSrcA, float32_t *pSrcB, float32_t *pDst,
                                                          uint32_t numSamples)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_CMPLX_MUL_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_CMPLX_MUL_F32);
   HSP_ACC_VectIIOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrcA, (uint32_t)pSrcB, (uint32_t)pDst, (numSamples * 2U));
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -453,7 +454,7 @@ __STATIC_FORCEINLINE void stm32_hsp_cmplx_mult_cmplx_f32(float32_t *pSrcA, float
 __STATIC_FORCEINLINE void stm32_hsp_cmplx_mult_real_f32(float32_t *pSrcCmplx, float32_t *pSrcReal, float32_t *pCmplxDst,
                                                         uint32_t numSamples)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_CMPLX_RMUL_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_CMPLX_RMUL_F32);
   HSP_ACC_VectIIOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrcCmplx, (uint32_t)pSrcReal, (uint32_t)pCmplxDst,
                               (numSamples * 2U));
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
@@ -474,7 +475,7 @@ __STATIC_FORCEINLINE void stm32_hsp_cmplx_mult_real_f32(float32_t *pSrcCmplx, fl
   */
 __STATIC_FORCEINLINE void stm32_hsp_abs_f32(float32_t *pSrc, float32_t *pDst, uint32_t blockSize)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_ABS_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_ABS_F32);
   HSP_ACC_VectIOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)pDst, blockSize);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -488,7 +489,7 @@ __STATIC_FORCEINLINE void stm32_hsp_abs_f32(float32_t *pSrc, float32_t *pDst, ui
   */
 __STATIC_FORCEINLINE void stm32_hsp_add_f32(float32_t *pSrcA, float32_t *pSrcB, float32_t *pDst, uint32_t blockSize)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_ADD_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_ADD_F32);
   HSP_ACC_VectIIOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrcA, (uint32_t)pSrcB, (uint32_t)pDst, blockSize);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -501,7 +502,7 @@ __STATIC_FORCEINLINE void stm32_hsp_add_f32(float32_t *pSrcA, float32_t *pSrcB, 
   */
 __STATIC_FORCEINLINE void stm32_hsp_mean_f32(float32_t *pSrc, uint32_t blockSize, float32_t *pResult)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_AVG_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_AVG_F32);
   HSP_ACC_VectIOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)pResult, blockSize);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -514,7 +515,7 @@ __STATIC_FORCEINLINE void stm32_hsp_mean_f32(float32_t *pSrc, uint32_t blockSize
   */
 __STATIC_FORCEINLINE void stm32_hsp_copy_f32(float32_t *pSrc, float32_t *pDst, uint32_t blockSize)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_COPY);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_COPY);
   HSP_ACC_VectIOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)pDst, blockSize);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -529,7 +530,7 @@ __STATIC_FORCEINLINE void stm32_hsp_copy_f32(float32_t *pSrc, float32_t *pDst, u
 __STATIC_FORCEINLINE void stm32_hsp_dot_prod_f32(float32_t *pSrcA, float32_t *pSrcB, uint32_t blockSize,
                                                  float32_t *result)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_DOTPROD_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_DOTPROD_F32);
   HSP_ACC_VectIIOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrcA, (uint32_t)pSrcB, (uint32_t)result, blockSize);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -544,7 +545,7 @@ __STATIC_FORCEINLINE void stm32_hsp_dot_prod_f32(float32_t *pSrcA, float32_t *pS
 __STATIC_FORCEINLINE void stm32_hsp_absmax_f32(float32_t *pSrc, uint32_t blockSize, float32_t *pResult,
                                                uint32_t *pIndex)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_ABSMAX_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_ABSMAX_F32);
   HSP_ACC_VectIIOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)pResult, (uint32_t)pIndex, blockSize);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -558,7 +559,7 @@ __STATIC_FORCEINLINE void stm32_hsp_absmax_f32(float32_t *pSrc, uint32_t blockSi
   */
 __STATIC_FORCEINLINE void stm32_hsp_max_f32(float32_t *pSrc, uint32_t blockSize, float32_t *pResult, uint32_t *pIndex)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_MAX_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_MAX_F32);
   HSP_ACC_VectIIOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)pResult, (uint32_t)pIndex, blockSize);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -572,7 +573,7 @@ __STATIC_FORCEINLINE void stm32_hsp_max_f32(float32_t *pSrc, uint32_t blockSize,
   */
 __STATIC_FORCEINLINE void stm32_hsp_min_f32(float32_t *pSrc, uint32_t blockSize, float32_t *pResult, uint32_t *pIndex)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_MIN_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_MIN_F32);
   HSP_ACC_VectIIOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)pResult, (uint32_t)pIndex, blockSize);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -586,7 +587,7 @@ __STATIC_FORCEINLINE void stm32_hsp_min_f32(float32_t *pSrc, uint32_t blockSize,
   */
 __STATIC_FORCEINLINE void stm32_hsp_mult_f32(float32_t *pSrcA, float32_t *pSrcB, float32_t *pDst, uint32_t blockSize)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_MUL_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_MUL_F32);
   HSP_ACC_VectIIOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrcA, (uint32_t)pSrcB, (uint32_t)pDst, blockSize);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -600,7 +601,7 @@ __STATIC_FORCEINLINE void stm32_hsp_mult_f32(float32_t *pSrcA, float32_t *pSrcB,
   */
 __STATIC_FORCEINLINE void stm32_hsp_offset_f32(float32_t *pSrc, float32_t offset, float32_t *pDst, uint32_t blockSize)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_OFFSET_I_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_OFFSET_I_F32);
   HSP_ACC_VectIFVOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, offset, (uint32_t)pDst, blockSize);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -613,7 +614,7 @@ __STATIC_FORCEINLINE void stm32_hsp_offset_f32(float32_t *pSrc, float32_t offset
   */
 __STATIC_FORCEINLINE void stm32_hsp_rms_f32(float32_t *pSrc, uint32_t blockSize, float32_t *pResult)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_RMS_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_RMS_F32);
   HSP_ACC_VectIOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)pResult, blockSize);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -627,7 +628,7 @@ __STATIC_FORCEINLINE void stm32_hsp_rms_f32(float32_t *pSrc, uint32_t blockSize,
   */
 __STATIC_FORCEINLINE void stm32_hsp_scale_f32(float32_t *pSrc,  float32_t scale, float32_t *pDst, uint32_t blockSize)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_SCALE_I_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_SCALE_I_F32);
   HSP_ACC_VectIFVOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, scale, (uint32_t)pDst, blockSize);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -640,7 +641,7 @@ __STATIC_FORCEINLINE void stm32_hsp_scale_f32(float32_t *pSrc,  float32_t scale,
   */
 __STATIC_FORCEINLINE void stm32_hsp_fill_f32(float32_t value, float32_t *pDst, uint32_t blockSize)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_SET_I);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_SET_I);
   HSP_ACC_VectIFVOS_WriteParam(stm32_cmsis_handle, (uint32_t)pDst, value, (uint32_t)pDst, blockSize);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -654,7 +655,7 @@ __STATIC_FORCEINLINE void stm32_hsp_fill_f32(float32_t value, float32_t *pDst, u
   */
 __STATIC_FORCEINLINE void stm32_hsp_sub_f32(float32_t *pSrcA, float32_t *pSrcB, float32_t *pDst, uint32_t blockSize)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_SUB_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_SUB_F32);
   HSP_ACC_VectIIOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrcA, (uint32_t)pSrcB, (uint32_t)pDst, blockSize);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -667,7 +668,7 @@ __STATIC_FORCEINLINE void stm32_hsp_sub_f32(float32_t *pSrcA, float32_t *pSrcB, 
   */
 __STATIC_FORCEINLINE void stm32_hsp_q31_to_float(int32_t *pSrc, float32_t *pDst, uint32_t blockSize)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_Q312F);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_Q312F);
   HSP_ACC_VectIOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)pDst, blockSize);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -680,7 +681,7 @@ __STATIC_FORCEINLINE void stm32_hsp_q31_to_float(int32_t *pSrc, float32_t *pDst,
   */
 __STATIC_FORCEINLINE void stm32_hsp_float_to_q31(float32_t *pSrc, int32_t *pDst, uint32_t blockSize)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_F2Q31);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_F2Q31);
   HSP_ACC_VectIOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)pDst, blockSize);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -696,11 +697,11 @@ __STATIC_FORCEINLINE void stm32_hsp_vlog_f32(float32_t *pSrc, float32_t *pDst, u
 #if defined(__HSP_DMA__)
   const float32_t LN_VAL_A = 1.0f;
   const float32_t LN_VAL_B = 0.69314718246459960937f;
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_LOGS_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_LOGS_F32);
   HSP_ACC_VectIFVFVOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, LN_VAL_A, LN_VAL_B, (uint32_t)pDst, blockSize);
-  HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
+  HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 #else /* __HSP_DMA__ */
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_LN_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_LN_F32);
   HSP_ACC_VectIOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)pDst, blockSize);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 #endif /* __HSP_DMA__ */
@@ -717,12 +718,12 @@ __STATIC_FORCEINLINE void stm32_hsp_vexp_f32(float32_t *pSrc, float32_t *pDst, u
 #if defined(__HSP_DMA__)
   const float32_t EXPE_VAL_A = 1.44269502162933349609375f;
   const float32_t EXPE_VAL_B = 0.0f;
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_EXPS_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_EXPS_F32);
   HSP_ACC_VectIFVFVOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, EXPE_VAL_A, EXPE_VAL_B,
                                  (uint32_t)pDst, blockSize);
-  HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
+  HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 #else /* __HSP_DMA__ */
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_EXP_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_EXP_F32);
   HSP_ACC_VectIOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)pDst, blockSize);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 #endif /* __HSP_DMA__ */
@@ -736,7 +737,7 @@ __STATIC_FORCEINLINE void stm32_hsp_vexp_f32(float32_t *pSrc, float32_t *pDst, u
   */
 __STATIC_FORCEINLINE void stm32_hsp_power_f32(float32_t *pSrc, uint32_t blockSize, float32_t *pResult)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_DOTPROD_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_DOTPROD_F32);
   HSP_ACC_VectIIOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)pSrc, (uint32_t)pResult, blockSize);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
@@ -765,7 +766,7 @@ __STATIC_FORCEINLINE stm32_hsp_status stm32_hsp_mat_add_f32(stm32_hsp_matrix_ins
   {
     return STM32_HSP_MATH_SIZE_MISMATCH;
   }
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_ADD_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_ADD_F32);
   HSP_ACC_VectIIOS_WriteParam(stm32_cmsis_handle, (uint32_t)((pSrcA)->pData), (uint32_t)((pSrcB)->pData),
                               (uint32_t)((pDst)->pData), (pDst)->numCols * (pDst)->numRows);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
@@ -776,7 +777,7 @@ __STATIC_FORCEINLINE stm32_hsp_status stm32_hsp_mat_add_f32(stm32_hsp_matrix_ins
                                                             stm32_hsp_matrix_instance_f32 *pSrcB,
                                                             stm32_hsp_matrix_instance_f32 *pDst)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_ADD_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_ADD_F32);
   HSP_ACC_VectIIOS_WriteParam(stm32_cmsis_handle, (uint32_t)((pSrcA)->pData), (uint32_t)((pSrcB)->pData),
                               (uint32_t)((pDst)->pData), (pDst)->numCols * (pDst)->numRows);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
@@ -801,7 +802,7 @@ __STATIC_FORCEINLINE stm32_hsp_status stm32_hsp_mat_sub_f32(stm32_hsp_matrix_ins
   {
     return STM32_HSP_MATH_SIZE_MISMATCH;
   }
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_SUB_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_SUB_F32);
   HSP_ACC_VectIIOS_WriteParam(stm32_cmsis_handle, (uint32_t)((pSrcA)->pData), (uint32_t)((pSrcB)->pData),
                               (uint32_t)((pDst)->pData), (pDst)->numCols * (pDst)->numRows);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
@@ -812,7 +813,7 @@ __STATIC_FORCEINLINE stm32_hsp_status stm32_hsp_mat_sub_f32(stm32_hsp_matrix_ins
                                                             stm32_hsp_matrix_instance_f32 *pSrcB,
                                                             stm32_hsp_matrix_instance_f32 *pDst)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_SUB_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_SUB_F32);
   HSP_ACC_VectIIOS_WriteParam(stm32_cmsis_handle, (uint32_t)((pSrcA)->pData), (uint32_t)((pSrcB)->pData),
                               (uint32_t)((pDst)->pData), (pDst)->numCols * (pDst)->numRows);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
@@ -836,7 +837,7 @@ __STATIC_FORCEINLINE stm32_hsp_status stm32_hsp_mat_inverse_f32(stm32_hsp_matrix
   {
     return STM32_HSP_MATH_SIZE_MISMATCH;
   }
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_MAT_INV_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_MAT_INV_F32);
   HSP_ACC_MatInv_WriteParam(stm32_cmsis_handle, (uint32_t)((pSrc)->pData), (uint32_t)((pDst)->pData), ((pDst)->numCols),
                             ((pDst)->numRows));
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
@@ -850,11 +851,11 @@ __STATIC_FORCEINLINE stm32_hsp_status stm32_hsp_mat_inverse_f32(stm32_hsp_matrix
 __STATIC_FORCEINLINE stm32_hsp_status stm32_hsp_mat_inverse_f32(stm32_hsp_matrix_instance_f32 *pSrc,
                                                                 stm32_hsp_matrix_instance_f32 *pDst)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_MAT_INV_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_MAT_INV_F32);
   HSP_ACC_MatInv_WriteParam(stm32_cmsis_handle, (uint32_t)((pSrc)->pData), (uint32_t)((pDst)->pData), ((pDst)->numCols),
                             ((pDst)->numRows));
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
-  if (HSP_HW_IF_READ_PARAMR0() != 0)
+  if (HSP_HW_IF_ReadParameter(&(stm32_cmsis_handle->hw_if_ctx), 0U) != 0)
   {
     return STM32_HSP_MATH_SINGULAR;
   }
@@ -877,7 +878,7 @@ __STATIC_FORCEINLINE stm32_hsp_status stm32_hsp_mat_trans_f32(stm32_hsp_matrix_i
   {
     return STM32_HSP_MATH_SIZE_MISMATCH;
   }
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_MAT_TRANS_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_MAT_TRANS_F32);
   HSP_ACC_MatTrans_WriteParam(stm32_cmsis_handle, (uint32_t)((pSrc)->pData), (uint32_t)((pDst)->pData),
                               ((pDst)->numCols), ((pDst)->numRows));
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
@@ -887,7 +888,7 @@ __STATIC_FORCEINLINE stm32_hsp_status stm32_hsp_mat_trans_f32(stm32_hsp_matrix_i
 __STATIC_FORCEINLINE stm32_hsp_status stm32_hsp_mat_trans_f32(stm32_hsp_matrix_instance_f32 *pSrc,
                                                               stm32_hsp_matrix_instance_f32 *pDst)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_MAT_TRANS_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_MAT_TRANS_F32);
   HSP_ACC_MatTrans_WriteParam(stm32_cmsis_handle, (uint32_t)((pSrc)->pData), (uint32_t)((pDst)->pData),
                               ((pDst)->numCols), ((pDst)->numRows));
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
@@ -913,7 +914,7 @@ __STATIC_FORCEINLINE stm32_hsp_status stm32_hsp_mat_mult_f32(stm32_hsp_matrix_in
   {
     return (STM32_HSP_MATH_SIZE_MISMATCH);
   }
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_MAT_MUL_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_MAT_MUL_F32);
   HSP_ACC_MatMult_WriteParam(stm32_cmsis_handle, (uint32_t)((pSrcA)->pData), (uint32_t)((pSrcB)->pData),
                              (uint32_t)((pDst)->pData),
                              ((pSrcA)->numRows), ((pSrcA)->numCols), ((pSrcB)->numRows), ((pSrcB)->numCols));
@@ -925,7 +926,7 @@ __STATIC_FORCEINLINE stm32_hsp_status stm32_hsp_mat_mult_f32(stm32_hsp_matrix_in
                                                              stm32_hsp_matrix_instance_f32 *pSrcB,
                                                              stm32_hsp_matrix_instance_f32 *pDst)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_MAT_MUL_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_MAT_MUL_F32);
   HSP_ACC_MatMult_WriteParam(stm32_cmsis_handle, (uint32_t)((pSrcA)->pData), (uint32_t)((pSrcB)->pData),
                              (uint32_t)((pDst)->pData),
                              ((pSrcA)->numRows), ((pSrcA)->numCols), ((pSrcB)->numRows), ((pSrcB)->numCols));
@@ -950,7 +951,7 @@ __STATIC_FORCEINLINE stm32_hsp_status stm32_hsp_mat_scale_f32(stm32_hsp_matrix_i
   {
     return (STM32_HSP_MATH_SIZE_MISMATCH);
   }
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_SCALE_I_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_SCALE_I_F32);
   HSP_ACC_VectIFVOS_WriteParam(stm32_cmsis_handle, (uint32_t)((pSrc)->pData), scale, (uint32_t)((pDst)->pData),
                                (pDst)->numCols * (pDst)->numRows);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
@@ -960,7 +961,7 @@ __STATIC_FORCEINLINE stm32_hsp_status stm32_hsp_mat_scale_f32(stm32_hsp_matrix_i
 __STATIC_FORCEINLINE stm32_hsp_status stm32_hsp_mat_scale_f32(stm32_hsp_matrix_instance_f32 *pSrc, float32_t scale,
                                                               stm32_hsp_matrix_instance_f32 *pDst)
 {
-  HSP_HW_IF_WRITE_DCMDIDR(HSP_DIRECT_CMD_VEC_SCALE_I_F32);
+  HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_VEC_SCALE_I_F32);
   HSP_ACC_VectIFVOS_WriteParam(stm32_cmsis_handle, (uint32_t)((pSrc)->pData), scale, (uint32_t)((pDst)->pData),
                                (pDst)->numCols * (pDst)->numRows);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);

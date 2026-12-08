@@ -3,6 +3,7 @@
   * @file    hsp_proclist.h
   * @brief   Header file for hsp_proclist.c
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.
@@ -24,7 +25,7 @@ extern "C" {
 
 /* Includes ------------------------------------------------------------------*/
 #include "hsp_conf.h"
-#include "hsp_if_conf.h"
+#include "hsp_engine_rsrc_map.h"
 #include "hsp_def.h"
 
 /** @addtogroup HSP_ENGINE
@@ -38,10 +39,10 @@ extern "C" {
 /** @defgroup HSP_PROCLIST_Exported_Defines HSP Processing List Exported Constants
   * @{
   */
-#define HSP_SEQ_STREAM_BUFFER_0  0U
-#define HSP_SEQ_STREAM_BUFFER_1  1U
-#define HSP_SEQ_STREAM_BUFFER_2  2U
-#define HSP_SEQ_STREAM_BUFFER_3  3U
+#define HSP_SEQ_STREAM_BUFFER_0  (HSP_HW_IF_STREAM_BUFFER_0)
+#define HSP_SEQ_STREAM_BUFFER_1  (HSP_HW_IF_STREAM_BUFFER_1)
+#define HSP_SEQ_STREAM_BUFFER_2  (HSP_HW_IF_STREAM_BUFFER_2)
+#define HSP_SEQ_STREAM_BUFFER_3  (HSP_HW_IF_STREAM_BUFFER_3)
 
 #define HSP_SEQ_TASK_COMPARATOR_0  0U
 #define HSP_SEQ_TASK_COMPARATOR_1  1U
@@ -52,6 +53,48 @@ extern "C" {
 #define HSP_TRGO_1  (0x01UL << 1U)
 #define HSP_TRGO_2  (0x01UL << 2U)
 #define HSP_TRGO_3  (0x01UL << 3U)
+
+/** @defgroup HSP_Processing_Function_Event_Interrupts_Constants HSP Processing Function Event Interrupts Constants
+  * @{
+  */
+#define HSP_SEQ_PROCLIST_NOTIF_0    (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_0)
+#define HSP_SEQ_PROCLIST_NOTIF_1    (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_1)
+#define HSP_SEQ_PROCLIST_NOTIF_2    (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_2)
+#define HSP_SEQ_PROCLIST_NOTIF_3    (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_3)
+#define HSP_SEQ_PROCLIST_NOTIF_4    (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_4)
+#define HSP_SEQ_PROCLIST_NOTIF_5    (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_5)
+#define HSP_SEQ_PROCLIST_NOTIF_6    (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_6)
+#define HSP_SEQ_PROCLIST_NOTIF_7    (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_7)
+#define HSP_SEQ_PROCLIST_NOTIF_8    (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_8)
+#define HSP_SEQ_PROCLIST_NOTIF_9    (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_9)
+#define HSP_SEQ_PROCLIST_NOTIF_10   (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_10)
+#define HSP_SEQ_PROCLIST_NOTIF_11   (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_11)
+#define HSP_SEQ_PROCLIST_NOTIF_12   (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_12)
+#define HSP_SEQ_PROCLIST_NOTIF_13   (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_13)
+#define HSP_SEQ_PROCLIST_NOTIF_14   (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_14)
+#define HSP_SEQ_PROCLIST_NOTIF_15   (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_15)
+#define HSP_SEQ_PROCLIST_NOTIF_16   (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_16)
+#define HSP_SEQ_PROCLIST_NOTIF_17   (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_17)
+#define HSP_SEQ_PROCLIST_NOTIF_18   (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_18)
+#define HSP_SEQ_PROCLIST_NOTIF_19   (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_19)
+#define HSP_SEQ_PROCLIST_NOTIF_20   (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_20)
+#define HSP_SEQ_PROCLIST_NOTIF_21   (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_21)
+#define HSP_SEQ_PROCLIST_NOTIF_22   (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_22)
+#define HSP_SEQ_PROCLIST_NOTIF_23   (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_23)
+#define HSP_SEQ_PROCLIST_NOTIF_24   (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_24)
+#define HSP_SEQ_PROCLIST_NOTIF_25   (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_25)
+#define HSP_SEQ_PROCLIST_NOTIF_26   (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_26)
+#define HSP_SEQ_PROCLIST_NOTIF_27   (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_27)
+#define HSP_SEQ_PROCLIST_NOTIF_28   (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_28)
+#define HSP_SEQ_PROCLIST_NOTIF_29   (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_29)
+#define HSP_SEQ_PROCLIST_NOTIF_30   (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_30)
+#define HSP_SEQ_PROCLIST_NOTIF_31   (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_31)
+#define HSP_SEQ_PROCLIST_NOTIF_ALL  (HSP_HW_IF_PROCLIST_NOTIF_PFCTEVT_ALL)
+
+/**
+  * @}
+  */
+
 
 /**
   * @}
@@ -198,16 +241,40 @@ uint32_t HSP_SEQ_EVENT_GetStatus(hsp_engine_context_t *hmw);
 hsp_core_status_t HSP_SEQ_EVENT_Trig_CSEG(hsp_engine_context_t *hmw, uint32_t events_mask);
 hsp_core_status_t HSP_SEQ_EVENT_PollForPending(hsp_engine_context_t *hmw, uint32_t events_mask, uint32_t timeout_ms);
 
+uint32_t HSP_SEQ_RecordPLHook(hsp_engine_context_t *hmw);
+
 /**
   * @}
   */
 
-/** @defgroup HSP_PROCLIST_Exported_Functions_Group3 HSP Processing List Event Callback
+/** @defgroup HSP_PROCLIST_Exported_Functions_Group3 HSP Processing List Notificiation Management
   * @{
   */
+#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION == 1U)
+hsp_core_status_t HSP_SEQ_EnableProclistNotificationIT(const hsp_engine_context_t *hmw, uint32_t interrupts);
+hsp_core_status_t HSP_SEQ_DisableProclistNotificationIT(const hsp_engine_context_t *hmw, uint32_t interrupts);
+#endif /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION */
+hsp_core_status_t HSP_SEQ_PollForProclistNotification(const hsp_engine_context_t *hmw,
+                                                      uint32_t interrupts, uint32_t timeout_ms);
+
+/**
+  * @}
+  */
+
+/** @defgroup HSP_PROCLIST_Exported_Functions_Group4 HSP Processing List Callback
+  * @{
+  */
+#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION == 1U)
 hsp_core_status_t HSP_SEQ_RegisterProcListEventsCallback(hsp_engine_context_t *hmw,
                                                          p_hsp_engine_one_param_cb_t p_callback);
+#endif /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION */
 
+#if defined(USE_HSP_ENGINE_STREAM_BUFFER) && (USE_HSP_ENGINE_STREAM_BUFFER == 1U)
+hsp_core_status_t HSP_SEQ_RegisterStreamBufferWriteCpltCallback(hsp_engine_context_t *hmw,
+                                                                p_hsp_engine_one_param_cb_t p_callback);
+hsp_core_status_t HSP_SEQ_RegisterStreamBufferReadCpltCallback(hsp_engine_context_t *hmw,
+                                                               p_hsp_engine_one_param_cb_t p_callback);
+#endif /* USE_HSP_ENGINE_STREAM_BUFFER */
 /**
   * @}
   */

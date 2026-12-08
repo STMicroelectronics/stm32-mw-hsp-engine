@@ -3,6 +3,7 @@
   * @file    hsp_proclist_vector.h
   * @brief   Header file for hsp_proclist_vector.c
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.
@@ -201,10 +202,48 @@ hsp_core_status_t HSP_SEQ_VectI2F(hsp_engine_context_t *hmw, int32_t *pSrc, floa
                                   uint32_t ioType);
 hsp_core_status_t HSP_SEQ_VectU2F(hsp_engine_context_t *hmw, uint32_t *pSrc, float32_t *pDst, uint32_t nbSamples,
                                   uint32_t ioType);
-
 hsp_core_status_t HSP_SEQ_Vect24s2F(hsp_engine_context_t *hmw, int32_t *pSrc, float32_t *pDst, uint32_t nbSamples,
                                     uint32_t ioType);
-
+#if defined(HSP_CMD_VEC_F2U8)
+hsp_core_status_t HSP_SEQ_VectF2U8(hsp_engine_context_t *hmw, float32_t *pSrc, uint8_t *pDst, uint32_t nbSamples,
+                                   uint32_t ioType);
+#endif /* HSP_CMD_VEC_F2U8 */
+#if defined(HSP_CMD_VEC_F2I8)
+hsp_core_status_t HSP_SEQ_VectF2I8(hsp_engine_context_t *hmw, float32_t *pSrc, int8_t *pDst, uint32_t nbSamples,
+                                   uint32_t ioType);
+#endif /* HSP_CMD_VEC_F2I8 */
+#if defined(HSP_CMD_VEC_F2U8Q)
+hsp_core_status_t HSP_SEQ_VectF2U8Q(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pCfg, uint8_t *pDst,
+                                    uint32_t nbSamples, uint32_t ioType);
+#endif /* HSP_CMD_VEC_F2U8Q */
+#if defined(HSP_CMD_VEC_F2I8Q)
+hsp_core_status_t HSP_SEQ_VectF2I8Q(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pCfg, int8_t *pDst,
+                                    uint32_t nbSamples, uint32_t ioType);
+#endif /* HSP_CMD_VEC_F2I8Q */
+#if defined(HSP_CMD_VEC_U82F)
+hsp_core_status_t HSP_SEQ_VectU82F(hsp_engine_context_t *hmw, uint8_t *pSrc, float32_t *pDst,
+                                   uint32_t nbSamples, uint32_t ioType);
+#endif /* HSP_CMD_VEC_U82F */
+#if defined(HSP_CMD_VEC_I82F)
+hsp_core_status_t HSP_SEQ_VectI82F(hsp_engine_context_t *hmw, int8_t *pSrc, float32_t *pDst,
+                                   uint32_t nbSamples, uint32_t ioType);
+#endif /* HSP_CMD_VEC_I82F */
+#if defined(HSP_CMD_VEC_F2U16)
+hsp_core_status_t HSP_SEQ_VectF2U16(hsp_engine_context_t *hmw, float32_t *pSrc, uint16_t *pDst, uint32_t nbSamples,
+                                    uint32_t ioType);
+#endif /* HSP_CMD_VEC_F2U16 */
+#if defined(HSP_CMD_VEC_F2I16)
+hsp_core_status_t HSP_SEQ_VectF2I16(hsp_engine_context_t *hmw, float32_t *pSrc, int16_t *pDst, uint32_t nbSamples,
+                                    uint32_t ioType);
+#endif /* HSP_CMD_VEC_F2I16 */
+#if defined(HSP_CMD_VEC_U162F)
+hsp_core_status_t HSP_SEQ_VectU162F(hsp_engine_context_t *hmw, uint16_t *pSrc, float32_t *pDst,
+                                    uint32_t nbSamples, uint32_t ioType);
+#endif /* HSP_CMD_VEC_U162F */
+#if defined(HSP_CMD_VEC_I162F)
+hsp_core_status_t HSP_SEQ_VectI162F(hsp_engine_context_t *hmw, int16_t *pSrc, float32_t *pDst,
+                                    uint32_t nbSamples, uint32_t ioType);
+#endif /* HSP_CMD_VEC_I162F */
 hsp_core_status_t HSP_SEQ_VectSet_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pDst, uint32_t nbSamples,
                                       uint32_t ioType);
 hsp_core_status_t HSP_SEQ_VectISet_f32(hsp_engine_context_t *hmw, float32_t value, float32_t *pDst, uint32_t nbSamples,

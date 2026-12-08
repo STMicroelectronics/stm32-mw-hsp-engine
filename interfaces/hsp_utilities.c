@@ -5,6 +5,7 @@
   *          This file provides a set of functions to manage address for HSP
   *          programming
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.

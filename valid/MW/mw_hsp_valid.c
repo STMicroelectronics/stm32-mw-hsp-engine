@@ -16,22 +16,48 @@
   ******************************************************************************
   */
 /* Includes ------------------------------------------------------------------*/
+  #include <stdio.h>
+
 #include "mw_hsp_valid.h"
 #include "mw_hsp_valid_testlist.h"
 #include "mw_hsp_valid_test_log.h"
 
 /* Imported functions --------------------------------------------------------*/
-extern uint32_t SystemClock_Config(void);
+void SystemClock_Config(void);
 
 /* Private typedef -----------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
 /* Private macro -------------------------------------------------------------*/
 /* Private variables ---------------------------------------------------------*/
 uint32_t current_instance = 0U;
+static uint32_t validation_first_failure = 0U;
 
 /* Private function prototypes -----------------------------------------------*/
 void Error_Handler(void);
 void Valid_Seq_Test_PreConfig(void);
+
+void VALIDATION_ResetTestFailure(void)
+{
+  validation_first_failure = 0U;
+}
+
+void VALIDATION_RecordTestFailure(uint32_t code)
+{
+  if ((code != 0U) && (validation_first_failure == 0U))
+  {
+    validation_first_failure = code;
+  }
+}
+
+uint32_t VALIDATION_HasTestFailure(void)
+{
+  return (validation_first_failure != 0U) ? 1U : 0U;
+}
+
+uint32_t VALIDATION_GetFirstTestFailure(void)
+{
+  return validation_first_failure;
+}
 
 /**
   * @brief  Main program
@@ -44,9 +70,10 @@ void main(void)
   HAL_Init();
 
   /* HAL_Delay allow to check if Vector Table is correct and Systick worked fine */
-  //HAL_Delay(1000);
+  HAL_Delay(1000);
 
   /* System configuration */
+  SystemClock_Config();
 
   /*******************************************************************************
   *                             Validation sequencer                             *
@@ -56,11 +83,20 @@ void main(void)
   {
     if (!a_valid_testlist[i].is_group_header && a_valid_testlist[i].func != NULL) 
     {
-      a_valid_testlist[i].result = a_valid_testlist[i].func();
+      uint32_t result;
+
+      VALIDATION_ResetTestFailure();
+      result = a_valid_testlist[i].func();
+      if ((result == VALIDATION_RETURN_TEST_DONE) && (VALIDATION_HasTestFailure() != 0U))
+      {
+        result = VALIDATION_GetFirstTestFailure();
+      }
+      a_valid_testlist[i].result = result;
     }
   }
 
   print_report("my_report", a_valid_testlist, a_valid_testlist_count);
+  fflush(stdout);
 #ifndef CODECOV_DYN
   while (1)
 #else

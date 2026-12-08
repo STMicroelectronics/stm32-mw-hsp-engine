@@ -4,6 +4,7 @@
   * @brief   This file implements the HSP VECTOR Processing functions used to
   *          record a processing list
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.
@@ -18,7 +19,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "hsp_proclist_vector.h"
 #include "hsp_hw_if.h"
-#include "hsp_utilities.h"
+#include "hsp_services.h"
 #include "hsp_private_def.h"
 
 /** @addtogroup HSP_ENGINE
@@ -2122,6 +2123,407 @@ hsp_core_status_t HSP_SEQ_Vect24s2F(hsp_engine_context_t *hmw, int32_t *pSrc, fl
   }
   return HSP_CORE_OK;
 }
+
+#if defined(HSP_CMD_VEC_F2U8)
+/**
+  * @brief Add a function to the current processing list to convert each element of a vector from
+  *        float32 into unsigned 8-bit
+  * @param hmw          HSP middleware context.
+  * @param pSrc         Input Buffer address
+  * @param pDst         Output Buffer address
+  * @param nbSamples    Number of float elements to proceed
+  * @param ioType       User iotype information
+  * @retval             Core status
+  */
+hsp_core_status_t HSP_SEQ_VectF2U8(hsp_engine_context_t *hmw, float32_t *pSrc, uint8_t *pDst, uint32_t nbSamples,
+                                   uint32_t ioType)
+{
+  HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
+
+  uint32_t encoded = 0U;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
+                               (uint32_t) pDst, &ouAddr2, 0U, NULL, 2U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, nbSamples);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, HSP_CMD_VEC_F2U8) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_VEC_F2U8 */
+
+#if defined(HSP_CMD_VEC_F2I8)
+/**
+  * @brief Add a function to the current processing list to convert each element of a vector from
+  *        float32 into signed 8-bit
+  * @param hmw          HSP middleware context.
+  * @param pSrc         Input Buffer address
+  * @param pDst         Output Buffer address
+  * @param nbSamples    Number of float elements to proceed
+  * @param ioType       User iotype information
+  * @retval             Core status
+  */
+hsp_core_status_t HSP_SEQ_VectF2I8(hsp_engine_context_t *hmw, float32_t *pSrc, int8_t *pDst, uint32_t nbSamples,
+                                   uint32_t ioType)
+{
+  HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
+
+  uint32_t encoded = 0;
+  uint32_t ouAddr1, ouAddr2;
+
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
+                               (uint32_t) pDst, &ouAddr2, 0U, NULL, 2U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, nbSamples);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, HSP_CMD_VEC_F2I8) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_VEC_F2I8 */
+
+#if defined(HSP_CMD_VEC_F2U8Q)
+/**
+  * @brief Add a function to the current processing list to convert each element of a vector from
+  *        float32 into quantified unsigned 8-bit
+  * @param hmw          HSP middleware context.
+  * @param pSrc         Input Buffer address
+  * @param pCfg         Config Buffer address [scale, offset]
+  * @param pDst         Output Buffer address
+  * @param nbSamples    Number of float elements to proceed
+  * @param ioType       User iotype information
+  * @retval             Core status
+  */
+hsp_core_status_t HSP_SEQ_VectF2U8Q(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pCfg, uint8_t *pDst,
+                                    uint32_t nbSamples, uint32_t ioType)
+{
+  HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
+
+  uint32_t encoded = 0;
+  uint32_t ouAddr1, ouAddr2, ouAddr3;
+
+  /* First check and translate if necessary parameter */
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
+                               (uint32_t) pCfg, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, ouAddr3);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM3, nbSamples);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+  uint32_t cmdid = HSP_CMD_VEC_F2U8Q;
+  if (nbSamples == 1)
+  {
+    cmdid = HSP_CMD_SCA_F2U8Q;
+  }
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, cmdid) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_VEC_F2U8Q */
+
+#if defined(HSP_CMD_VEC_F2I8Q)
+/**
+  * @brief Add a function to the current processing list to convert each element of a vector from
+  *        float32 into quantified signed 8-bit
+  * @param hmw          HSP middleware context.
+  * @param pSrc         Input Buffer address
+  * @param pCfg         Config Buffer address [scale, offset]
+  * @param pDst         Output Buffer address
+  * @param nbSamples    Number of float elements to proceed
+  * @param ioType       User iotype information
+  * @retval             Core status
+  */
+hsp_core_status_t HSP_SEQ_VectF2I8Q(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pCfg, int8_t *pDst,
+                                    uint32_t nbSamples, uint32_t ioType)
+{
+  HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
+
+  uint32_t encoded = 0;
+  uint32_t ouAddr1, ouAddr2, ouAddr3;
+
+  /* First check and translate if necessary parameter */
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
+                               (uint32_t) pCfg, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, ouAddr3);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM3, nbSamples);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+  uint32_t cmdid = HSP_CMD_VEC_F2I8Q;
+  if (nbSamples == 1)
+  {
+    cmdid = HSP_CMD_SCA_F2I8Q;
+  }
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, cmdid) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_VEC_F2I8Q */
+
+#if defined(HSP_CMD_VEC_U82F)
+/**
+  * @brief Add a function to the current processing list to convert each element of a vector from
+  *        unsigned 8-bit integer into float32
+  * @param hmw          HSP handle.
+  * @param pSrc         Input Buffer address
+  * @param pDst         Output Buffer address
+  * @param nbSamples    Number of float elements to proceed
+  * @param ioType       User iotype information
+  * @retval             Status returned.
+  */
+hsp_core_status_t HSP_SEQ_VectU82F(hsp_engine_context_t *hmw, uint8_t *pSrc, float32_t *pDst,
+                                   uint32_t nbSamples, uint32_t ioType)
+{
+  HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
+
+  uint32_t encoded = 0;
+  uint32_t ouAddr1, ouAddr2;
+
+  /* First check and translate if necessary parameter */
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
+                               (uint32_t) pDst, &ouAddr2, 0U, NULL, 2U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, nbSamples);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, HSP_CMD_VEC_U82F) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_VEC_U82F */
+
+#if defined(HSP_CMD_VEC_I82F)
+/**
+  * @brief Add a function to the current processing list to convert each element of a vector from
+  *        signed 8-bit integer into float32
+  * @param hmw          HSP handle.
+  * @param pSrc         Input Buffer address
+  * @param pDst         Output Buffer address
+  * @param nbSamples    Number of float elements to proceed
+  * @param ioType       User iotype information
+  * @retval             Status returned.
+  */
+hsp_core_status_t HSP_SEQ_VectI82F(hsp_engine_context_t *hmw, int8_t *pSrc, float32_t *pDst,
+                                   uint32_t nbSamples, uint32_t ioType)
+{
+  HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
+
+  uint32_t encoded = 0;
+  uint32_t ouAddr1, ouAddr2;
+
+  /* First check and translate if necessary parameter */
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
+                               (uint32_t) pDst, &ouAddr2, 0U, NULL, 2U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, nbSamples);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, HSP_CMD_VEC_I82F) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_VEC_I82F */
+
+#if defined(HSP_CMD_VEC_F2U16)
+/**
+  * @brief Add a function to the current processing list to convert each element of a vector
+  *        from float32 into unsigned 16-bit
+  * @param hmw          HSP middleware context.
+  * @param pSrc         Input Buffer address
+  * @param pDst         Output Buffer address
+  * @param nbSamples    Number of float elements to proceed (restriction nbSamples must be even)
+  * @param ioType       User iotype information
+  * @retval             Core status
+  */
+hsp_core_status_t HSP_SEQ_VectF2U16(hsp_engine_context_t *hmw, float32_t *pSrc, uint16_t *pDst, uint32_t nbSamples,
+                                    uint32_t ioType)
+{
+  HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
+  HSP_ASSERT_DBG_PARAM((nbSamples & 0x1) == 0U);
+
+  uint32_t encoded = 0;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+
+  /* First check and translate if necessary parameter */
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
+                               (uint32_t) pDst, &ouAddr2, 0U, NULL, 2U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, nbSamples);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, HSP_CMD_VEC_F2U16) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_VEC_F2U16 */
+
+#if defined(HSP_CMD_VEC_F2I16)
+/**
+  * @brief Add a function to the current processing list to convert each element of a vector
+  *        from float32 into signed 16-bit
+  * @param hmw          HSP middleware context.
+  * @param pSrc         Input Buffer address
+  * @param pDst         Output Buffer address
+  * @param nbSamples    Number of float elements to proceed (restriction nbSamples must be even)
+  * @param ioType       User iotype information
+  * @retval             Core status
+  */
+hsp_core_status_t HSP_SEQ_VectF2I16(hsp_engine_context_t *hmw, float32_t *pSrc, int16_t *pDst, uint32_t nbSamples,
+                                    uint32_t ioType)
+{
+  HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
+  HSP_ASSERT_DBG_PARAM((nbSamples & 0x1) == 0U);
+
+  uint32_t encoded = 0;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+
+  /* First check and translate if necessary parameter */
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
+                               (uint32_t) pDst, &ouAddr2, 0U, NULL, 2U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, nbSamples);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, HSP_CMD_VEC_F2I16) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_VEC_F2I16 */
+
+#if defined(HSP_CMD_VEC_U162F)
+/**
+  * @brief Add a function to the current processing list to convert each element of a vector
+  *        from unsigned 16-bit to float32
+  * @param hmw          HSP middleware context.
+  * @param pSrc         Input Buffer address
+  * @param pDst         Output Buffer address
+  * @param nbSamples    Number of float elements to proceed (restriction nbSamples must be even)
+  * @param ioType       User iotype information
+  * @retval             Core status
+  */
+hsp_core_status_t HSP_SEQ_VectU162F(hsp_engine_context_t *hmw, uint16_t *pSrc, float32_t *pDst,
+                                    uint32_t nbSamples, uint32_t ioType)
+{
+  HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
+
+  uint32_t encoded = 0;
+  uint32_t ouAddr1, ouAddr2;
+
+  /* First check and translate if necessary parameter */
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
+                               (uint32_t) pDst, &ouAddr2, 0U, NULL, 2U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, nbSamples);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, HSP_CMD_VEC_U162F) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_VEC_U162F */
+
+#if defined(HSP_CMD_VEC_I162F)
+/**
+  * @brief Add a function to the current processing list to convert each element of a vector
+  *        from signed 16-bit to float32
+  * @param hmw          HSP middleware context.
+  * @param pSrc         Input Buffer address
+  * @param pDst         Output Buffer address
+  * @param nbSamples    Number of float elements to proceed (restriction nbSamples must be even)
+  * @param ioType       User iotype information
+  * @retval             Core status
+  */
+hsp_core_status_t HSP_SEQ_VectI162F(hsp_engine_context_t *hmw, int16_t *pSrc, float32_t *pDst,
+                                    uint32_t nbSamples, uint32_t ioType)
+{
+  HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
+
+  uint32_t encoded = 0;
+  uint32_t ouAddr1, ouAddr2;
+
+  /* First check and translate if necessary parameter */
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
+                               (uint32_t) pDst, &ouAddr2, 0U, NULL, 2U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, nbSamples);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, HSP_CMD_VEC_I162F) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_VEC_I162F */
 
 /**
   * @brief Add a function to the current processing list to set each element of a real vector to a value

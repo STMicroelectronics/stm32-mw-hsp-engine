@@ -4,6 +4,7 @@
   * @author  MCD Application Team
   * @brief   Header file
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.

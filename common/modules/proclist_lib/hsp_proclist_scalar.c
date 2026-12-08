@@ -19,7 +19,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "hsp_proclist_scalar.h"
 #include "hsp_hw_if.h"
-#include "hsp_utilities.h"
+#include "hsp_services.h"
 #include "hsp_private_def.h"
 
 /** @addtogroup HSP_ENGINE
@@ -1858,12 +1858,12 @@ hsp_core_status_t HSP_SEQ_ScaFastLog2_f32(hsp_engine_context_t *hmw, float32_t *
 
 /**
   * @brief Add a function to the current processing list to perform the fast calculation of dB (decibel)
-  *         based logarithm of a real scalar input
-  * @param hmw        HSP middleware context
-  * @param pSrc       Input Buffer address
-  * @param pDst       Output Buffer address
-  * @param ioType     User iotype information
-  * @retval           Core status
+  *        based logarithm of a real scalar input.
+  * @param hmw     HSP middleware context
+  * @param pSrc    Input Buffer address
+  * @param pDst    Output Buffer address
+  * @param ioType  User iotype information
+  * @retval        Core status
   */
 hsp_core_status_t HSP_SEQ_ScaFastLogdB_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pDst,
                                            uint32_t ioType)
@@ -2143,6 +2143,80 @@ hsp_core_status_t HSP_SEQ_ScaF2I(hsp_engine_context_t *hmw, float32_t *inBuff, i
   }
   return HSP_CORE_OK;
 }
+
+#if defined(HSP_CMD_SCA_F2U8Q)
+/**
+  * @brief Add a function to the current processing list to perform the conversion of float32
+  *       into quantified unsigned 8-bit
+  * @param hmw          HSP middleware context.
+  * @param pSrc         Input Buffer address
+  * @param pCfg         Config Buffer address [scale, offset]
+  * @param pDst         Output Buffer address
+  * @param ioType       User iotype information
+  * @retval             Core status
+  */
+hsp_core_status_t HSP_SEQ_ScaF2U8Q(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pCfg, uint8_t *pDst,
+                                   uint32_t ioType)
+{
+  uint32_t encoded = 0;
+  uint32_t ouAddr1, ouAddr2, ouAddr3;
+
+  /* First check and translate if necessary parameter */
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
+                               (uint32_t) pCfg, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, ouAddr3);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, HSP_CMD_SCA_F2U8Q) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_SCA_F2U8Q */
+
+#if defined(HSP_CMD_SCA_F2I8Q)
+/**
+  * @brief Add a function to the current processing list to perform the conversion of float32
+  *        into quantified signed 8-bit
+  * @param hmw          HSP middleware context.
+  * @param pSrc         Input Buffer address
+  * @param pCfg         Config Buffer address [scale, offset]
+  * @param pDst         Output Buffer address
+  * @param ioType       User iotype information
+  * @retval             Core status
+  */
+hsp_core_status_t HSP_SEQ_ScaF2I8Q(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pCfg, int8_t *pDst,
+                                   uint32_t ioType)
+{
+  uint32_t encoded = 0;
+  uint32_t ouAddr1, ouAddr2, ouAddr3;
+
+  /* First check and translate if necessary parameter */
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
+                               (uint32_t) pCfg, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, ouAddr3);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, HSP_CMD_SCA_F2I8Q) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_SCA_F2I8Q */
+
 
 /**
   * @brief Add a function to the current processing list to set a scalar with an unsigned 32-bit value

@@ -2,8 +2,8 @@
   ******************************************************************************
   * @file hsp_private_def.h
   * @brief Private defines for STM32 HSP DSP function
-  *
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.

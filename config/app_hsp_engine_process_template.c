@@ -4,6 +4,7 @@
   * @file   app_hsp_engine_process_template.c
   * @brief  This file implements the HSP_Engine Process functions
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.

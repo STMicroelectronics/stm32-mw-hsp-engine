@@ -3,6 +3,7 @@
   * @file    hsp_bram_if.c
   * @brief   This file implements the service provide by the HSP BRAM Interface
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.
@@ -171,6 +172,9 @@ hsp_if_status_t HSP_BRAM_IF_Init(hsp_bram_handle_t *hhsp_bram, void *hdriver)
   hhsp_bram->maxSizePersistent = hhsp_bram->maxSizeToAllocate - (HSP_BRAM_AI_SIZE * sizeof(uint32_t));
   hhsp_bram->currentPersistentOffset = (bram_static_allocation_size / sizeof(uint32_t));
 
+  /* Compute the performance monitor counter address if enabled */
+  hhsp_bram->p_perf_monitor_counter = (uint32_t *)(hsp_capa.bramab_base_address + HSP_DRAM_CC_ADDR);
+
   return HSP_IF_OK;
 }
 
@@ -247,7 +251,8 @@ void *HSP_BRAM_IF_Malloc(hsp_bram_handle_t *hhsp_bram, uint32_t alloc_size_in_wo
         if (addr < baseAi) /* address overlay in persistent area */
         {
           /* Non persistent allocation overlay in persistent area: subtract overlap */
-          hhsp_bram->maxSizePersistent = ((hhsp_bram->currentSharedOffset - hhsp_bram->currentPersistentOffset) * sizeof(uint32_t));
+          hhsp_bram->maxSizePersistent = ((hhsp_bram->currentSharedOffset - hhsp_bram->currentPersistentOffset)
+                                          * sizeof(uint32_t));
 
         }
       }

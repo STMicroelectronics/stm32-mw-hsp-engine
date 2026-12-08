@@ -23,7 +23,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include <setjmp.h>
 #include <stdint.h>
-#include "hsp_api_def.h" /* ASSERT_DBG_PARAM, ASSERT_DBG_STATE */
+#include "hsp_engine_assert.h" /* ASSERT_DBG_PARAM, ASSERT_DBG_STATE */
 #include "mw_hsp_valid.h" /* VALIDATION_CHECK_FAIL */
 
 /* Exported types ------------------------------------------------------------*/

@@ -350,6 +350,30 @@ hsp_bram_arbitration_t HSP_BRAM_GetBandwidthArbitration(hsp_engine_context_t *hm
   * @}
   */
 
+/** @addtogroup HSP_BRAM_Exported_Functions_Group3
+  * @{
+  */
+/**
+  * @brief Allocate resources in HSP BRAMAB.
+  * @param  hmw  Pointer to a @ref hsp_engine_context_t.
+  * @return error value (0U - no error)
+  */
+__weak uint32_t HSP_BRAM_AllocateHook(hsp_engine_context_t *hmw)
+{
+  /* Prevent unused argument(s) compilation warning */
+  UNUSED(hmw);
+
+  /* NOTE: This function must not be modified.
+           The function HSP_BRAM_AllocateHook must be implemented in the application file.
+   */
+
+  return 0U;
+}
+
+/**
+  * @}
+  */
+
 /**
   * @}
   */

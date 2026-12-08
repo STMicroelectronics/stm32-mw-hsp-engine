@@ -29,6 +29,13 @@ extern "C" {
 /* Exported constants --------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
 
+
+/**
+  * @brief System Clock Configuration
+  * @retval None
+  */
+void SystemClock_Config(void);
+
 /**
   * @brief mx_hsp1_hal init function
   * This function configures the hardware resources used in this example

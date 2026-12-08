@@ -4,6 +4,7 @@
   * @brief   This file implements the HSP Filter Processing functions used to
   *          record a processing list
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.
@@ -18,7 +19,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "hsp_proclist_filter.h"
 #include "hsp_hw_if.h"
-#include "hsp_utilities.h"
+#include "hsp_services.h"
 #include "hsp_bram.h"
 
 /** @addtogroup HSP_ENGINE

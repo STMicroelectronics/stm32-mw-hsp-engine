@@ -4,6 +4,7 @@
   * @file    app_hsp_bram_alloc_template.h
   * @brief   Header file
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.

@@ -1,9 +1,9 @@
 /**
-  ******************************************************************************************
+  ******************************************************************************
   * @file hsp_dsp.c
   * @brief API for HSP DSP functions
-  *
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.
@@ -19,7 +19,6 @@
 #include "hsp_dsp.h"
 #include "hsp_bram.h"
 #include "hsp_hw_if.h"
-#include "hsp_utilities.h"
 
 /** @addtogroup HSP_ENGINE
   * @{

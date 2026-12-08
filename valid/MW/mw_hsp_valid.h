@@ -23,15 +23,22 @@
 /* Includes ------------------------------------------------------------------*/
 #include <stdint.h>
 #include <stdio.h>
-//#include "stm32_hal.h"
-#include "stm32u3xx_hal.h"
-// #include "hsp_valid_desc_features.h"
-// #include "hsp_valid_assert.h"
-// #include "validation_sequencer.h"
+#include "mw_hsp_valid_conf.h"
+
+/* Exported functions ------------------------------------------------------- */
+void VALIDATION_ResetTestFailure(void);
+void VALIDATION_RecordTestFailure(uint32_t code);
+uint32_t VALIDATION_HasTestFailure(void);
+uint32_t VALIDATION_GetFirstTestFailure(void);
 
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-#define VALIDATION_CHECK_FAIL(code)  printf("failed: %d\n", code);
+#define VALIDATION_CHECK_FAIL(code)  \
+  {                                  \
+    VALIDATION_RecordTestFailure((uint32_t)(code)); \
+    printf("failed: %d\n", code);    \
+    return (uint32_t)(code);         \
+  }
 
 /* Literals for tests execution */
 #define VALIDATION_RETURN_TEST_DONE                0    /* Value to be returned when a test has been executed (with or without fails) */
@@ -48,6 +55,5 @@
 
 /* Exported macro ------------------------------------------------------------*/
 /* Exported variables ------------------------------------------------------- */
-/* Exported functions ------------------------------------------------------- */
 
 #endif /* MW_HSP_VALID_H */

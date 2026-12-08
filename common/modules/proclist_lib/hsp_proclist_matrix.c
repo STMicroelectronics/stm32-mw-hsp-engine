@@ -19,7 +19,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "hsp_proclist_matrix.h"
 #include "hsp_hw_if.h"
-#include "hsp_utilities.h"
+#include "hsp_services.h"
 
 /** @addtogroup HSP_ENGINE
   * @{

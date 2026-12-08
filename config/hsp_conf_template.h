@@ -3,6 +3,7 @@
   * @file    hsp_conf_template.h
   * @brief   Header file
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.

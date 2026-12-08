@@ -83,14 +83,16 @@ extern "C" {
 #define HSP_TIMEOUT_MS  2000U
 
 #define USE_HSP_ENGINE_STREAM_BUFFER  1U
+#define USE_HSP_ENGINE_TIMESTAMPCAPTURE  1U
+#define USE_HSP_ENGINE_PROCLIST_NOTIFICATION  1U
 
 /* BRAM --------------------------------------------------------------------- */
 /**
   * @brief Define the BRAM Size reserved for CubeAI processing
   */
 #define HSP_BRAMAB_BASE_ADDRESS  HSP1_BRAMAB_BASE  /*!< Address generated from json file */
-                                 
-#define HSP_BRAM_AI_SIZE 0U  /*!< Size in word */
+
+#define HSP_BRAM_AI_SIZE 128U  /*!< Size in word */
 
 /**
   * @brief Enable the load of Plugin (0U to disable, 1U to enable)

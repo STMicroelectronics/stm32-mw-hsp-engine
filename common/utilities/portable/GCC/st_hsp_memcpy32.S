@@ -1,5 +1,4 @@
 
-    .global st_hsp_memcpy32
     .syntax unified
     .section .text.st_hsp_memcpy32
     .weak   st_hsp_memcpy32

@@ -3,6 +3,7 @@
   * @file    app_hsp_bram_allocate_template.c
   * @brief   This file contains resources allocated in HSP BRAM region memory
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.

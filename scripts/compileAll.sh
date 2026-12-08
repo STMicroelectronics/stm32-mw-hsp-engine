@@ -27,7 +27,7 @@ echo "CUBEDRIVER_PATH: $CUBEDRIVER_PATH"
 cmd //c mklink /D "$HSP_INTERNAL_DIR_WIN\\..\\..\\hsp_engine" "$HSP_INTERNAL_DIR_WIN\\..\\..\\hsp_engine_cube1"
 
 cd $WORKSPACE_DRIVER_PATH/__INTERNAL__tools/tools/NonRegressionScript
-python automatic_check.py -f $HSP_INTERNAL_DIR/jenkins/jenkins_config.xml -p_iar "C:\Program Files\IAR Systems\Embedded Workbench 9.2" > $HSP_INTERNAL_DIR/compilation_result.txt
+python automatic_check.py -f $HSP_INTERNAL_DIR/jenkins/jenkins_config.xml -p_iar "C:\Program Files\IAR Systems\Embedded Workbench 9.0" > $HSP_INTERNAL_DIR/compilation_result.txt
 date >> $HSP_INTERNAL_DIR/compilation_result.txt
 read -n1 -r -p "Press any key to continue..." key
 

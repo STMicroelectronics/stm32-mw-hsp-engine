@@ -198,6 +198,15 @@ hsp_core_status_t HSP_SEQ_ScaISet_u32(hsp_engine_context_t *hmw, uint32_t valueT
                                       uint32_t ioType);
 hsp_core_status_t HSP_SEQ_Sca2Vect_f32(hsp_engine_context_t *hmw, float32_t *pSrc, uint32_t *pIdx, float32_t *pDst,
                                        uint32_t nbSamples, uint32_t ioType);
+#if defined(HSP_CMD_SCA_F2U8Q)
+hsp_core_status_t HSP_SEQ_ScaF2U8Q(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pCfg, uint8_t *pDst,
+                                   uint32_t ioType);
+#endif /* HSP_CMD_SCA_F2U8Q */
+#if defined(HSP_CMD_SCA_F2I8Q)
+hsp_core_status_t HSP_SEQ_ScaF2I8Q(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pCfg, int8_t *pDst,
+                                   uint32_t ioType);
+#endif /* HSP_CMD_SCA_F2I8Q */
+
 /**
   * @}
   */

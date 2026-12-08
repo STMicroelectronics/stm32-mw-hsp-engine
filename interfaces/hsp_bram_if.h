@@ -3,6 +3,7 @@
   * @file    hsp_bram_if.h
   * @brief   Header file for hsp_bram_if.c.
   ******************************************************************************
+  * @attention
   *
   * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.
@@ -41,6 +42,32 @@ extern "C" {
 
 /* Exported constants --------------------------------------------------------*/
 /* Exported types ------------------------------------------------------------*/
+/**
+  * @brief  Filter state structure
+  */
+typedef struct
+{
+  uint32_t dirCmd;  /**< Direct command */
+  uint32_t addrHsp; /**< State buffer address in HSP memory */
+  float32_t *addr;  /**< Buffer address */
+  float32_t *ptr;   /**< Current pointer position */
+  uint32_t size;    /**< Contains information according filter type */
+} hsp_hw_if_filter_state_t;
+
+/**
+  * @brief  FIR Decimate Filter state structure
+  */
+typedef struct
+{
+  uint32_t dirCmd;     /**< Direct command */
+  uint32_t addrHsp;    /**< State buffer address in HSP memory */
+  float32_t *addr;     /**< Buffer address */
+  float32_t *ptr;      /**< Current pointer position */
+  uint32_t size;       /**< Contains information according filter type */
+  uint32_t firstLoop;  /**<  Number of iteration to compute state values */
+  uint32_t secondLoop; /**< Number of iteration to compute remaining data */
+} hsp_hw_if_fir_decimate_filter_state_t;
+
 /* Exported functions --------------------------------------------------------*/
 /** @defgroup HSP_BRAM_IF_Exported_Functions HSP_BRAM_IF Exported Functions
   * @{

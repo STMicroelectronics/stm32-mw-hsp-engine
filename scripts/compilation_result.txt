@@ -58,11 +58,12 @@ The following subprojects will be validated:
 		[COMPILATION OK]
 
 ..\..\valid\test_stream_buffer/fir_acc/iar
-		[COMPILATION OK]
+		[COMPILATION KO]
+		Error[Pe223]: function "HSP_CORE_RegisterStreamBufferWriteCpltCallback" declared implicitly in C:\git\u3_master\Firmware\Middlewares\ST\hsp_engine\valid\test_stream_buffer\HSP_Engine\App\app_hsp_engine_process.c(L104)
 
 Number of tests listed:     0
 Number of tests executed:   0
 Number of tests passed:     0
 Number of tests failed:     0
 Number of tests untestable: 0
-jeu. 22 janv. 2026 00:11:43
+mar. 26 mai 2026 10:23:41
