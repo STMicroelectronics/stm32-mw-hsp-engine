@@ -2387,6 +2387,7 @@
                     <state>USE_HAL_HSP_CUBE1_LEGACY</state>
                     <state>STM32U3C5xx</state>
                     <state>USE_HSP_ASSERT_DBG_PARAM=1</state>
+                    <state>USE_HSP_CHECK_PARAM=1</state>
                 </option>
                 <option>
                     <name>CCPreprocFile</name>
@@ -4551,6 +4552,7 @@
                     <state>USE_HAL_HSP_CUBE1_LEGACY</state>
                     <state>STM32U3A6xx</state>
                     <state>USE_HSP_ASSERT_DBG_PARAM=1</state>
+                    <state>USE_HSP_CHECK_PARAM=1</state>
                 </option>
                 <option>
                     <name>CCPreprocFile</name>

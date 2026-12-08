@@ -55,7 +55,6 @@ VALIDATION_TESTS_LIST =
     VALIDATION_ADD_TEST("Assertions for MONITOR API", MW_HSP_E_Test_AssertDbgParam_monitor, "Test MONITOR APIs Assertions"),
 #endif /* !MW_VALID_U3 */
     VALIDATION_ADD_TEST("Assertions for interfaces", MW_HSP_E_Test_AssertDbgParam_interfaces, "Test Interfaces Assertions"),
-    VALIDATION_ADD_TEST("Assertions for interfaces", MW_HSP_E_Test_AssertDbgParam_interfaces, "Test Interfaces Assertions"),
     VALIDATION_ADD_TEST("CheckParam",                MW_HSP_E_Test_CheckParam,             "Check function returned value"),
 
   VALIDATION_ADD_GROUP("Init/DeInit"),

@@ -25,6 +25,7 @@
 #define hal_dma_handle_t  DMA_HandleTypeDef
 
 /* Includes ------------------------------------------------------------------*/
+#include "hsp.h"
 #include "stm32u3xx_hal.h"
 #include "mx_gpdma1_ch1.h"
 //#include "mx_gpdma1_ch15.h"

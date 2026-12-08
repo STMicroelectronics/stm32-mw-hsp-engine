@@ -26,6 +26,7 @@ HSP_HandleTypeDef hhsp1;
 
 
 /* MSP Init */
+
 void HAL_HSP_MspInit(HSP_HandleTypeDef *hspHandle)
 {
   if (hspHandle->Instance == HSP1)
@@ -66,22 +67,25 @@ void HAL_HSP_MspDeInit(HSP_HandleTypeDef *hspHandle)
 
 /*******************************************************************************
                        HAL Driver Interface (HSP Engine Library --> HSP)
-  *******************************************************************************/
-
+*******************************************************************************/
 /**
   * @brief  Initializes the low level portion of the driver.
   * @param  hmw  HSP Engine handle
   * @retval hsp_if_status_t status
   */
-void *HSP_Engine_IF_Init(void)
+hsp_if_status_t HSP_Engine_IF_Init(hsp_engine_context_t *hmw)
 {
   /* Init HSP Driver. */
-  hhsp1.Instance = HSP1;
   hhsp1.global_state = HAL_HSP_STATE_RESET;
+
+  hhsp1.Instance = HSP1;
   if (HAL_HSP_Init(&hhsp1) != HAL_OK)
   {
-    return NULL;
+    return HSP_IF_ERROR;
   }
 
-  return (void *)&hhsp1;
+  /* Link the driver to the MW. */
+  hmw->hdriver = &hhsp1;
+
+  return HSP_IF_OK;
 }

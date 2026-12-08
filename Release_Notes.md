@@ -27,6 +27,38 @@ Here is the list of references to user documents:
 
 # Update History
 
+<label for="collapse-section6" aria-hidden="true">__v1.3.1 / 25-September-2026__</label>
+<div>
+## Main Changes
+
+  - Fix check parameter issue in **HSP_CORE_Init()**
+  - Remove unexpected #include "hsp_conf.h" from hsp_api_def.h
+  - Updates template files
+
+
+## Contents
+**Firmware ROM v1.1.7**
+  Support by STM32U3C5, STM32U3B5, STM32U396x, STM32U3A6 devices.
+
+   FW RAM version     Comments
+  ----------------   ----------
+    v1.7              First official release
+    v1.8              Support Vector Conversion and Periodic Windowing functions
+
+
+## Known Limitations
+  - HSP Plugins not supported
+  - HSP Monitoring and Debug not supported
+  - USE_HSP_ACC_DIRECT_COMMAND_SYNCHRONOUS must always be set to 1 to avoid incorrect calculation results when two Direct Command functions are called consecutively.
+    The second Direct Command function may produce incorrect results.
+
+
+## Supported Devices
+  - Support of STM32U3C5x/STM32U3B5xx devices.
+  - Support of STM32U396x/STM32U3A6xx devices.
+
+</div>
+
 <label for="collapse-section5" aria-hidden="true">__v1.3.0 / 11-September-2026__</label>
 <div>
 ## Main Changes

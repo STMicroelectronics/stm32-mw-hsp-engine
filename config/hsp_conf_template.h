@@ -42,7 +42,7 @@ extern "C" {
 /**
   * @brief Set below the peripheral configuration to "1U" to add the support of the module
   */
-#define USE_HSP_MODULES_DIRECT_LIB               0U
+#define USE_HSP_MODULES_DIRECT_LIB               1U
 #define USE_HSP_MODULES_DSP_LIB                  0U
 #define USE_HSP_MODULES_CNN_LIB                  0U
 #define USE_HSP_MODULES_PROCLIST_COMPLEX         0U
@@ -82,7 +82,7 @@ extern "C" {
   * @brief Enable the HSP Performance Monitor at boot step
            (0U to disable, 1U to enable)
   */
-#define ENABLE_HSP_PERFORMANCE_MONITOR  1U
+#define ENABLE_HSP_PERFORMANCE_MONITOR  0U
 
 /* HSP Timeout ---------------------------------------------------------------*/
 /**

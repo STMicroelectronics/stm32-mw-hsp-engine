@@ -24,6 +24,7 @@ extern "C" {
 #endif /* __cplusplus */
 
 /* Includes ------------------------------------------------------------------*/
+#include "interface.h"
 #include "stm32xxxx_hal.h" /* Select the hal file corresponding to the device in use (i.e. stm32f3xx_hal.h, stm32f0xx_hal.h, ...) */
 #include "hsp_api_def.h"
 
@@ -42,6 +43,7 @@ extern "C" {
 /** @defgroup HSP_IF_CONF_Exported_Constants
   * @{
   */
+
 /* Defines for TRGIN signals -------------------------------------------------*/
 /*
   For ADF: #define HSP_TRGIN_ADF_x  HAL_HSP_TRGIN_ADFxxxxx
@@ -78,22 +80,22 @@ extern "C" {
 #define HSP_TRGIN_EXTI_0     (uint32_t)HAL_HSP_TRGIN_EXTI0
 #define HSP_TRGIN_EXTI_1     (uint32_t)HAL_HSP_TRGIN_EXTI1
 
-#define HSP_TIM_TRGO_0       (uint32_t)HAL_HSP_TRGIN_TIM1_TRGO
-#define HSP_TIM_TRGO_1       (uint32_t)HAL_HSP_TRGIN_TIM1_TRGO2
-#define HSP_TIM_TRGO_2       (uint32_t)HAL_HSP_TRGIN_TIM2_TRGO
-#define HSP_TIM_TRGO_3       (uint32_t)HAL_HSP_TRGIN_TIM3_TRGO
-#define HSP_TIM_TRGO_4       (uint32_t)HAL_HSP_TRGIN_TIM6_TRGO
-#define HSP_TIM_TRGO_5       (uint32_t)HAL_HSP_TRGIN_TIM7_TRGO
-#define HSP_TIM_TRGO_6       (uint32_t)HAL_HSP_TRGIN_TIM8_TRGO
-#define HSP_TIM_TRGO_7       (uint32_t)HAL_HSP_TRGIN_TIM8_TRGO2
-#define HSP_TIM_TRGO_8       (uint32_t)HAL_HSP_TRGIN_TIM15_TRGO
+#define HSP_TRGIN_TIM_TRGO_0    (uint32_t)HAL_HSP_TRGIN_TIM1_TRGO
+#define HSP_TRGIN_TIM_TRGO_1    (uint32_t)HAL_HSP_TRGIN_TIM1_TRGO2
+#define HSP_TRGIN_TIM_TRGO_2    (uint32_t)HAL_HSP_TRGIN_TIM2_TRGO
+#define HSP_TRGIN_TIM_TRGO_3    (uint32_t)HAL_HSP_TRGIN_TIM3_TRGO
+#define HSP_TRGIN_TIM_TRGO_4    (uint32_t)HAL_HSP_TRGIN_TIM6_TRGO
+#define HSP_TRGIN_TIM_TRGO_5    (uint32_t)HAL_HSP_TRGIN_TIM7_TRGO
+#define HSP_TRGIN_TIM_TRGO_6    (uint32_t)HAL_HSP_TRGIN_TIM8_TRGO
+#define HSP_TRGIN_TIM_TRGO_7    (uint32_t)HAL_HSP_TRGIN_TIM8_TRGO2
+#define HSP_TRGIN_TIM_TRGO_8    (uint32_t)HAL_HSP_TRGIN_TIM15_TRGO
 
-#define HSP_LPTIM_TRGO_0     (uint32_t)HAL_HSP_TRGIN_LPTIM1_CH1
-#define HSP_LPTIM_TRGO_1     (uint32_t)HAL_HSP_TRGIN_LPTIM1_CH2
-#define HSP_LPTIM_TRGO_2     (uint32_t)HAL_HSP_TRGIN_LPTIM2_CH1
-#define HSP_LPTIM_TRGO_3     (uint32_t)HAL_HSP_TRGIN_LPTIM2_CH2
+#define HSP_TRGIN_LPTIM_TRGO_0  (uint32_t)HAL_HSP_TRGIN_LPTIM1_CH1
+#define HSP_TRGIN_LPTIM_TRGO_1  (uint32_t)HAL_HSP_TRGIN_LPTIM1_CH2
+#define HSP_TRGIN_LPTIM_TRGO_2  (uint32_t)HAL_HSP_TRGIN_LPTIM2_CH1
+#define HSP_TRGIN_LPTIM_TRGO_3  (uint32_t)HAL_HSP_TRGIN_LPTIM2_CH2
 
-#define HSP_ADF_0            (uint32_t)HAL_HSP_TRGIN_ADF1_SAD_DET
+#define HSP_TRGIN_ADF_0         (uint32_t)HAL_HSP_TRGIN_ADF1_SAD_DET
 
 /**
   * @}
@@ -126,8 +128,7 @@ extern "C" {
 /** @defgroup HSP_IF_CONF_Exported_FunctionsPrototype
   * @{
   */
-void *HSP_Engine_IF_Init(void);
-
+hsp_if_status_t HSP_Engine_IF_Init(hsp_engine_context_t *hmw);
 /**
   * @}
   */

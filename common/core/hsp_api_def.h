@@ -25,7 +25,6 @@ extern "C" {
 /* Includes ------------------------------------------------------------------*/
 #include <stdint.h>
 #include <string.h>
-#include "hsp_conf.h"
 #include "interface.h"
 #include "hsp_fw_def.h"
 

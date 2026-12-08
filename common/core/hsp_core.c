@@ -103,7 +103,6 @@ hsp_core_status_t HSP_CORE_Init(hsp_engine_context_t *hmw, const hsp_engine_hw_c
 {
   HSP_ASSERT_DBG_PARAM((hmw != NULL));
   HSP_ASSERT_DBG_PARAM((p_hw_ctx != NULL));
-  HSP_ASSERT_DBG_PARAM((p_hw_ctx->hhsp_driver != NULL));
 
 #if defined(USE_HSP_CHECK_PARAM) && (USE_HSP_CHECK_PARAM == 1)
   /* Check whether the HSP handle is valid */
@@ -122,6 +121,8 @@ hsp_core_status_t HSP_CORE_Init(hsp_engine_context_t *hmw, const hsp_engine_hw_c
     return HSP_CORE_INVALID_PARAM;
   }
 #endif /* USE_HSP_CHECK_PARAM */
+
+  HSP_ASSERT_DBG_PARAM((p_hw_ctx->hhsp_driver != NULL));
 
   /* Link the HSP Driver to the MW Context -----------------------------------*/
   hmw->hdriver = p_hw_ctx->hhsp_driver;

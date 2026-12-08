@@ -1,7 +1,7 @@
 ______________________________________________________________________________________________________________________________
                                                Validation datalog report
 
-IP name   : HSP                                                              Generated on: June 26 2026, 11:23:15
+MW name   : HSP Engine                                                       Generated on: September 21 2026, 14:34:15
 IP version: v1.0                                                             Compiler: IAR EWARM, version 9020001
 Device    : STM32U3A6 (lvl1)
 Board     : NUCLEO-MB2222-WS-U3C5ZIQ_S-B01
@@ -11,29 +11,32 @@ Board     : NUCLEO-MB2222-WS-U3C5ZIQ_S-B01
   |  Gr.|   ID   |                                           |        |                                                   |
   _________________________________________________________________________________________________________________________
   |  Assertions                                                                                                           |
-  |     |     0 | Assertions for Core/BRAM/Proclist          | OK     | Test CORE, BRAM & PROCLIST APIs Assertions        |
+  |     |     0 | Assertions for Core API                    | OK     | Test CORE APIs Assertions                         |
+  |     |     0 | Assertions for BRAM API                    | OK     | Test BRAM APIs Assertions                         |
+  |     |     0 | Assertions for SEQ API                     | OK     | Test SEQ APIs Assertions                          |
   |     |     0 | Assertions for interfaces                  | OK     | Test Interfaces Assertions                        |
+  |     |     0 | CheckParam                                 | OK     | Check function returned value                     |
   |  Init/DeInit                                                                                                          |
-  |     |     0 | Init                                       | OK     | Load FW/Plugin + Boot                             |
+  |     |     0 | Init                                       | OK     | Load FW + Boot                                    |
   |  BRAM                                                                                                                 |
   |     |     0 | Malloc                                     | OK     | Check allocation in HSP BRAMAB with HSP_BRAM APIs |
   |  Utilities                                                                                                            |
   |     |     0 | stm32_hsp_memcpy                           | OK     | Check aligned, unaligned, trivial and overlap copies |
+  |  Processing Functions (Accelerator mode)                                                                              |
+  |     |     0 | Direct CMD                                 | OK     | Smoke tests for each Direct Command               |
+  |     |     0 | CNN                                        | OK     | Smoke tests for each CNN function                 |
+  |     |     0 | DSP Like                                   | OK     | Smoke test for each DSP Like function             |
   |  STREAM Buffers                                                                                                       |
   |     |     0 | STREAM Int2Float                           | OK     | Enable/Disable Int2Float conversion               |
   |     |     0 | STREAM RX                                  | OK     | Run a Process with STREAM Buffer in RX            |
   |     |     0 | STREAM TX                                  | OK     | Run a Process with STREAM Buffer in TX            |
-  |  Processing Functions                                                                                                 |
-  |     |     0 | Direct CMD                                 | OK     | Smoke tests for each Direct Command               |
-  |     |     0 | CNN                                        | OK     | Smoke tests for each CNN function                 |
-  |     |     0 | Proclist Notif                             | OK     | Processing List Notifications                     |
   _________________________________________________________________________________________________________________________
 
 Test sequence completed.
 
 Summary:
-  Number of tests listed:         11
-  Number of tests executed:       11              Executed tests ratio   => 100% 
+  Number of tests listed:         14
+  Number of tests executed:       14              Executed tests ratio   => 100% 
    - Number of tests untestable:  0             - Untestable tests ratio =>   0% 
-   - Number of tests passed:      11            - Passed tests ratio     =>  100% 
+   - Number of tests passed:      14            - Passed tests ratio     =>  100% 
    - Number of tests failed:      0            - Failed tests ratio     =>  0% 

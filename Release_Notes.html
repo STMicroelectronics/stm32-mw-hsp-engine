@@ -45,18 +45,18 @@
 <div class="col-sm-12 col-lg-8">
 <h1 id="update-history">Update History</h1>
 <div class="collapse">
-<input type="checkbox" id="collapse-section5" checked aria-hidden="true"> <label for="collapse-section5" aria-hidden="true"><strong>v1.3.0 / 11-September-2026</strong></label>
+<input type="checkbox" id="collapse-section6" checked aria-hidden="true"> <label for="collapse-section6" aria-hidden="true"><strong>v1.3.1 / 25-September-2026</strong></label>
 <div>
 <h2 id="main-changes">Main Changes</h2>
 <ul>
-<li><p>Add Vectoriel Fast processing functions for Accelerator mode</p>
-<p><span style="color: #0050b3;"> - HSP_ACC_VectFastLn_f32, HSP_ACC_VectFastLog10_f32, HSP_ACC_VectFastLog2_f32, HSP_ACC_VectFastLogdB_f32. </span></p>
-<p><span style="color: #0050b3;"> - HSP_ACC_VectFastExpe_f32, HSP_ACC_VectFastExp10_f32, HSP_ACC_VectFastExp2_f32, HSP_ACC_VectFastExpdB_f32. </span></p></li>
+<li>Fix check parameter issue in <strong>HSP_CORE_Init()</strong></li>
+<li>Remove unexpected #include “hsp_conf.h” from hsp_api_def.h</li>
+<li>Updates template files</li>
 </ul>
 <p><br />
 </p>
 <h2 id="contents">Contents</h2>
-<p><strong>Firmware ROM v1.1.7</strong> Support by STM32U3C5, STM32U3B5, <strong>STM32U396x</strong>, <strong>STM32U3A6</strong> devices.</p>
+<p><strong>Firmware ROM v1.1.7</strong> Support by STM32U3C5, STM32U3B5, STM32U396x, STM32U3A6 devices.</p>
 <table>
 <thead>
 <tr class="header">
@@ -71,7 +71,7 @@
 </tr>
 <tr class="even">
 <td style="text-align: center;">v1.8</td>
-<td style="text-align: center;">Support Vector Conversion, Periodic Windowing and Vectoriel Fast processing functions</td>
+<td style="text-align: center;">Support Vector Conversion and Periodic Windowing functions</td>
 </tr>
 </tbody>
 </table>
@@ -94,26 +94,13 @@
 </div>
 </div>
 <div class="collapse">
-<input type="checkbox" id="collapse-section4" aria-hidden="true"> <label for="collapse-section4" aria-hidden="true"><strong>v1.2.0 / 04-September-2026</strong></label>
+<input type="checkbox" id="collapse-section5" aria-hidden="true"> <label for="collapse-section5" aria-hidden="true"><strong>v1.3.0 / 11-September-2026</strong></label>
 <div>
 <h2 id="main-changes-1">Main Changes</h2>
 <ul>
-<li><p>Add Firmware RAM <strong>v1.8</strong></p>
-<ul>
-<li>Support the Vector Conversion functions provided in the middleware HSP Engine v1.0.2</li>
-<li>Support periodic windowing process</li>
-</ul></li>
-<li><p>Add Periodic Windowing APIs</p>
-<p><span style="color: #0050b3;"> - HSP_ACC_WinPer_f32 - HSP_SEQ_WinPer_f32 </span></p></li>
-<li><p><strong>HSP_CORE_Init() Breaking change</strong></p>
-<p>The 2nd parameter is now a pointer to a structure of type <strong>hsp_engine_hw_context_t</strong> instead of a <strong>void * </strong></p>
-<p>For legacy implementation, add the preprocessor directives in your project:</p>
-<pre><code>- USE_HSP_ENGINE_LEGACY=1
-- USE_HSP_ENGINE_LEGACY_INIT=1</code></pre></li>
-<li>Rename of USE_HSP_ENGINE_PROCLIST_NOTIFICATION by <strong>USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT</strong></li>
-<li>Rename of HSP_TRGO_x by <strong>HSP_SEQ_TRGO_x</strong></li>
-<li>Enhance Code quality</li>
-<li><p>Fix wrong 3rd parameter type and naming of <strong>HSP_ACC_VectMulSin_f32</strong> and <strong>HSP_ACC_VectMulCos_f32</strong></p></li>
+<li><p>Add Vectoriel Fast processing functions for Accelerator mode</p>
+<p><span style="color: #0050b3;"> - HSP_ACC_VectFastLn_f32, HSP_ACC_VectFastLog10_f32, HSP_ACC_VectFastLog2_f32, HSP_ACC_VectFastLogdB_f32. </span></p>
+<p><span style="color: #0050b3;"> - HSP_ACC_VectFastExpe_f32, HSP_ACC_VectFastExp10_f32, HSP_ACC_VectFastExp2_f32, HSP_ACC_VectFastExpdB_f32. </span></p></li>
 </ul>
 <p><br />
 </p>
@@ -133,7 +120,7 @@
 </tr>
 <tr class="even">
 <td style="text-align: center;">v1.8</td>
-<td style="text-align: center;">Support Vector Conversion and Periodic Windowing functions</td>
+<td style="text-align: center;">Support Vector Conversion, Periodic Windowing and Vectoriel Fast processing functions</td>
 </tr>
 </tbody>
 </table>
@@ -156,18 +143,26 @@
 </div>
 </div>
 <div class="collapse">
-<input type="checkbox" id="collapse-section3" aria-hidden="true"> <label for="collapse-section3" aria-hidden="true"><strong>v1.0.2 / 26-June-2026</strong></label>
+<input type="checkbox" id="collapse-section4" aria-hidden="true"> <label for="collapse-section4" aria-hidden="true"><strong>v1.2.0 / 04-September-2026</strong></label>
 <div>
 <h2 id="main-changes-2">Main Changes</h2>
 <ul>
-<li>Add new <strong>Direct_lib APIs</strong> <span style="color: #0050b3;"> - HSP_ACC_VectF2U8, HSP_ACC_VectF2I8, HSP_ACC_VectF2U8Q, HSP_ACC_VectF2I8Q, HSP_ACC_VectF2I16 - HSP_ACC_VectU82F, HSP_ACC_VectI82F, HSP_ACC_VectF2U16, HSP_ACC_VectU162F, HSP_ACC_VectI162F </span></li>
-<li><p>Add new <strong>Proclist_lib APIs</strong> - <strong>Scalar</strong>: <span style="color: #0a7f3f;">HSP_SEQ_ScaF2U8Q, HSP_SEQ_ScaF2I8Q</span> - <strong>Vector</strong>: <span style="color: #0a7f3f;">HSP_SEQ_VectF2U8, HSP_SEQ_VectF2I8, HSP_SEQ_VectF2U8Q, HSP_SEQ_VectF2I8Q, HSP_SEQ_VectU82F, HSP_SEQ_VectI82F, HSP_SEQ_VectF2U16, HSP_SEQ_VectF2I16, HSP_SEQ_VectU162F, HSP_SEQ_VectI162F</span></p></li>
-<li>Add HSP_BRAM_AllocateHook weak function called by HSP_CORE_Init as an alternative solution for BRAM memory allocation</li>
-<li>Add HSP_SEQ_RecordPLHook weak function called by HSP_CORE_Init as an alternative solution for Processing List recording</li>
-<li>Enhance robustness of CNN functions</li>
+<li><p>Add Firmware RAM <strong>v1.8</strong></p>
+<ul>
+<li>Support the Vector Conversion functions provided in the middleware HSP Engine v1.0.2</li>
+<li>Support periodic windowing process</li>
+</ul></li>
+<li><p>Add Periodic Windowing APIs</p>
+<p><span style="color: #0050b3;"> - HSP_ACC_WinPer_f32 - HSP_SEQ_WinPer_f32 </span></p></li>
+<li><p><strong>HSP_CORE_Init() Breaking change</strong></p>
+<p>The 2nd parameter is now a pointer to a structure of type <strong>hsp_engine_hw_context_t</strong> instead of a <strong>void * </strong></p>
+<p>For legacy implementation, add the preprocessor directives in your project:</p>
+<pre><code>- USE_HSP_ENGINE_LEGACY=1
+- USE_HSP_ENGINE_LEGACY_INIT=1</code></pre></li>
+<li>Rename of USE_HSP_ENGINE_PROCLIST_NOTIFICATION by <strong>USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT</strong></li>
+<li>Rename of HSP_TRGO_x by <strong>HSP_SEQ_TRGO_x</strong></li>
 <li>Enhance Code quality</li>
-<li>Fix HSP BRAM unaligned read issue in st_hsp_memcpy utility</li>
-<li><p>Fix STREAM Buffer TX management</p></li>
+<li><p>Fix wrong 3rd parameter type and naming of <strong>HSP_ACC_VectMulSin_f32</strong> and <strong>HSP_ACC_VectMulCos_f32</strong></p></li>
 </ul>
 <p><br />
 </p>
@@ -185,41 +180,48 @@
 <td style="text-align: center;">v1.7</td>
 <td style="text-align: center;">First official release</td>
 </tr>
+<tr class="even">
+<td style="text-align: center;">v1.8</td>
+<td style="text-align: center;">Support Vector Conversion and Periodic Windowing functions</td>
+</tr>
 </tbody>
 </table>
 <p><br />
 </p>
 <h2 id="known-limitations-2">Known Limitations</h2>
 <ul>
-<li>wrong parameter type and naming for:
-<ul>
-<li><strong>HSP_ACC_VectMulSin_f32</strong>: 3rd parameter is named <strong>“startBuff”</strong> but should be <em>“p_start_index”</em> and is expected to be in <strong>“int32_t *”</strong> format instead of <strong>“float32_t *”</strong></li>
-<li><strong>HSP_ACC_VectMulCos_f32</strong>: 3rd parameter is named <strong>“startBuff”</strong> but should be <em>“p_start_index”</em> and is expected to be in <strong>“int32_t *”</strong> format instead of <strong>“float32_t *”</strong></li>
-</ul></li>
 <li>HSP Plugins not supported</li>
-<li><strong>The new Direct_lib and Proclist_lib APIs are not supported by the HSP FW RAM v1.7 (CROM v1.1.7), and are therefore not functional in this release.</strong></li>
+<li>HSP Monitoring and Debug not supported</li>
+<li>USE_HSP_ACC_DIRECT_COMMAND_SYNCHRONOUS must always be set to 1 to avoid incorrect calculation results when two Direct Command functions are called consecutively. The second Direct Command function may produce incorrect results.</li>
 </ul>
 <p><br />
 </p>
 <h2 id="supported-devices-2">Supported Devices</h2>
 <ul>
 <li>Support of STM32U3C5x/STM32U3B5xx devices.</li>
-<li><strong>Support of STM32U396x/STM32U3A6xx devices.</strong><br />
+<li>Support of STM32U396x/STM32U3A6xx devices.<br />
 </li>
 </ul>
 </div>
 </div>
 <div class="collapse">
-<input type="checkbox" id="collapse-section2" aria-hidden="true"> <label for="collapse-section2" aria-hidden="true"><strong>v1.0.1 / 8-June-2026</strong></label>
+<input type="checkbox" id="collapse-section3" aria-hidden="true"> <label for="collapse-section3" aria-hidden="true"><strong>v1.0.2 / 26-June-2026</strong></label>
 <div>
 <h2 id="main-changes-3">Main Changes</h2>
 <ul>
-<li>Add Software Security Level file (<em><span style="color: #0050b3;">SW_Security_Level.md</span></em>)</li>
+<li>Add new <strong>Direct_lib APIs</strong> <span style="color: #0050b3;"> - HSP_ACC_VectF2U8, HSP_ACC_VectF2I8, HSP_ACC_VectF2U8Q, HSP_ACC_VectF2I8Q, HSP_ACC_VectF2I16 - HSP_ACC_VectU82F, HSP_ACC_VectI82F, HSP_ACC_VectF2U16, HSP_ACC_VectU162F, HSP_ACC_VectI162F </span></li>
+<li><p>Add new <strong>Proclist_lib APIs</strong> - <strong>Scalar</strong>: <span style="color: #0a7f3f;">HSP_SEQ_ScaF2U8Q, HSP_SEQ_ScaF2I8Q</span> - <strong>Vector</strong>: <span style="color: #0a7f3f;">HSP_SEQ_VectF2U8, HSP_SEQ_VectF2I8, HSP_SEQ_VectF2U8Q, HSP_SEQ_VectF2I8Q, HSP_SEQ_VectU82F, HSP_SEQ_VectI82F, HSP_SEQ_VectF2U16, HSP_SEQ_VectF2I16, HSP_SEQ_VectU162F, HSP_SEQ_VectI162F</span></p></li>
+<li>Add HSP_BRAM_AllocateHook weak function called by HSP_CORE_Init as an alternative solution for BRAM memory allocation</li>
+<li>Add HSP_SEQ_RecordPLHook weak function called by HSP_CORE_Init as an alternative solution for Processing List recording</li>
+<li>Enhance robustness of CNN functions</li>
+<li>Enhance Code quality</li>
+<li>Fix HSP BRAM unaligned read issue in st_hsp_memcpy utility</li>
+<li><p>Fix STREAM Buffer TX management</p></li>
 </ul>
 <p><br />
 </p>
 <h2 id="contents-3">Contents</h2>
-<p><strong>Firmware ROM v1.1.7</strong> Support by STM32U3C5, STM32U3B5 devices.</p>
+<p><strong>Firmware ROM v1.1.7</strong> Support by STM32U3C5, STM32U3B5, <strong>STM32U396x</strong>, <strong>STM32U3A6</strong> devices.</p>
 <table>
 <thead>
 <tr class="header">
@@ -238,28 +240,35 @@
 </p>
 <h2 id="known-limitations-3">Known Limitations</h2>
 <ul>
+<li>wrong parameter type and naming for:
+<ul>
+<li><strong>HSP_ACC_VectMulSin_f32</strong>: 3rd parameter is named <strong>“startBuff”</strong> but should be <em>“p_start_index”</em> and is expected to be in <strong>“int32_t *”</strong> format instead of <strong>“float32_t *”</strong></li>
+<li><strong>HSP_ACC_VectMulCos_f32</strong>: 3rd parameter is named <strong>“startBuff”</strong> but should be <em>“p_start_index”</em> and is expected to be in <strong>“int32_t *”</strong> format instead of <strong>“float32_t *”</strong></li>
+</ul></li>
 <li>HSP Plugins not supported</li>
+<li><strong>The new Direct_lib and Proclist_lib APIs are not supported by the HSP FW RAM v1.7 (CROM v1.1.7), and are therefore not functional in this release.</strong></li>
 </ul>
 <p><br />
 </p>
 <h2 id="supported-devices-3">Supported Devices</h2>
 <ul>
 <li>Support of STM32U3C5x/STM32U3B5xx devices.</li>
+<li><strong>Support of STM32U396x/STM32U3A6xx devices.</strong><br />
+</li>
 </ul>
-<p><br />
-</p>
 </div>
 </div>
 <div class="collapse">
-<input type="checkbox" id="collapse-section1" aria-hidden="true"> <label for="collapse-section1" aria-hidden="true"><strong>v1.0.0 / 21-January-2026</strong></label>
+<input type="checkbox" id="collapse-section2" aria-hidden="true"> <label for="collapse-section2" aria-hidden="true"><strong>v1.0.1 / 8-June-2026</strong></label>
 <div>
 <h2 id="main-changes-4">Main Changes</h2>
 <ul>
-<li>First official release<br />
-</li>
+<li>Add Software Security Level file (<em><span style="color: #0050b3;">SW_Security_Level.md</span></em>)</li>
 </ul>
+<p><br />
+</p>
 <h2 id="contents-4">Contents</h2>
-<p><strong>Firmware ROM v1.1.7</strong></p>
+<p><strong>Firmware ROM v1.1.7</strong> Support by STM32U3C5, STM32U3B5 devices.</p>
 <table>
 <thead>
 <tr class="header">
@@ -278,11 +287,51 @@
 </p>
 <h2 id="known-limitations-4">Known Limitations</h2>
 <ul>
-<li>None</li>
+<li>HSP Plugins not supported</li>
 </ul>
 <p><br />
 </p>
 <h2 id="supported-devices-4">Supported Devices</h2>
+<ul>
+<li>Support of STM32U3C5x/STM32U3B5xx devices.</li>
+</ul>
+<p><br />
+</p>
+</div>
+</div>
+<div class="collapse">
+<input type="checkbox" id="collapse-section1" aria-hidden="true"> <label for="collapse-section1" aria-hidden="true"><strong>v1.0.0 / 21-January-2026</strong></label>
+<div>
+<h2 id="main-changes-5">Main Changes</h2>
+<ul>
+<li>First official release<br />
+</li>
+</ul>
+<h2 id="contents-5">Contents</h2>
+<p><strong>Firmware ROM v1.1.7</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">FW RAM version</th>
+<th style="text-align: center;">Comments</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">v1.7</td>
+<td style="text-align: center;">First official release</td>
+</tr>
+</tbody>
+</table>
+<p><br />
+</p>
+<h2 id="known-limitations-5">Known Limitations</h2>
+<ul>
+<li>None</li>
+</ul>
+<p><br />
+</p>
+<h2 id="supported-devices-5">Supported Devices</h2>
 <ul>
 <li>Support of STM32U3C5x/STM32U3B5xx devices.</li>
 </ul>
