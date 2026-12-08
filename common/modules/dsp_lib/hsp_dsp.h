@@ -21,7 +21,6 @@
 /* Includes ------------------------------------------------------------------*/
 #include "hsp_direct_command.h"
 
-
 /** @addtogroup HSP_ENGINE
   * @{
   */

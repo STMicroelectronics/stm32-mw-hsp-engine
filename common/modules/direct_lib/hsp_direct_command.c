@@ -187,6 +187,38 @@ void HSP_ACC_VectIIOOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inABuff, u
 }
 
 /**
+  * @brief Write parameter for function with 5 input param, 1 output param and size param.
+  * @param hmw          HSP middleware context.
+  * @param inBuff       Input Buffer address
+  * @param fValueA      First float value
+  * @param fValueB      Second float value
+  * @param fValueC      Third float value
+  * @param fValueD      Forth float value
+  * @param outBuff      Output Buffer address
+  * @param nbSamples    Number of float elements to proceed
+  */
+void HSP_ACC_VectIFFFFOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, float32_t fValueA, float32_t fValueB,
+                                    float32_t fValueC, float32_t fValueD, uint32_t outBuff, uint32_t nbSamples)
+{
+  hsp_u32_f32_t valA;
+  hsp_u32_f32_t valB;
+  hsp_u32_f32_t valC;
+  hsp_u32_f32_t valD;
+
+  valA.f32 = fValueA;
+  valB.f32 = fValueB;
+  valC.f32 = fValueC;
+  valD.f32 = fValueD;
+  HSP_HW_IF_WRITE_PARAMR2(hmw, nbSamples);
+  HSP_HW_IF_WRITE_PARAMR3(hmw, valA.u32);
+  HSP_HW_IF_WRITE_PARAMR4(hmw, valB.u32);
+  HSP_HW_IF_WRITE_PARAMR5(hmw, valC.u32);
+  HSP_HW_IF_WRITE_PARAMR6(hmw, valD.u32);
+  HSP_HW_IF_WRITE_DCMDPTR0(hmw, inBuff);
+  HSP_HW_IF_WRITE_DCMDPTR1(hmw, outBuff);
+}
+
+/**
   * @brief Write parameter for function with 1 input param, 1 int value param, 1 output param and 1 size param.
   * @param hmw          HSP middleware context.
   * @param inBuff       Input Buffer address

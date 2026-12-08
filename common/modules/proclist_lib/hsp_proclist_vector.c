@@ -3064,7 +3064,6 @@ hsp_core_status_t HSP_SEQ_VectFastPower_f32(hsp_engine_context_t *hmw, float32_t
 #endif /* HSP_CMD_VEC_FPOW_F32 */
 #endif /* __HSP_DMA__ */
 
-
 /**
   * @}
   */

@@ -2,7 +2,7 @@
   ******************************************************************************************
   * @file hsp_fw_def.h
   * @brief HSP FW header file for hsp_fw_def.h
-  * Generated file for HSP users FW version 1.1.7  -- 2026-09-02 14:12:02 --
+  * Generated file for HSP users FW version 1.1.7  -- 2026-09-09 11:30:57 --
   *
   ******************************************************************************************
   * \attention
@@ -767,6 +767,10 @@ enum HSP_KernelNameDef
 #define HSP_DIRECT_CMD_VEC_EXP_F32        ((HSP_DC_START + ((HSP_KER_VEC_EXP_F32) * 2U)) * 4U)
 /** Exponential base 10 computation */
 #define HSP_DIRECT_CMD_VEC_EXP10_F32      ((HSP_DC_START + ((HSP_KER_VEC_EXP10_F32) * 2U)) * 4U)
+/** Fast logarithm computation */
+#define HSP_DIRECT_CMD_VEC_FLOGS_F32      ((HSP_DC_START + ((HSP_KER_VEC_FLOGS_F32) * 2U)) * 4U)
+/** Fast exponential computation */
+#define HSP_DIRECT_CMD_VEC_FEXPS_F32      ((HSP_DC_START + ((HSP_KER_VEC_FEXPS_F32) * 2U)) * 4U)
 /** Compute the multiplication of one vector and cos ROM */
 #define HSP_DIRECT_CMD_VEC_MUL_COS_F32    ((HSP_DC_START + ((HSP_KER_VEC_MUL_COS_F32) * 2U)) * 4U)
 /** Compute the multiplication of one vector and sin ROM */

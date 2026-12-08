@@ -27,7 +27,45 @@ Here is the list of references to user documents:
 
 # Update History
 
-<label for="collapse-section3" aria-hidden="true">__v1.2.0 / 04-September-2026__</label>
+<label for="collapse-section5" aria-hidden="true">__v1.3.0 / 11-September-2026__</label>
+<div>
+## Main Changes
+
+  - Add Vectoriel Fast processing functions for Accelerator mode
+
+      <span style="color: #0050b3;">
+        - HSP_ACC_VectFastLn_f32, HSP_ACC_VectFastLog10_f32, HSP_ACC_VectFastLog2_f32, HSP_ACC_VectFastLogdB_f32.
+      </span>
+
+      <span style="color: #0050b3;">
+        - HSP_ACC_VectFastExpe_f32, HSP_ACC_VectFastExp10_f32, HSP_ACC_VectFastExp2_f32, HSP_ACC_VectFastExpdB_f32.
+      </span>
+
+
+## Contents
+**Firmware ROM v1.1.7**
+  Support by STM32U3C5, STM32U3B5, **STM32U396x**, **STM32U3A6** devices.
+
+   FW RAM version     Comments
+  ----------------   ----------
+    v1.7              First official release
+    v1.8              Support Vector Conversion, Periodic Windowing and Vectoriel Fast processing functions
+
+
+## Known Limitations
+  - HSP Plugins not supported
+  - HSP Monitoring and Debug not supported
+  - USE_HSP_ACC_DIRECT_COMMAND_SYNCHRONOUS must always be set to 1 to avoid incorrect calculation results when two Direct Command functions are called consecutively.
+    The second Direct Command function may produce incorrect results.
+
+
+## Supported Devices
+  - Support of STM32U3C5x/STM32U3B5xx devices.
+  - Support of STM32U396x/STM32U3A6xx devices.
+
+</div>
+
+<label for="collapse-section4" aria-hidden="true">__v1.2.0 / 04-September-2026__</label>
 <div>
 ## Main Changes
 
@@ -43,7 +81,7 @@ Here is the list of references to user documents:
         - HSP_SEQ_WinPer_f32
       </span>
 
-  - **HSP_CORE_Ini() Breaking change**
+  - **HSP_CORE_Init() Breaking change**
 
       The 2nd parameter is now a pointer to a structure of type **hsp_engine_hw_context_t** instead of a **void * **
 

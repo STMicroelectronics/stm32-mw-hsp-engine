@@ -23,7 +23,6 @@
 extern "C" {
 #endif /* __cplusplus */
 
-
 /* Includes ------------------------------------------------------------------*/
 #include "hsp_conf.h"
 #include "hsp_api_def.h"
@@ -80,6 +79,8 @@ void HSP_ACC_VectIFVOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, fl
                                   uint32_t outBuff, uint32_t nbSamples);
 void HSP_ACC_VectIIOOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inABuff, uint32_t inBBuff,
                                   uint32_t outBuffA, uint32_t outBuffB, uint32_t nbSamples);
+void HSP_ACC_VectIFFFFOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, float32_t fValueA, float32_t fValueB,
+                                    float32_t fValueC, float32_t fValueD, uint32_t outBuff, uint32_t nbSamples);
 void HSP_ACC_MatInv_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, uint32_t outBuff, uint32_t nRows,
                                uint32_t nCols);
 void HSP_ACC_MatMult_WriteParam(hsp_engine_context_t *hmw, uint32_t inABuff, uint32_t inBBuff,
@@ -821,17 +822,17 @@ __STATIC_FORCEINLINE void HSP_ACC_VectAtan2_f32(hsp_engine_context_t *hmw, float
 __STATIC_FORCEINLINE void HSP_ACC_VectLn_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
                                              uint32_t nbSamples)
 {
-#if defined(__HSP_DMA__)
+#if defined(HSP_DIRECT_CMD_VEC_LOGS_F32)
   float32_t ln_val_a = HSP_LN_VAL_A;
   float32_t ln_val_b = HSP_LN_VAL_B;
   HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_LOGS_F32);
   HSP_ACC_VectIFVFVOS_WriteParam(hmw, (uint32_t)inBuff, ln_val_a, ln_val_b, (uint32_t)outBuff, nbSamples);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
-#else /* __HSP_DMA__ */
+#elif defined(HSP_DIRECT_CMD_VEC_LN_F32) /* HSP_DIRECT_CMD_VEC_LOGS_F32 */
   HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_LN_F32);
   HSP_ACC_VectIOS_WriteParam(hmw, (uint32_t)inBuff, (uint32_t)outBuff, nbSamples);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
-#endif /* __HSP_DMA__ */
+#endif /* HSP_DIRECT_CMD_VEC_LOGS_F32 */
 }
 
 /**
@@ -844,17 +845,17 @@ __STATIC_FORCEINLINE void HSP_ACC_VectLn_f32(hsp_engine_context_t *hmw, float32_
 __STATIC_FORCEINLINE void HSP_ACC_VectLog10_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
                                                 uint32_t nbSamples)
 {
-#if defined(__HSP_DMA__)
+#if defined(HSP_DIRECT_CMD_VEC_LOGS_F32)
   float32_t log10_val_a = HSP_LOG10_VAL_A;
   float32_t log10_val_b = HSP_LOG10_VAL_B;
   HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_LOGS_F32);
   HSP_ACC_VectIFVFVOS_WriteParam(hmw, (uint32_t)inBuff, log10_val_a, log10_val_b, (uint32_t)outBuff, nbSamples);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
-#else /* __HSP_DMA__ */
+#elif defined(HSP_DIRECT_CMD_VEC_LOG10_F32) /* HSP_DIRECT_CMD_VEC_LOGS_F32 */
   HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_LOG10_F32);
   HSP_ACC_VectIOS_WriteParam(hmw, (uint32_t)inBuff, (uint32_t)outBuff, nbSamples);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
-#endif /* __HSP_DMA__ */
+#endif /* HSP_DIRECT_CMD_VEC_LOGS_F32 */
 }
 
 /**
@@ -867,18 +868,210 @@ __STATIC_FORCEINLINE void HSP_ACC_VectLog10_f32(hsp_engine_context_t *hmw, float
 __STATIC_FORCEINLINE void HSP_ACC_VectExp_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
                                               uint32_t nbSamples)
 {
-#if defined(__HSP_DMA__)
+#if defined(HSP_DIRECT_CMD_VEC_EXPS_F32)
   float32_t expe_val_a = HSP_EXPE_VAL_A;
   float32_t expe_val_b = HSP_VAL_FLOAT_NULL;
   HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_EXPS_F32);
   HSP_ACC_VectIFVFVOS_WriteParam(hmw, (uint32_t)inBuff, expe_val_a, expe_val_b, (uint32_t)outBuff, nbSamples);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
-#else /* __HSP_DMA__ */
+#elif defined(HSP_DIRECT_CMD_VEC_EXP_F32) /* HSP_DIRECT_CMD_VEC_EXPS_F32 */
   HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_EXP_F32);
   HSP_ACC_VectIOS_WriteParam(hmw, (uint32_t)inBuff, (uint32_t)outBuff, nbSamples);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
-#endif /* __HSP_DMA__ */
+#endif /* HSP_DIRECT_CMD_VEC_EXPS_F32 */
 }
+
+#if defined(HSP_DIRECT_CMD_VEC_FLOGS_F32)
+/**
+  * @brief Direct function to perform the fast calculation of natural logarithm of each element
+  *        of a real vector.
+  * @param hmw        HSP middleware context
+  * @param inBuff     Input Buffer address
+  * @param outBuff    Output Buffer address
+  * @param nbSamples  Number of float elements to process
+  */
+__STATIC_FORCEINLINE void HSP_ACC_VectFastLn_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
+                                                 uint32_t nbSamples)
+{
+  float32_t val_a = HSP_FLN_VAL_A;
+  float32_t val_b = HSP_FLN_VAL_B;
+  float32_t val_c = HSP_FLN_VAL_C;
+  float32_t val_d = HSP_FLN_VAL_D;
+
+  HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_FLOGS_F32);
+  HSP_ACC_VectIFFFFOS_WriteParam(hmw, (uint32_t)inBuff, val_a, val_b, val_c, val_d,
+                                 (uint32_t)outBuff, nbSamples);
+  HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
+}
+#endif /* HSP_DIRECT_CMD_VEC_FLOGS_F32 */
+
+#if defined(HSP_DIRECT_CMD_VEC_FLOGS_F32)
+/**
+  * @brief Direct function to perform the fast calculation of decimal (base-10) logarithm of each element
+  *        of a real vector.
+  * @param hmw        HSP middleware context
+  * @param inBuff     Input Buffer address
+  * @param outBuff    Output Buffer address
+  * @param nbSamples  Number of float elements to process
+  */
+__STATIC_FORCEINLINE void HSP_ACC_VectFastLog10_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
+                                                    uint32_t nbSamples)
+{
+  float32_t val_a = HSP_FLOG10_VAL_A;
+  float32_t val_b = HSP_FLOG10_VAL_B;
+  float32_t val_c = HSP_FLOG10_VAL_C;
+  float32_t val_d = HSP_FLOG10_VAL_D;
+
+  HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_FLOGS_F32);
+  HSP_ACC_VectIFFFFOS_WriteParam(hmw, (uint32_t)inBuff, val_a, val_b, val_c, val_d,
+                                 (uint32_t)outBuff, nbSamples);
+  HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
+}
+#endif /* HSP_DIRECT_CMD_VEC_FLOGS_F32 */
+
+#if defined(HSP_DIRECT_CMD_VEC_FLOGS_F32)
+/**
+  * @brief Direct function to perform the fast calculation of base-2 logarithm of each element
+  *        of a real vector.
+  * @param hmw        HSP middleware context
+  * @param inBuff     Input Buffer address
+  * @param outBuff    Output Buffer address
+  * @param nbSamples  Number of float elements to process
+  */
+__STATIC_FORCEINLINE void HSP_ACC_VectFastLog2_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
+                                                   uint32_t nbSamples)
+{
+  float32_t val_a = HSP_FLOG2_VAL_A;
+  float32_t val_b = HSP_FLOG2_VAL_B;
+  float32_t val_c = HSP_FLOG2_VAL_C;
+  float32_t val_d = HSP_FLOG2_VAL_D;
+
+  HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_FLOGS_F32);
+  HSP_ACC_VectIFFFFOS_WriteParam(hmw, (uint32_t)inBuff, val_a, val_b, val_c, val_d,
+                                 (uint32_t)outBuff, nbSamples);
+  HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
+}
+#endif /* HSP_DIRECT_CMD_VEC_FLOGS_F32 */
+
+#if defined(HSP_DIRECT_CMD_VEC_FLOGS_F32)
+/**
+  * @brief Direct function to perform the fast calculation of dB (decibel) based logarithm of each element
+  *        of a real vector.
+  * @param hmw        HSP middleware context
+  * @param inBuff     Input Buffer address
+  * @param outBuff    Output Buffer address
+  * @param nbSamples  Number of float elements to process
+  */
+__STATIC_FORCEINLINE void HSP_ACC_VectFastLogdB_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
+                                                    uint32_t nbSamples)
+{
+  float32_t val_a = HSP_FLOGDB_VAL_A;
+  float32_t val_b = HSP_FLOGDB_VAL_B;
+  float32_t val_c = HSP_FLOGDB_VAL_C;
+  float32_t val_d = HSP_FLOGDB_VAL_D;
+
+  HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_FLOGS_F32);
+  HSP_ACC_VectIFFFFOS_WriteParam(hmw, (uint32_t)inBuff, val_a, val_b, val_c, val_d,
+                                 (uint32_t)outBuff, nbSamples);
+  HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
+}
+#endif /* HSP_DIRECT_CMD_VEC_FLOGS_F32 */
+
+#if defined(HSP_DIRECT_CMD_VEC_FEXPS_F32)
+/**
+  * @brief Direct function to perform the fast calculation of exponential of each element
+  *        of a real vector.
+  * @param hmw        HSP middleware context
+  * @param inBuff     Input Buffer address
+  * @param outBuff    Output Buffer address
+  * @param nbSamples  Number of float elements to process
+  */
+__STATIC_FORCEINLINE void HSP_ACC_VectFastExpe_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
+                                                   uint32_t nbSamples)
+{
+  float32_t val_a = HSP_FEXPE_VAL_A;
+  float32_t val_b = HSP_FEXPE_VAL_B;
+  float32_t val_c = HSP_FEXPE_VAL_C;
+  float32_t val_d = HSP_FEXPE_VAL_D;
+
+  HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_FEXPS_F32);
+  HSP_ACC_VectIFFFFOS_WriteParam(hmw, (uint32_t)inBuff, val_a, val_b, val_c, val_d,
+                                 (uint32_t)outBuff, nbSamples);
+  HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
+}
+#endif /* HSP_DIRECT_CMD_VEC_FEXPS_F32 */
+
+#if defined(HSP_DIRECT_CMD_VEC_FEXPS_F32)
+/**
+  * @brief Direct function to perform the fast calculation of base-10 exponential of each element
+  *        of a real vector.
+  * @param hmw        HSP middleware context
+  * @param inBuff     Input Buffer address
+  * @param outBuff    Output Buffer address
+  * @param nbSamples  Number of float elements to process
+  */
+__STATIC_FORCEINLINE void HSP_ACC_VectFastExp10_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
+                                                    uint32_t nbSamples)
+{
+  float32_t val_a = HSP_FEXP10_VAL_A;
+  float32_t val_b = HSP_FEXP10_VAL_B;
+  float32_t val_c = HSP_FEXP10_VAL_C;
+  float32_t val_d = HSP_FEXP10_VAL_D;
+
+  HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_FEXPS_F32);
+  HSP_ACC_VectIFFFFOS_WriteParam(hmw, (uint32_t)inBuff, val_a, val_b, val_c, val_d,
+                                 (uint32_t)outBuff, nbSamples);
+  HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
+}
+#endif /* HSP_DIRECT_CMD_VEC_FEXPS_F32 */
+
+#if defined(HSP_DIRECT_CMD_VEC_FEXPS_F32)
+/**
+  * @brief Direct function to perform the fast calculation of base-2 exponential of each element
+  *        of a real vector.
+  * @param hmw        HSP middleware context
+  * @param inBuff     Input Buffer address
+  * @param outBuff    Output Buffer address
+  * @param nbSamples  Number of float elements to process
+  */
+__STATIC_FORCEINLINE void HSP_ACC_VectFastExp2_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
+                                                   uint32_t nbSamples)
+{
+  float32_t val_a = HSP_FEXP2_VAL_A;
+  float32_t val_b = HSP_FEXP2_VAL_B;
+  float32_t val_c = HSP_FEXP2_VAL_C;
+  float32_t val_d = HSP_FEXP2_VAL_D;
+
+  HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_FEXPS_F32);
+  HSP_ACC_VectIFFFFOS_WriteParam(hmw, (uint32_t)inBuff, val_a, val_b, val_c, val_d,
+                                 (uint32_t)outBuff, nbSamples);
+  HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
+}
+#endif /* HSP_DIRECT_CMD_VEC_FEXPS_F32 */
+
+#if defined(HSP_DIRECT_CMD_VEC_FEXPS_F32)
+/**
+  * @brief Direct function to perform the fast calculation of base-dB exponential of each element
+  *        of a real vector.
+  * @param hmw        HSP middleware context
+  * @param inBuff     Input Buffer address
+  * @param outBuff    Output Buffer address
+  * @param nbSamples  Number of float elements to process
+  */
+__STATIC_FORCEINLINE void HSP_ACC_VectFastExpdB_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
+                                                    uint32_t nbSamples)
+{
+  float32_t val_a = HSP_FEXPDB_VAL_A;
+  float32_t val_b = HSP_FEXPDB_VAL_B;
+  float32_t val_c = HSP_FEXPDB_VAL_C;
+  float32_t val_d = HSP_FEXPDB_VAL_D;
+
+  HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_FEXPS_F32);
+  HSP_ACC_VectIFFFFOS_WriteParam(hmw, (uint32_t)inBuff, val_a, val_b, val_c, val_d,
+                                 (uint32_t)outBuff, nbSamples);
+  HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
+}
+#endif /* HSP_DIRECT_CMD_VEC_FEXPS_F32 */
 
 /**
   * @brief Direct function to perform the 10th power of each element of a real vector.
@@ -890,17 +1083,17 @@ __STATIC_FORCEINLINE void HSP_ACC_VectExp_f32(hsp_engine_context_t *hmw, float32
 __STATIC_FORCEINLINE void HSP_ACC_VectExp10_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
                                                 uint32_t nbSamples)
 {
-#if defined(__HSP_DMA__)
+#if defined(HSP_DIRECT_CMD_VEC_EXPS_F32)
   float32_t exp10_val_a = HSP_EXP10_VAL_A;
   float32_t expe_val_b = HSP_VAL_FLOAT_NULL;
   HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_EXPS_F32);
   HSP_ACC_VectIFVFVOS_WriteParam(hmw, (uint32_t)inBuff, exp10_val_a, expe_val_b, (uint32_t)outBuff, nbSamples);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
-#else /* __HSP_DMA__ */
+#elif defined(HSP_DIRECT_CMD_VEC_EXP10_F32) /* HSP_DIRECT_CMD_VEC_EXPS_F32 */
   HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_EXP10_F32);
   HSP_ACC_VectIOS_WriteParam(hmw, (uint32_t)inBuff, (uint32_t)outBuff, nbSamples);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
-#endif /* __HSP_DMA__ */
+#endif /* HSP_DIRECT_CMD_VEC_EXPS_F32 */
 }
 
 #if defined(HSP_DIRECT_CMD_VEC_FSQRT_F32)
