@@ -1,7 +1,7 @@
 /**
   ******************************************************************************
   * @file    hsp_direct_command.c
-  * @brief   This file implements the HSP Direct Command functions
+  * @brief   This file implements the HSP Direct Command functions.
   ******************************************************************************
   * @attention
   *
@@ -34,10 +34,11 @@
   * @{
   */
 /**
-  * Get FFT attribute, used by the FFT to control the load operations and bit reverse addressing
+  * @brief Get FFT attribute, used by the FFT to control the load operations and bit reverse addressing.
   * @param log2Nbp  FFT size log2
   * @param bitrev   FFT bit reverse
   * @param ifftFlag FFT inverse flag
+  * @retval         Encoded fft attribute
   */
 static uint32_t get_fft_attr(uint32_t log2Nbp, uint32_t bitrev, uint32_t ifftFlag)
 {
@@ -52,20 +53,22 @@ static uint32_t get_fft_attr(uint32_t log2Nbp, uint32_t bitrev, uint32_t ifftFla
   fft_attr[19:8]: used for bit reverse addressing mode to store the address of the current element read.
   */
   uint32_t fftAttr = 0U;
-  if (bitrev)
+  if (bitrev != 0U)
   {
     fftAttr += log2Nbp;
   }
-  if (ifftFlag)
+
+  if (ifftFlag != 0U)
   {
     /* Inverse FFT */
-    fftAttr += 0x20;
+    fftAttr += 0x20U;
   }
+
   return fftAttr;
 }
 
 /**
-  * @brief Write parameters for executing RFFT transform
+  * @brief Write parameters for executing RFFT transform.
   * @param hmw          HSP middleware context.
   * @param buff         Input and output Buffer
   * @param log2Nbp      log2(number of FFT point)
@@ -77,7 +80,7 @@ void HSP_ACC_Rfft_WriteParam(hsp_engine_context_t *hmw, float32_t *buff, uint32_
                              uint8_t bitrev, uint8_t fftVariant)
 {
   HSP_HW_IF_WRITE_PARAMR2(hmw, (get_fft_attr(log2Nbp - 1U, bitrev, ifftFlag)));
-  HSP_HW_IF_WRITE_PARAMR3(hmw, ((uint32_t)(1U << (log2Nbp - 1U))));
+  HSP_HW_IF_WRITE_PARAMR3(hmw, ((uint32_t)(1UL << (log2Nbp - 1U))));
   HSP_HW_IF_WRITE_PARAMR4(hmw, ((uint32_t)log2Nbp - 1U));
   HSP_HW_IF_WRITE_PARAMR5(hmw, ((uint32_t)ifftFlag));
   HSP_HW_IF_WRITE_PARAMR6(hmw, ((uint32_t)fftVariant));
@@ -85,7 +88,7 @@ void HSP_ACC_Rfft_WriteParam(hsp_engine_context_t *hmw, float32_t *buff, uint32_
 }
 
 /**
-  * @brief Write parameters for executing FFT transform
+  * @brief Write parameters for executing FFT transform.
   * @param hmw          HSP middleware context.
   * @param buff         Input and output Buffer
   * @param log2Nbp      log2(number of FFT point)
@@ -96,14 +99,14 @@ void HSP_ACC_Fft_WriteParam(hsp_engine_context_t *hmw, float32_t *buff, uint32_t
                             uint8_t bitrev)
 {
   HSP_HW_IF_WRITE_PARAMR2(hmw, (get_fft_attr(log2Nbp, bitrev, ifftFlag)));
-  HSP_HW_IF_WRITE_PARAMR3(hmw, (uint32_t)(1U << log2Nbp));
+  HSP_HW_IF_WRITE_PARAMR3(hmw, (uint32_t)(1UL << log2Nbp));
   HSP_HW_IF_WRITE_PARAMR4(hmw, (uint32_t)log2Nbp);
   HSP_HW_IF_WRITE_PARAMR5(hmw, (uint32_t)ifftFlag);
   HSP_HW_IF_WRITE_DCMDPTR0(hmw, (uint32_t)buff);
 }
 
 /**
-  * @brief Write parameters for executing DCT transform
+  * @brief Write parameters for executing DCT transform.
   * @param hmw          HSP middleware context.
   * @param buff         Input and output Buffer
   * @param log2Nbp      log2(number of FFT point)
@@ -111,14 +114,14 @@ void HSP_ACC_Fft_WriteParam(hsp_engine_context_t *hmw, float32_t *buff, uint32_t
 void HSP_ACC_Dct_WriteParam(hsp_engine_context_t *hmw, float32_t *buff, uint32_t log2Nbp)
 {
   HSP_HW_IF_WRITE_PARAMR2(hmw, (get_fft_attr(log2Nbp, 1U, 0U)));
-  HSP_HW_IF_WRITE_PARAMR3(hmw, (uint32_t)(1U << log2Nbp));
+  HSP_HW_IF_WRITE_PARAMR3(hmw, (uint32_t)(1UL << log2Nbp));
   HSP_HW_IF_WRITE_PARAMR4(hmw, (uint32_t)log2Nbp);
   HSP_HW_IF_WRITE_PARAMR5(hmw, (uint32_t)0U);
   HSP_HW_IF_WRITE_DCMDPTR0(hmw, (uint32_t)buff);
 }
 
 /**
-  * @brief Write parameters for executing IDCT transform
+  * @brief Write parameters for executing IDCT transform.
   * @param hmw          HSP middleware context.
   * @param buff         Input and output Buffer
   * @param log2Nbp      log2(number of FFT point)
@@ -126,14 +129,14 @@ void HSP_ACC_Dct_WriteParam(hsp_engine_context_t *hmw, float32_t *buff, uint32_t
 void HSP_ACC_IDct_WriteParam(hsp_engine_context_t *hmw, float32_t *buff, uint32_t log2Nbp)
 {
   HSP_HW_IF_WRITE_PARAMR2(hmw, (get_fft_attr(log2Nbp, 1U, 1U)));
-  HSP_HW_IF_WRITE_PARAMR3(hmw, (uint32_t)(1U << log2Nbp));
+  HSP_HW_IF_WRITE_PARAMR3(hmw, (uint32_t)(1UL << log2Nbp));
   HSP_HW_IF_WRITE_PARAMR4(hmw, (uint32_t)log2Nbp);
   HSP_HW_IF_WRITE_PARAMR5(hmw, (uint32_t)1U);
   HSP_HW_IF_WRITE_DCMDPTR0(hmw, (uint32_t)buff);
 }
 
 /**
-  * @brief Write parameter for function with 1 input param, 1 output param and size param
+  * @brief Write parameter for function with 1 input param, 1 output param and size param.
   * @param hmw          HSP middleware context.
   * @param inBuff       Input Buffer address value
   * @param outBuff      Output Buffer address value
@@ -148,7 +151,7 @@ void HSP_ACC_VectIOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, uint
 }
 
 /**
-  * @brief Write parameter for function with 2 input param, 1 output param and size param
+  * @brief Write parameter for function with 2 input param, 1 output param and size param.
   * @param hmw          HSP middleware context.
   * @param inABuff      First Input Buffer address
   * @param inBBuff      Second Input Buffer address
@@ -165,7 +168,7 @@ void HSP_ACC_VectIIOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inABuff, ui
 }
 
 /**
-  * @brief Write parameter for function with 2 input param, 1 output param and size param
+  * @brief Write parameter for function with 2 input param, 1 output param and size param.
   * @param hmw          HSP middleware context.
   * @param inABuff      First Input Buffer address
   * @param inBBuff      Second Input Buffer address
@@ -184,7 +187,7 @@ void HSP_ACC_VectIIOOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inABuff, u
 }
 
 /**
-  * @brief Write parameter for function with 1 input param, 1 int value param, 1 output param and 1 size param
+  * @brief Write parameter for function with 1 input param, 1 int value param, 1 output param and 1 size param.
   * @param hmw          HSP middleware context.
   * @param inBuff       Input Buffer address
   * @param uValue       Unsigned integer value
@@ -201,7 +204,7 @@ void HSP_ACC_VectIIVOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, ui
 }
 
 /**
-  * @brief Write parameter for function with 2 input param, 1 output param and 2 size param
+  * @brief Write parameter for function with 2 input param, 1 output param and 2 size param.
   * @param hmw          HSP middleware context.
   * @param inABuff      First Input Buffer address
   * @param inBBuff      Second Input Buffer address
@@ -220,7 +223,7 @@ void HSP_ACC_VectIIOSS_WriteParam(hsp_engine_context_t *hmw, uint32_t inABuff, u
 }
 
 /**
-  * @brief Write parameter for function with 1 input param, 1 float value param, 1 output param and 1 size param
+  * @brief Write parameter for function with 1 input param, 1 float value param, 1 output param and 1 size param.
   * @param hmw          HSP middleware context.
   * @param inBuff       Input Buffer address
   * @param fValue       float value
@@ -240,7 +243,7 @@ void HSP_ACC_VectIFVOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, fl
 }
 
 /**
-  * @brief Write parameters for executing matrix inverse function
+  * @brief Write parameters for executing matrix inverse function.
   * @param hmw          HSP middleware context.
   * @param inBuff       Input Buffer address
   * @param outBuff      Output Buffer address
@@ -260,7 +263,7 @@ void HSP_ACC_MatInv_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, uint3
 }
 
 /**
-  * @brief Write parameters for executing matrix multiplication function
+  * @brief Write parameters for executing matrix multiplication function.
   * @param hmw          HSP middleware context.
   * @param inABuff      Input Buffer address
   * @param inBBuff      Input Buffer address
@@ -286,7 +289,7 @@ void HSP_ACC_MatMult_WriteParam(hsp_engine_context_t *hmw, uint32_t inABuff, uin
 }
 
 /**
-  * @brief Write parameters for executing matrix transpose function
+  * @brief Write parameters for executing matrix transpose function.
   * @param hmw          HSP middleware context.
   * @param inBuff       Input Buffer address
   * @param outBuff      Output Buffer address
@@ -305,7 +308,7 @@ void HSP_ACC_MatTrans_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, uin
 }
 
 /**
-  * @brief Write parameters for executing FIR function
+  * @brief Write parameters for executing FIR function.
   * @param hmw          HSP middleware context.
   * @param inBuff       Input Buffer address
   * @param coefBBuff    Coefficients Buffer
@@ -325,7 +328,7 @@ void HSP_ACC_Filter_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, uint3
 }
 
 /**
-  * @brief Write parameters for executing FIR Decimate function
+  * @brief Write parameters for executing FIR Decimate function.
   * @param hmw          HSP middleware context.
   * @param inBuff       Input Buffer
   * @param coefBBuff    Coefficients Buffer
@@ -347,7 +350,7 @@ void HSP_ACC_FirDecimate_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, 
 }
 
 /**
-  * @brief Write parameters for executing CMSIS Convolution
+  * @brief Write parameters for executing CMSIS Convolution.
   * @param hmw          HSP middleware context.
   * @param inABuff      Input A Buffer
   * @param inBBuff      Input B Buffer
@@ -366,7 +369,7 @@ void HSP_ACC_Conv_WriteParam(hsp_engine_context_t *hmw, uint32_t inABuff, uint32
 }
 
 /**
-  * @brief Write parameters for executing FLTBANK filter
+  * @brief Write parameters for executing FLTBANK filter.
   * @param hmw          HSP middleware context.
   * @param spectrCol    Input spectrogram slice of length FFTLen / 2 Buffer
   * @param startIdx     FLTBANK filter pCoefficients start indexes Buffer
@@ -389,7 +392,7 @@ void HSP_ACC_FltBank_WriteParam(hsp_engine_context_t *hmw, uint32_t spectrCol, u
 
 #if defined(__HSP_DMA__)
 /**
-  * @brief Write parameters for executing FLTBANK filter with external coefficients
+  * @brief Write parameters for executing FLTBANK filter with external coefficients.
   *        (internal DMA is used to get external coef in dmaBuffId pingpoing buffer)
   * @param hmw          HSP middleware context.
   * @param spectrCol    Input spectrogram slice of length FFTLen / 2 Buffer
@@ -417,7 +420,7 @@ void HSP_ACC_FltBankExtC_WriteParam(hsp_engine_context_t *hmw, uint32_t spectrCo
 #endif /* __HSP_DMA__ */
 
 /**
-  * @brief Write parameters for executing LMS filter function
+  * @brief Write parameters for executing LMS filter function.
   * @param hmw          HSP middleware context.
   * @param inBuff       Input Buffer
   * @param coefBBuff    Coefficients Buffer
@@ -446,7 +449,7 @@ void HSP_ACC_Lms_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, uint32_t
 }
 
 /**
-  * @brief Write parameters for executing IIR Lattice filter function
+  * @brief Write parameters for executing IIR Lattice filter function.
   * @param hmw          HSP middleware context.
   * @param inBuff       Input Buffer
   * @param skCoeff      Coefficients Buffer
@@ -468,7 +471,7 @@ void HSP_ACC_IirLattice_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, u
 }
 
 /**
-  * @brief Generic function to write parameters for reset, set or get a filter state
+  * @brief Generic function to write parameters for reset, set or get a filter state.
   * @param hmw          HSP middleware context.
   * @param stateId      Identifier of the filter state
   * @param mulSize      Size multiplier for state buffer
@@ -485,7 +488,7 @@ void HSP_ACC_StateBuffer_WriteParam(hsp_engine_context_t *hmw, hsp_filter_state_
 }
 
 /**
-  * @brief Function to write parameters for reset, set or get of FIR Decimate filter state
+  * @brief Function to write parameters for reset, set or get of FIR Decimate filter state.
   * @param hmw          HSP middleware context.
   * @param stateId      Identifier of the filter state
   * @param buffer       Buffer to reset, set or get
@@ -502,7 +505,7 @@ void HSP_ACC_FirDecimateStateBuffer_WriteParam(hsp_engine_context_t *hmw, uint32
 #if defined(__HSP_DMA__)
 
 /**
-  * @brief Direct CRC32 computation
+  * @brief Direct CRC32 computation.
   * @param hmw          HSP middleware context.
   * @param pState       Pointer of memory where pState[0] = CRC pState[1] = offset
   * @param pCRC         Pointer on crc computed
@@ -584,7 +587,7 @@ void HSP_ACC_BackgroundInt2Ext_WriteParam(hsp_engine_context_t *hmw, uint32_t in
 }
 
 /**
-  * @brief Direct memory transfer function to suspend/resume background transfer data from external to internal memory
+  * @brief Direct memory transfer function to suspend/resume background transfer data from external to internal memory.
   * @param hmw          HSP middleware context.
   * @param dmaChan      DMA channel number
   * @param flag         Indicate if suspend or resume.
@@ -599,7 +602,7 @@ void HSP_ACC_BackgroundSuspendResumeExt2Int_WriteParam(hsp_engine_context_t *hmw
 }
 
 /**
-  * @brief Write parameter for function with 1 input param, 2 float value param, 1 output param and 1 size param
+  * @brief Write parameter for function with 1 input param, 2 float value param, 1 output param and 1 size param.
   * @param hmw          HSP middleware context.
   * @param inBuff       Input Buffer address
   * @param fValueA      float value
@@ -624,7 +627,7 @@ void HSP_ACC_VectIFVFVOS_WriteParam(hsp_engine_context_t *hmw, uint32_t inBuff, 
 #endif /* __HSPDMA__ */
 
 /**
-  * @brief Counter kernel function to add immediate to global counter index
+  * @brief Counter kernel function to add immediate to global counter index.
   * @param hmw          HSP middleware context.
   * @param cntIdx       Counter index [0,15])
   * @param val          Value to add to counter

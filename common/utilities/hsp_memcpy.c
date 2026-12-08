@@ -62,7 +62,7 @@ void *stm32_hsp_memcpy(void *pDst, const void *pSrc, uint32_t blockSize)
     {
       *(--pDst_int) = *(--pSrcEnd);
     }
-    return pDst_int;
+    return pDst;
   }
 
   if (blockSize < 4)
@@ -73,16 +73,16 @@ void *stm32_hsp_memcpy(void *pDst, const void *pSrc, uint32_t blockSize)
                      "strb r3, [%[out]], #1\n\t"
                      : [out] "+r"(pDst_int), [in] "+r"(pSrc_int) :: "r3");
     }
-    return pDst_int;
+    return pDst;
   }
 
   intptr_t pDst_offset = ((intptr_t) pDst_int) & 0x3;
   intptr_t pSrc_offset = ((intptr_t) pSrc_int) & 0x3;
-  int32_t n = (4 - pDst_offset) % 4;
+  int32_t alignmentBytes = (4 - pDst_offset) % 4;
 
-  blockSize -= n;
+  blockSize -= alignmentBytes;
 
-  while (n-- > 0)
+  while (alignmentBytes-- > 0)
   {
     __asm volatile("ldrb r3, [%[in]], #1\n\t"
                    "strb r3, [%[out]], #1\n\t"
@@ -99,7 +99,7 @@ void *stm32_hsp_memcpy(void *pDst, const void *pSrc, uint32_t blockSize)
     memcpy(pDst_int, pSrc_int, blockSize);
   }
 
-  return pDst_int;
+  return pDst;
 }
 
 /**

@@ -2,7 +2,7 @@
   ******************************************************************************
   * @file    hsp_proclist_conditional.c
   * @brief   This file implements the HSP CONDITIONAL Processing functions
-  *          used to record a processing list
+  *          used to record a processing list.
   ******************************************************************************
   * @attention
   *
@@ -116,7 +116,7 @@ hsp_core_status_t HSP_SEQ_IfIFloat(hsp_engine_context_t *hmw, hsp_proclist_cond_
 
 /**
   * @brief IF command: add to the current processing list a conditional expression between a uint32 variable
-  *        and a uint32 immediate value
+  *        and a uint32 immediate value.
   * @param hmw         HSP middleware context.
   * @param cmd         Type of condition:
   *                           - HSP_SEQ_CMP_IFEQ    : check equal
@@ -160,7 +160,7 @@ hsp_core_status_t HSP_SEQ_IfIUint32(hsp_engine_context_t *hmw, hsp_proclist_cond
 
 /**
   * @brief IF command: add to the current processing list a conditional expression between a int32 variable
-  *        and a int32 immediate value
+  *        and a int32 immediate value.
   * @param hmw         HSP middleware context.
   * @param cmd         Type of condition:
   *                           - HSP_SEQ_CMP_IFEQ    : check equal
@@ -202,7 +202,7 @@ hsp_core_status_t HSP_SEQ_IfIInt32(hsp_engine_context_t *hmw, hsp_proclist_cond_
 }
 
 /**
-  * @brief IF command: add to the current processing list a conditional expression between 2 floating-point variables
+  * @brief IF command: add to the current processing list a conditional expression between 2 floating-point variables.
   * @param hmw         HSP middleware context.
   * @param cmd         Type of condition:
   *                           - HSP_SEQ_CMP_IFEQ    : check equal
@@ -250,7 +250,7 @@ hsp_core_status_t HSP_SEQ_IfFloat(hsp_engine_context_t *hmw, hsp_proclist_cond_c
 }
 
 /**
-  * @brief IF command: add to the current processing list a conditional expression between 2 unsigned int32 variables
+  * @brief IF command: add to the current processing list a conditional expression between 2 unsigned int32 variables.
   * @param hmw         HSP middleware context.
   * @param cmd         Type of condition:
   *                           - HSP_SEQ_CMP_IFEQ    : check equal
@@ -298,7 +298,7 @@ hsp_core_status_t HSP_SEQ_IfUint32(hsp_engine_context_t *hmw, hsp_proclist_cond_
 }
 
 /**
-  * @brief IF command: add to the current processing list a conditional expression between 2 signed int32 variables
+  * @brief IF command: add to the current processing list a conditional expression between 2 signed int32 variables.
   * @param hmw         HSP middleware context.
   * @param cmd         Type of condition:
   *                           - HSP_SEQ_CMP_IFEQ    : check equal
@@ -346,7 +346,7 @@ hsp_core_status_t HSP_SEQ_IfInt32(hsp_engine_context_t *hmw, hsp_proclist_cond_c
 
 /**
   * @brief IF command: add to the current processing list a conditional expression between a HSP global counter
-  *        and a uint32 immediate value
+  *        and a uint32 immediate value.
   * @param hmw         HSP middleware context.
   * @param cmd         Type of condition:
   *                           - HSP_SEQ_CMP_IFEQ    : check equal
@@ -386,7 +386,7 @@ hsp_core_status_t HSP_SEQ_IfCnt(hsp_engine_context_t *hmw, hsp_proclist_cond_cmd
 }
 
 /**
-  * @brief IF_ELSE command: add to the current processing list a command indicating "else" sequence
+  * @brief IF_ELSE command: add to the current processing list a command indicating "else" sequence.
   * @param hmw         HSP middleware context.
   * @retval            Core status.
   */
@@ -403,7 +403,7 @@ hsp_core_status_t HSP_SEQ_IfElse(hsp_engine_context_t *hmw)
 }
 
 /**
-  * @brief IF_ENDIF command: add to the current processing list a command closing current conditional "if" sequence
+  * @brief IF_ENDIF command: add to the current processing list a command closing current conditional "if" sequence.
   * @param hmw         HSP middleware context.
   * @retval            Core status.
   */
@@ -420,7 +420,7 @@ hsp_core_status_t HSP_SEQ_IfEndif(hsp_engine_context_t *hmw)
 }
 
 /**
-  * @brief Loop command: add to the current processing list a command indicating Loop sequence
+  * @brief Loop command: add to the current processing list a command indicating Loop sequence.
   * @param hmw         HSP middleware context.
   * @param count       Number of iteration.
   * @retval            Core status.
@@ -439,7 +439,7 @@ hsp_core_status_t HSP_SEQ_Loop(hsp_engine_context_t *hmw, uint32_t count)
 }
 
 /**
-  * @brief End loop command: add to the current processing list a command closing current LOOP sequence
+  * @brief End loop command: add to the current processing list a command closing current LOOP sequence.
   * @param hmw         HSP middleware context.
   * @retval            Core status.
   */
@@ -457,7 +457,7 @@ hsp_core_status_t HSP_SEQ_LoopEnd(hsp_engine_context_t *hmw)
 
 /**
   * @brief If loop command: add to the current processing list a conditional expression between implicit loop counter
-  *        and variable
+  *        and variable.
   * @param hmw         HSP middleware context.
   * @param cmd         Type of condition:
   *                           - HSP_SEQ_CMP_IFEQ    : check equal
@@ -497,7 +497,7 @@ hsp_core_status_t HSP_SEQ_IfLoop(hsp_engine_context_t *hmw, hsp_proclist_cond_cm
 
 /**
   * @brief If Loop command: add to the current processing list a conditional expression between implicit loop counter
-  *        and immediate value
+  *        and immediate value.
   * @param hmw         HSP middleware context.
   * @param cmd         Type of condition:
   *                           - HSP_SEQ_CMP_IFEQ    : check equal
@@ -531,7 +531,7 @@ hsp_core_status_t HSP_SEQ_IfILoop(hsp_engine_context_t *hmw, hsp_proclist_cond_c
 
 /**
   * @brief if Loop command: add to the current processing list a conditional expression to check if implicit
-  *        loop counter is odd
+  *        loop counter is odd.
   * @param hmw         HSP middleware context.
   * @retval            Core status.
   */
@@ -550,7 +550,7 @@ hsp_core_status_t HSP_SEQ_IfLoopOdd(hsp_engine_context_t *hmw)
 
 /**
   * @brief if Loop command: add to the current processing list a conditional expression to check if implicit
-  *        loop counter is even
+  *        loop counter is even.
   * @param hmw         HSP middleware context.
   * @retval            Core status.
   */
@@ -576,8 +576,10 @@ hsp_core_status_t HSP_SEQ_IfLoopEven(hsp_engine_context_t *hmw)
   * @{
   */
 /**
-  * Build IF command according type of operand
-  * return cmd otherwise TYPE_ERROR
+  * @brief Build IF command according type of operand.
+  * @param  cmd      Conditional command to build
+  * @param  typeOp   Type of the conditional command operand
+  * @retval          The built command otherwise TYPE_ERROR.
   */
 static uint32_t build_ifCmd(hsp_proclist_cond_cmd_t cmd, uint32_t typeOp)
 {

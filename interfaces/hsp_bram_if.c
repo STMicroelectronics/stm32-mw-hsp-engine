@@ -70,7 +70,7 @@ static hsp_hw_if_filter_state_t *HSP_BRAM_IF_MallocStateBuffer(hsp_bram_handle_t
   * @{
   */
 /**
-  * @brief Returns the free space in word in MEMAB
+  * @brief Returns the free space in word in MEMAB.
   * @param  hhsp_bram  HSP handle
   * @param area        HSP_BRAM_ALLOCATION_DEFAULT: allocation in all BRAM
   *                    HSP_BRAM_ALLOCATION_PERSISTENT: allocation in persistent memory
@@ -98,7 +98,7 @@ uint32_t HSP_BRAM_IF_GetFreeSize(hsp_bram_handle_t *hhsp_bram, hsp_bram_allocati
 }
 
 /**
-  * @brief  Initialize BRAM interface
+  * @brief  Initialize BRAM interface.
   * @param  hhsp_bram  HSP BRAM handle
   * @param  hdriver    Pointer the HSP Driver
   * @retval            HSP_IF_OK  Init success
@@ -110,7 +110,7 @@ hsp_if_status_t HSP_BRAM_IF_Init(hsp_bram_handle_t *hhsp_bram, void *hdriver)
   HSP_ASSERT_DBG_PARAM((hdriver != NULL));
 
   uint32_t bram_static_allocation_size = 0U;
-  hal_hsp_capabilities_t hsp_capa;
+  hal_hsp_hw_info_t hsp_capa;
 
   if (HAL_HSP_GetCapabilities((hal_hsp_handle_t *)hdriver, &hsp_capa) != HAL_OK)
   {
@@ -197,7 +197,7 @@ void HSP_BRAM_IF_DeInit(hsp_bram_handle_t *hhsp_bram)
 }
 
 /**
-  * @brief  Allocation in BRAM_AB
+  * @brief  Allocation in BRAM_AB.
   * @param  hhsp_bram            HSP BRAM handle
   * @param  alloc_size_in_word   Number of word to allocate
   * @param area                  HSP_BRAM_ALLOCATION_DEFAULT: allocation in all BRAM
@@ -214,7 +214,7 @@ void *HSP_BRAM_IF_Malloc(hsp_bram_handle_t *hhsp_bram, uint32_t alloc_size_in_wo
   if (area == HSP_BRAM_ALLOCATION_PERSISTENT)
   {
     /* Allocation bottom to top */
-    if ((alloc_size_in_word * sizeof(uint32_t)) > (int32_t)(hhsp_bram->maxSizePersistent))
+    if ((alloc_size_in_word * sizeof(uint32_t)) > hhsp_bram->maxSizePersistent)
     {
       return (NULL);
     }
@@ -592,6 +592,36 @@ hsp_filter_state_identifier_t HSP_BRAM_IF_MallocStateBuffer_Iir4p4z(hsp_bram_han
 
   fs->ptr = fs->ptr + 1U; /* Current pointer position in HSP memory space */
   fs->dirCmd = HSP_DIRECT_CMD_IIR_4P4Z_1S_F32;
+
+  return ((uint32_t)fs);
+}
+
+/**
+  * @brief Create IIR 5p5z filter state in HSP internal memory.
+  * @param hhsp_bram     HSP BRAM handle
+  * @param area          HSP_BRAM_ALLOCATION_DEFAULT: allocation in all BRAM
+  *                      HSP_BRAM_ALLOCATION_PERSISTENT: allocation in persistent memory
+  * @retval              If allocation succeed, returns identifier of the created filter state
+  *                      otherwise returns 0
+  */
+hsp_filter_state_identifier_t HSP_BRAM_IF_MallocStateBuffer_Iir5p5z(hsp_bram_handle_t *hhsp_bram,
+                                                                    hsp_bram_allocation_t area)
+{
+  uint32_t stateSize;
+
+  HSP_ASSERT_DBG_PARAM((hhsp_bram != NULL));
+
+  stateSize = 12U;
+
+  hsp_hw_if_filter_state_t *fs;
+
+  if ((fs = HSP_BRAM_IF_MallocStateBuffer(hhsp_bram, stateSize, stateSize, area)) == NULL)
+  {
+    return (0U);
+  }
+
+  fs->ptr = fs->ptr + 1U; /* Current pointer position in HSP memory space */
+  fs->dirCmd = HSP_DIRECT_CMD_IIR_5P5Z_1S_F32;
 
   return ((uint32_t)fs);
 }

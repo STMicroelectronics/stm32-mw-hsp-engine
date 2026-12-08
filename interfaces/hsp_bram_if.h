@@ -24,7 +24,7 @@ extern "C" {
 
 /* Includes ------------------------------------------------------------------*/
 #include "hsp_conf.h"
-#include "hsp_if_conf.h"
+#include "hsp_engine_rsrc_map.h"
 #include "interface.h"
 #include "hsp_bram.h"
 
@@ -96,6 +96,8 @@ hsp_filter_state_identifier_t HSP_BRAM_IF_MallocStateBuffer_IirDf1(hsp_bram_hand
                                                                    hsp_bram_allocation_t area);
 #if defined(__HSP_DMA__)
 hsp_filter_state_identifier_t HSP_BRAM_IF_MallocStateBuffer_Iir4p4z(hsp_bram_handle_t *hhsp_bram,
+                                                                    hsp_bram_allocation_t area);
+hsp_filter_state_identifier_t HSP_BRAM_IF_MallocStateBuffer_Iir5p5z(hsp_bram_handle_t *hhsp_bram,
                                                                     hsp_bram_allocation_t area);
 #endif /* __HSP_DMA__ */
 hsp_filter_state_identifier_t HSP_BRAM_IF_MallocStateBuffer_Iir3p3z(hsp_bram_handle_t *hhsp_bram,

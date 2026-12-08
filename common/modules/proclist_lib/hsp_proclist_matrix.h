@@ -67,7 +67,16 @@ hsp_core_status_t HSP_SEQ_Vector2MatCol_f32(hsp_engine_context_t *hmw, float32_t
 hsp_core_status_t HSP_SEQ_MatCol2Vector_f32(hsp_engine_context_t *hmw, float32_t *pSrc, uint32_t *pCurIdx,
                                             float32_t *pDst, uint32_t matHeight, uint32_t matWidth, uint32_t incBetCol,
                                             uint32_t ioType);
+#if defined(HSP_CMD_MAT_VMUL_2x2)
+hsp_core_status_t HSP_SEQ_MatVectMul2x2_f32(hsp_engine_context_t *hmw, float32_t *pSrcA, float32_t *pSrcB,
+                                            float32_t *pDst, uint32_t ioType);
+#endif /* HSP_CMD_MAT_VMUL_2x2 */
 
+#if defined(HSP_CMD_MAT_VMUL_3x2)
+hsp_core_status_t HSP_SEQ_MatVectMul3x2_f32(hsp_engine_context_t *hmw, float32_t *pSrcA, float32_t *pSrcB,
+                                            float32_t *pDst, uint32_t ioType);
+
+#endif /* HSP_CMD_MAT_VMUL_3x2 */
 /**
   * @}
   */

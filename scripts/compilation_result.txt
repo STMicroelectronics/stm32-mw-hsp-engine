@@ -60,10 +60,11 @@ The following subprojects will be validated:
 ..\..\valid\test_stream_buffer/fir_acc/iar
 		[COMPILATION KO]
 		Error[Pe223]: function "HSP_CORE_RegisterStreamBufferWriteCpltCallback" declared implicitly in C:\git\u3_master\Firmware\Middlewares\ST\hsp_engine\valid\test_stream_buffer\HSP_Engine\App\app_hsp_engine_process.c(L104)
+		Error[Pe167]: argument of type "HSP_HandleTypeDef *" is incompatible with parameter of type "struct <unnamed>#190 const *" in C:\git\u3_master\Firmware\Middlewares\ST\hsp_engine\valid\test_stream_buffer\HSP_Engine\App\hsp_engine.c(L88)
 
 Number of tests listed:     0
 Number of tests executed:   0
 Number of tests passed:     0
 Number of tests failed:     0
 Number of tests untestable: 0
-mar. 26 mai 2026 10:23:41
+ven.  4 sept. 2026 09:28:24

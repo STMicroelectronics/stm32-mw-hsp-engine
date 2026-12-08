@@ -206,7 +206,14 @@ hsp_core_status_t HSP_SEQ_ScaF2U8Q(hsp_engine_context_t *hmw, float32_t *pSrc, f
 hsp_core_status_t HSP_SEQ_ScaF2I8Q(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pCfg, int8_t *pDst,
                                    uint32_t ioType);
 #endif /* HSP_CMD_SCA_F2I8Q */
-
+#if defined(HSP_CMD_SCA_POW_F32)
+hsp_core_status_t HSP_SEQ_ScaPower_f32(hsp_engine_context_t *hmw, float32_t *pBase, float32_t *pExponent,
+                                       float32_t *pDst, uint32_t ioType);
+#endif /* HSP_CMD_SCA_POW_F32 */
+#if defined(HSP_CMD_SCA_FPOW_F32)
+hsp_core_status_t HSP_SEQ_ScaFastPower_f32(hsp_engine_context_t *hmw, float32_t *pBase, float32_t *pExponent,
+                                           float32_t *pDst, uint32_t ioType);
+#endif /* HSP_CMD_SCA_FPOW_F32 */
 /**
   * @}
   */
@@ -246,7 +253,6 @@ hsp_core_status_t HSP_SEQ_GetSatFlag(hsp_engine_context_t *hmw, uint32_t *pDst, 
 hsp_core_status_t HSP_SEQ_ClrSatFlag(hsp_engine_context_t *hmw);
 hsp_core_status_t HSP_SEQ_CounterAdd(hsp_engine_context_t *hmw, uint8_t cntIdx, uint32_t val);
 hsp_core_status_t HSP_SEQ_CounterSet(hsp_engine_context_t *hmw, uint8_t cntIdx, uint32_t val);
-hsp_core_status_t HSP_SEQ_CounterSet(hsp_engine_context_t *hmw, uint8_t cntIdx, uint32_t val);
 hsp_core_status_t HSP_SEQ_SendEvt(hsp_engine_context_t *hmw, uint32_t listNumber, uint32_t itf);
 hsp_core_status_t HSP_SEQ_SetFlag(hsp_engine_context_t *hmw, uint32_t flag);
 hsp_core_status_t HSP_SEQ_SetTrgo(hsp_engine_context_t *hmw, uint32_t val);
@@ -266,6 +272,29 @@ hsp_core_status_t HSP_SEQ_ScaCmpCnt_f32(hsp_engine_context_t *hmw, float32_t *pS
                                         hsp_cmp_cnt_lim_t *pLim, hsp_cmp_cnt_cnt_t *pMax,
                                         hsp_cmp_cnt_cnt_t *pCnt, uint32_t ioType);
 
+#if defined(__HSP_DMA__)
+#if defined(HSP_CMD_SCA_OMOD_F32)
+hsp_core_status_t HSP_SEQ_ScaOffsetMod_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pDst,
+                                           float32_t modulo, float32_t offset, uint32_t ioType);
+#endif /* HSP_CMD_SCA_OMOD_F32 */
+#if defined(HSP_CMD_SCA_OMODA_F32)
+hsp_core_status_t HSP_SEQ_ScaOffsetModAdd_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pInc,
+                                              float32_t *pDst, float32_t modulo, float32_t offset, uint32_t ioType);
+#endif /* HSP_CMD_SCA_OMODA_F32 */
+#if defined(HSP_CMD_SCA_MOD_F32)
+hsp_core_status_t HSP_SEQ_ScaMod_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pDst, float32_t modulo,
+                                     uint32_t ioType);
+#endif /* HSP_CMD_SCA_MOD_F32 */
+#if defined(HSP_CMD_SCA_MODA_F32)
+hsp_core_status_t HSP_SEQ_ScaModAdd_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pInc,
+                                        float32_t *pDst, float32_t modulo, uint32_t ioType);
+#endif /* HSP_CMD_SCA_MODA_F32 */
+#if defined(HSP_CMD_ECC_CHECK)
+hsp_core_status_t HSP_SEQ_EccCheck_f32(hsp_engine_context_t *hmw, uint32_t *pOp, uint32_t *pCfg,
+                                       uint32_t *pDst, uint32_t flgpos, uint32_t ioType);
+#endif /* HSP_CMD_ECC_CHECK */
+
+#endif /* __HSP_DMA__ */
 /**
   * @}
   */

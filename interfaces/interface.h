@@ -24,7 +24,6 @@ extern "C" {
 
 /* Includes ------------------------------------------------------------------*/
 #include <stdint.h>
-//#include "hsp_api_def.h"
 
 /** @addtogroup HSP_ENGINE
   * @{
@@ -57,7 +56,8 @@ typedef struct
 } hsp_hw_if_buffer_t;
 
 /** Pointer to a HSP Error callback function */
-typedef void (*p_hsp_engine_error_cb_t)(void *p_mw_ctx, uint32_t value1, uint32_t value2);
+typedef void (*p_hsp_engine_error_cb_t)(void *p_mw_ctx,
+                                        uint32_t err_status, uint32_t value1, uint32_t value2);
 
 typedef void (*p_hsp_engine_cb_t)(void *p_mw_ctx);
 typedef void (*p_hsp_engine_one_param_cb_t)(void *p_mw_ctx, uint32_t value);
@@ -70,9 +70,9 @@ typedef struct
   /** HSP Error callback function pointer */
   p_hsp_engine_error_cb_t p_error_cb;
 
-#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION == 1U)
+#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT == 1U)
   p_hsp_engine_one_param_cb_t p_proclist_event_cb;
-#endif  /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION */
+#endif  /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT */
 #if defined(USE_HSP_ENGINE_STREAM_BUFFER) && (USE_HSP_ENGINE_STREAM_BUFFER == 1U)
   p_hsp_engine_one_param_cb_t p_stream_buffer_write_cplt_cb;
   p_hsp_engine_one_param_cb_t p_stream_buffer_read_cplt_cb;
@@ -86,9 +86,9 @@ typedef struct
   p_hsp_engine_one_param_cb_t p_tcu_task_ended_cb;
 
 #if defined(USE_HSP_ENGINE_TIMESTAMPCAPTURE) && (USE_HSP_ENGINE_TIMESTAMPCAPTURE == 1U)
-  hsp_hw_if_buffer_t tsc_buffer;
-  p_hsp_engine_cb_t p_tsc_buffer_full_cb;
-
+  void *hdma_tsc;
+  p_hsp_engine_cb_t p_tsc_complete_cb;
+  p_hsp_engine_cb_t p_tsc_error_cb;
 #endif /* USE_HSP_ENGINE_TIMESTAMPCAPTURE */
 
   void *p_user_data;

@@ -29,13 +29,13 @@
 /* Private define ------------------------------------------------------------*/
 
 /* Private macro -------------------------------------------------------------*/
-#define VALID_CHECK_RESULT() {                                  \
-  if (AssertFailedCounter != AssertFailedCounterExpected)       \
-  {                                                             \
-    VALIDATION_CHECK_FAIL(__LINE__); goto __goto_end;           \
-  }                                                             \
-  assert_failed_counter_previous = AssertFailedCounterExpected; \
-}
+// #define VALID_CHECK_RESULT() {                                  \
+//   if (AssertFailedCounter != AssertFailedCounterExpected)       \
+//   {                                                             \
+//     VALIDATION_CHECK_FAIL_GOTO(__LINE__, __goto_end);           \
+//   }                                                             \
+//   assert_failed_counter_previous = AssertFailedCounterExpected; \
+// }
 
 /* Private variables ---------------------------------------------------------*/
 /* Private function prototypes -----------------------------------------------*/
@@ -43,31 +43,27 @@
 static void empty_cb0(void *p_mw_ctx);
 static void empty_cb1(void *p_mw_ctx, uint32_t value);
 static void empty_cb2(void *p_mw_ctx, uint32_t value1, uint32_t value2);
-#if defined(STM32U3C5xx) || defined(STM32U3B5xx)
-static void empty_error_cb(void *p_mw_ctx, uint32_t value1, uint32_t value2);
-#else
 static void empty_error_cb(void *p_mw_ctx, uint32_t error_status, uint32_t value1, uint32_t value2);
-#endif /* STM32U3C5xx, STM32U3B5xx */
 
 /**
-  * @brief Exhaustive test: Check MW functions assert parameters
+  * @brief Exhaustive test: Check HSP_CORE_xxxx functions assert parameters
   * @par Test Description
-  *  Check MW functions assert parameters.
+  *  Check MW driver functions assert parameters.
   *  Test done by passing wrong parameters values to functions and verifying assert macro fail callback.
   *  Note: Functions calls with correct parameters values are tested in other tests.
   * @par Expected Results
-  * Assert macro fail callback count corresponding to functions calls with wrong parameters count
+  *  Assert macro fail callback count corresponding to functions calls with wrong parameters count
   * @par Required Preconditions
-  *  USE_HSP_ASSERT_DBG_PARAM == 1
-  * @par SRS Requirement IDs
   *  None
+  * @par SRS Requirement IDs
+  *  REQ_HSP_ROBU_02, REQ_HSP_ROBU_04
   * @par Configuration Reference
-  *  CF1
+  *  CF1, CF2
   * @retval
-  * 0: Test passed
-  * Value different from 0: Test failed
+  *  0: Test passed
+  *  Value different from 0: Test failed
   */
-uint32_t MW_HSP_E_Test_AssertDbgParam(void)
+uint32_t MW_HSP_E_Test_AssertDbgParam_core(void)
 {
 #if defined(USE_HSP_ASSERT_DBG_PARAM)
   uint32_t assert_failed_counter_previous = 0U;
@@ -106,7 +102,7 @@ uint32_t MW_HSP_E_Test_AssertDbgParam(void)
   }
   VALID_CHECK_RESULT();
 
-  /* Tested : HSP_CORE_OUTPUT_SetConfig -----------------------------------------------------------------------------------*/
+  /* Tested : HSP_CORE_OUTPUT_SetConfig ------------------------------------------------------------------------------*/
   VALID_STORE_CONTEXT(context);
   if (AssertFailedCounterExpected == assert_failed_counter_previous)
   {
@@ -115,7 +111,7 @@ uint32_t MW_HSP_E_Test_AssertDbgParam(void)
   }
   VALID_CHECK_RESULT();
 
-  /* Tested : HSP_CORE_OUTPUT_Enable ------------------------------------------------------------------------------------ */
+  /* Tested : HSP_CORE_OUTPUT_Enable ---------------------------------------------------------------------------------*/
   VALID_STORE_CONTEXT(context);
   if (AssertFailedCounterExpected == assert_failed_counter_previous)
   {
@@ -124,7 +120,7 @@ uint32_t MW_HSP_E_Test_AssertDbgParam(void)
   }
   VALID_CHECK_RESULT();
 
-  /* Tested : HSP_CORE_OUTPUT_Disable ------------------------------------------------------------------------------------------ */
+  /* Tested : HSP_CORE_OUTPUT_Disable --------------------------------------------------------------------------------*/
   VALID_STORE_CONTEXT(context);
   if (AssertFailedCounterExpected == assert_failed_counter_previous)
   {
@@ -133,7 +129,7 @@ uint32_t MW_HSP_E_Test_AssertDbgParam(void)
   }
   VALID_CHECK_RESULT();
 
-  /* Tested : HSP_CORE_OUTPUT_IsEnabled ---------------------------------------------------------------------------- */
+  /* Tested : HSP_CORE_OUTPUT_IsEnabled ------------------------------------------------------------------------------*/
   VALID_STORE_CONTEXT(context);
   if (AssertFailedCounterExpected == assert_failed_counter_previous)
   {
@@ -142,7 +138,7 @@ uint32_t MW_HSP_E_Test_AssertDbgParam(void)
   }
   VALID_CHECK_RESULT();
 
-  /* Tested : HSP_CORE_EnableSmartClocking ---------------------------------------------------------------------------- */
+  /* Tested : HSP_CORE_EnableSmartClocking ---------------------------------------------------------------------------*/
   VALID_STORE_CONTEXT(context);
   if (AssertFailedCounterExpected == assert_failed_counter_previous)
   {
@@ -151,7 +147,7 @@ uint32_t MW_HSP_E_Test_AssertDbgParam(void)
   }
   VALID_CHECK_RESULT();
 
-  /* Tested : HSP_CORE_DisableSmartClocking ------------------------------------------------------------------------------ */
+  /* Tested : HSP_CORE_DisableSmartClocking --------------------------------------------------------------------------*/
   VALID_STORE_CONTEXT(context);
   if (AssertFailedCounterExpected == assert_failed_counter_previous)
   {
@@ -160,7 +156,7 @@ uint32_t MW_HSP_E_Test_AssertDbgParam(void)
   }
   VALID_CHECK_RESULT();
 
-  /* Tested : HSP_CORE_GetSmartClockingStatus ------------------------------------------------------------------------------ */
+  /* Tested : HSP_CORE_GetSmartClockingStatus ------------------------------------------------------------------------*/
   VALID_STORE_CONTEXT(context);
   if (AssertFailedCounterExpected == assert_failed_counter_previous)
   {
@@ -187,14 +183,16 @@ uint32_t MW_HSP_E_Test_AssertDbgParam(void)
   }
   VALID_CHECK_RESULT();
 
-//  /* Tested : HSP_CORE_GetBRAMResources ------------------------------------------------------------------------ */
-//  VALID_STORE_CONTEXT(context);
-//  if (AssertFailedCounterExpected == assert_failed_counter_previous)
-//  {
-//    AssertFailedCounterExpected++;
-//    HSP_CORE_GetBRAMResources(NULL); /* NULL handle */
-//  }
-//  VALID_CHECK_RESULT();
+#if !defined(STM32U3C5xx) && !defined(STM32U3A6xx)
+  /* Tested : HSP_CORE_GetBRAMResources ------------------------------------------------------------------------ */
+  VALID_STORE_CONTEXT(context);
+  if (AssertFailedCounterExpected == assert_failed_counter_previous)
+  {
+    AssertFailedCounterExpected++;
+    HSP_CORE_GetBRAMResources(NULL); /* NULL handle */
+  }
+  VALID_CHECK_RESULT();
+#endif /* STM32U3C5xx, STM32U3A6xx */
 
   /* Tested : HSP_CORE_RegisterErrorCallback ----------------------------------------------------------------------- */
   VALID_STORE_CONTEXT(context);
@@ -202,7 +200,7 @@ uint32_t MW_HSP_E_Test_AssertDbgParam(void)
   {
     AssertFailedCounterExpected++;
 #if defined(USE_HAL_HSP_CUBE1_LEGACY)
-    HSP_CORE_RegisterErrorCallback(NULL, empty_cb2); /* NULL handle */
+    HSP_CORE_RegisterErrorCallback(NULL, empty_error_cb); /* NULL handle */
 #else
     HSP_CORE_RegisterErrorCallback(NULL, empty_error_cb); /* NULL handle */
 #endif /* USE_HAL_HSP_CUBE1_LEGACY */
@@ -228,6 +226,48 @@ uint32_t MW_HSP_E_Test_AssertDbgParam(void)
   }
   VALID_CHECK_RESULT();
 #endif /* USE_HSP_ENGINE_LEGACY_NAMES */
+
+__goto_end:
+  ValidCheckRunning = VALID_DEFAULT_CHECK;
+
+#else
+  VALIDATION_TEST_UNTESTABLE_RUNTIME("USE_HSP_ASSERT_DBG_PARAM is Disabled");
+  return VALIDATION_RETURN_TEST_SKIPPED;
+
+#endif /* USE_HSP_ASSERT_DBG_PARAM */
+
+  /* Test end */
+  return VALIDATION_RETURN_TEST_DONE;
+}
+
+/**
+  * @brief Exhaustive test: Check HSP_BRAM_xxxx functions assert parameters
+  * @par Test Description
+  *  Check MW driver functions assert parameters.
+  *  Test done by passing wrong parameters values to functions and verifying assert macro fail callback.
+  *  Note: Functions calls with correct parameters values are tested in other tests.
+  * @par Expected Results
+  *  Assert macro fail callback count corresponding to functions calls with wrong parameters count
+  * @par Required Preconditions
+  *  None
+  * @par SRS Requirement IDs
+  *  REQ_HSP_ROBU_02, REQ_HSP_ROBU_04
+  * @par Configuration Reference
+  *  CF1, CF2
+  * @retval
+  *  0: Test passed
+  *  Value different from 0: Test failed
+  */
+uint32_t MW_HSP_E_Test_AssertDbgParam_bram(void)
+{
+#if defined(USE_HSP_ASSERT_DBG_PARAM)
+  uint32_t assert_failed_counter_previous = 0U;
+  hsp_engine_context_t hmw;
+
+  ValidCheckRunning = VALID_ASSERT_PARAM;
+
+  AssertFailedCounterExpected = 0U;
+  AssertFailedCounter = 0U;
 
   /***** HSP_BRAM_Xxxx ************************************************************************************************/
   /* Tested : HSP_BRAM_Malloc ----------------------------------------------------------------------- */
@@ -367,7 +407,7 @@ uint32_t MW_HSP_E_Test_AssertDbgParam(void)
   }
   VALID_CHECK_RESULT();
 
-  /* Tested : HSP_BRAM_GetConflictAccessCounter ------------------------------------------------------------------------------ */
+  /* Tested : HSP_BRAM_GetConflictAccessCounter --------------------------------------------------------------------- */
   VALID_STORE_CONTEXT(context);
   if (AssertFailedCounterExpected == assert_failed_counter_previous)
   {
@@ -376,7 +416,7 @@ uint32_t MW_HSP_E_Test_AssertDbgParam(void)
   }
   VALID_CHECK_RESULT();
 
-  /* Tested : HSP_BRAM_SetBandwidthArbitration ------------------------------------------------------------------------------- */
+  /* Tested : HSP_BRAM_SetBandwidthArbitration ---------------------------------------------------------------------- */
   VALID_STORE_CONTEXT(context);
   if (AssertFailedCounterExpected == assert_failed_counter_previous)
   {
@@ -385,7 +425,7 @@ uint32_t MW_HSP_E_Test_AssertDbgParam(void)
   }
   VALID_CHECK_RESULT();
 
-  /* Tested : HSP_BRAM_GetBandwidthArbitration ------------------------------------------------------------------------------- */
+  /* Tested : HSP_BRAM_GetBandwidthArbitration ---------------------------------------------------------------------- */
   VALID_STORE_CONTEXT(context);
   if (AssertFailedCounterExpected == assert_failed_counter_previous)
   {
@@ -393,6 +433,49 @@ uint32_t MW_HSP_E_Test_AssertDbgParam(void)
     HSP_BRAM_GetBandwidthArbitration(NULL); /* NULL handle */
   }
   VALID_CHECK_RESULT();
+
+
+__goto_end:
+  ValidCheckRunning = VALID_DEFAULT_CHECK;
+
+#else
+  VALIDATION_TEST_UNTESTABLE_RUNTIME("USE_HSP_ASSERT_DBG_PARAM is Disabled");
+  return VALIDATION_RETURN_TEST_SKIPPED;
+
+#endif /* USE_HSP_ASSERT_DBG_PARAM */
+
+  /* Test end */
+  return VALIDATION_RETURN_TEST_DONE;
+}
+
+/**
+  * @brief Exhaustive test: Check HSP_SEQ_xxx functions assert parameters
+  * @par Test Description
+  *  Check MW driver functions assert parameters.
+  *  Test done by passing wrong parameters values to functions and verifying assert macro fail callback.
+  *  Note: Functions calls with correct parameters values are tested in other tests.
+  * @par Expected Results
+  *  Assert macro fail callback count corresponding to functions calls with wrong parameters count
+  * @par Required Preconditions
+  *  None
+  * @par SRS Requirement IDs
+  *  REQ_HSP_ROBU_02, REQ_HSP_ROBU_04
+  * @par Configuration Reference
+  *  CF1, CF2
+  * @retval
+  *  0: Test passed
+  *  Value different from 0: Test failed
+  */
+uint32_t MW_HSP_E_Test_AssertDbgParam_seq(void)
+{
+#if defined(USE_HSP_ASSERT_DBG_PARAM)
+  uint32_t assert_failed_counter_previous = 0U;
+  hsp_engine_context_t hmw;
+
+  ValidCheckRunning = VALID_ASSERT_PARAM;
+
+  AssertFailedCounterExpected = 0U;
+  AssertFailedCounter = 0U;
 
   /***** HSP_SEQ_Xxxx *************************************************************************************************/
   /* Tested : HSP_SEQ_StartRecordPL ------------------------------------------------------------------------------- */
@@ -604,6 +687,49 @@ uint32_t MW_HSP_E_Test_AssertDbgParam(void)
   VALID_CHECK_RESULT();
 #endif /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION */
 
+__goto_end:
+  ValidCheckRunning = VALID_DEFAULT_CHECK;
+
+#else
+  VALIDATION_TEST_UNTESTABLE_RUNTIME("USE_HSP_ASSERT_DBG_PARAM is Disabled");
+  return VALIDATION_RETURN_TEST_SKIPPED;
+
+#endif /* USE_HSP_ASSERT_DBG_PARAM */
+
+  /* Test end */
+  return VALIDATION_RETURN_TEST_DONE;
+}
+
+#if !defined(MW_VALID_U3)
+/**
+  * @brief Exhaustive test: Check HSP_MONITOR_xxxx functions assert parameters
+  * @par Test Description
+  *  Check MW driver functions assert parameters.
+  *  Test done by passing wrong parameters values to functions and verifying assert macro fail callback.
+  *  Note: Functions calls with correct parameters values are tested in other tests.
+  * @par Expected Results
+  *  Assert macro fail callback count corresponding to functions calls with wrong parameters count
+  * @par Required Preconditions
+  *  None
+  * @par SRS Requirement IDs
+  *  REQ_HSP_ROBU_02, REQ_HSP_ROBU_04
+  * @par Configuration Reference
+  *  CF1, CF2
+  * @retval
+  *  0: Test passed
+  *  Value different from 0: Test failed
+  */
+uint32_t MW_HSP_E_Test_AssertDbgParam_monitor(void)
+{
+#if !defined(MW_VALID_U3)
+  uint32_t assert_failed_counter_previous = 0U;
+  hsp_engine_context_t hmw;
+
+  ValidCheckRunning = VALID_ASSERT_PARAM;
+
+  AssertFailedCounterExpected = 0U;
+  AssertFailedCounter = 0U;
+
   /***** HSP_MONITOR_Xxxx ********************************************************************************************/
   /* Tested : HSP_MONITOR_StartTaskComparator -------------------------------------------------------------------- */
   VALID_STORE_CONTEXT(context);
@@ -611,15 +737,6 @@ uint32_t MW_HSP_E_Test_AssertDbgParam(void)
   {
     AssertFailedCounterExpected++;
     HSP_MONITOR_StartTaskComparator(NULL, 0U, 0U); /* NULL handle */
-  }
-  VALID_CHECK_RESULT();
-
-  /* Tested : HSP_MONITOR_StartTaskComparator_IT ----------------------------------------------------------------- */
-  VALID_STORE_CONTEXT(context);
-  if (AssertFailedCounterExpected == assert_failed_counter_previous)
-  {
-    AssertFailedCounterExpected++;
-    HSP_MONITOR_StartTaskComparator_IT(NULL, 0U, 0U); /* NULL handle */
   }
   VALID_CHECK_RESULT();
 
@@ -655,17 +772,9 @@ uint32_t MW_HSP_E_Test_AssertDbgParam(void)
   VALID_STORE_CONTEXT(context);
   if (AssertFailedCounterExpected == assert_failed_counter_previous)
   {
+    uint32_t buffer;
     AssertFailedCounterExpected++;
-    HSP_MONITOR_StartTimestampCapture(NULL, HSP_TIMESTAMP_SPE_BREAK); /* NULL handle */
-  }
-  VALID_CHECK_RESULT();
-
-  /* Tested : HSP_MONITOR_StartTimestampCapture_IT --------------------------------------------------------------- */
-  VALID_STORE_CONTEXT(context);
-  if (AssertFailedCounterExpected == assert_failed_counter_previous)
-  {
-    AssertFailedCounterExpected++;
-    HSP_MONITOR_StartTimestampCapture_IT(NULL, HSP_TIMESTAMP_SPE_BREAK, (hsp_hw_if_buffer_t *)0xDEADDEADU); /* NULL handle */
+    HSP_MONITOR_StartTimestampCapture(NULL, HSP_MONITOR_TSC_SPE_BREAK, &buffer, 0U); /* NULL handle */
   }
   VALID_CHECK_RESULT();
 
@@ -678,25 +787,6 @@ uint32_t MW_HSP_E_Test_AssertDbgParam(void)
   }
   VALID_CHECK_RESULT();
 #endif /* USE_HSP_ENGINE_TIMESTAMPCAPTURE */
-
-  /* Tested : HSP_MONITOR_SNOOP_Enable --------------------------------------------------------------------------- */
-  VALID_STORE_CONTEXT(context);
-  if (AssertFailedCounterExpected == assert_failed_counter_previous)
-  {
-    hsp_snoop_config_t cfg;
-    AssertFailedCounterExpected++;
-    HSP_MONITOR_SNOOP_Enable(NULL, &cfg); /* NULL handle */
-  }
-  VALID_CHECK_RESULT();
-
-  /* Tested : HSP_MONITOR_SNOOP_Disable -------------------------------------------------------------------------- */
-  VALID_STORE_CONTEXT(context);
-  if (AssertFailedCounterExpected == assert_failed_counter_previous)
-  {
-    AssertFailedCounterExpected++;
-    HSP_MONITOR_SNOOP_Disable(NULL); /* NULL handle */
-  }
-  VALID_CHECK_RESULT();
 
   /* Tested : HSP_MONITOR_GetPerformanceCounter ------------------------------------------------------------------ */
   VALID_STORE_CONTEXT(context);
@@ -744,12 +834,20 @@ uint32_t MW_HSP_E_Test_AssertDbgParam(void)
   VALID_CHECK_RESULT();
 
 #if defined(USE_HSP_ENGINE_TIMESTAMPCAPTURE) && (USE_HSP_ENGINE_TIMESTAMPCAPTURE == 1U)
-  /* Tested : HSP_MOITOR_RegisterTSC_TimestampBufferFullCallback ------------------------------------------------- */
+  /* Tested : HSP_MONITOR_RegisterTSC_CompleteCallback ------------------------------------------------- */
   VALID_STORE_CONTEXT(context);
   if (AssertFailedCounterExpected == assert_failed_counter_previous)
   {
     AssertFailedCounterExpected++;
-    HSP_MONITOR_RegisterTSC_TimestampBufferFullCallback(NULL, empty_cb0); /* NULL handle */
+    HSP_MONITOR_RegisterTSC_CompleteCallback(NULL, empty_cb0); /* NULL handle */
+  }
+  VALID_CHECK_RESULT();
+  /* Tested : HSP_MONITOR_RegisterTSC_ErrorCallback ------------------------------------------------- */
+  VALID_STORE_CONTEXT(context);
+  if (AssertFailedCounterExpected == assert_failed_counter_previous)
+  {
+    AssertFailedCounterExpected++;
+    HSP_MONITOR_RegisterTSC_ErrorCallback(NULL, empty_cb0); /* NULL handle */
   }
   VALID_CHECK_RESULT();
 #endif /* USE_HSP_ENGINE_TIMESTAMPCAPTURE */
@@ -758,7 +856,6 @@ __goto_end:
   ValidCheckRunning = VALID_DEFAULT_CHECK;
 
 #else
-  VALIDATION_TEST_UNTESTABLE_RUNTIME("USE_HSP_ASSERT_DBG_PARAM is Disabled");
   return VALIDATION_RETURN_TEST_SKIPPED;
 
 #endif /* USE_HSP_ASSERT_DBG_PARAM */
@@ -766,24 +863,25 @@ __goto_end:
   /* Test end */
   return VALIDATION_RETURN_TEST_DONE;
 }
+#endif /* !MW_VALID_U3 */
 
 /**
-  * @brief Exhaustive test: Check MW Interfaces functions assert parameters
+  * @brief Exhaustive test: Check HSP_BRAM_IF and HSP_HW_IF Interfaces functions assert parameters
   * @par Test Description
-  *  Check MW functions assert parameters.
+  *  Check MW interface functions assert parameters.
   *  Test done by passing wrong parameters values to functions and verifying assert macro fail callback.
   *  Note: Functions calls with correct parameters values are tested in other tests.
   * @par Expected Results
-  * Assert macro fail callback count corresponding to functions calls with wrong parameters count
+  *  Assert macro fail callback count corresponding to functions calls with wrong parameters count
   * @par Required Preconditions
-  *  USE_HSP_ASSERT_DBG_PARAM == 1
-  * @par SRS Requirement IDs
   *  None
+  * @par SRS Requirement IDs
+  *  REQ_HSP_GEN_01, REQ_HSP_GEN_02, REQ_HSP_GEN_03, REQ_HSP_ROBU_02, REQ_HSP_ROBU_04
   * @par Configuration Reference
-  *  CF1
+  *  CF1, CF2
   * @retval
-  * 0: Test passed
-  * Value different from 0: Test failed
+  *  0: Test passed
+  *  Value different from 0: Test failed
   */
 uint32_t MW_HSP_E_Test_AssertDbgParam_interfaces(void)
 {
@@ -1518,7 +1616,7 @@ uint32_t MW_HSP_E_Test_AssertDbgParam_interfaces(void)
   }
   VALID_CHECK_RESULT();
 
-#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION == 1U)
+#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT == 1U)
   /* Tested : HSP_HW_IF_RegisterProcessingEventCallback ------------------------------------------------------------ */
   VALID_STORE_CONTEXT(context);
   if (AssertFailedCounterExpected == assert_failed_counter_previous)
@@ -1535,8 +1633,9 @@ uint32_t MW_HSP_E_Test_AssertDbgParam_interfaces(void)
     HSP_HW_IF_RegisterProcessingEventCallback(&hw_if_ctx, NULL); /* NULL callback */
   }
   VALID_CHECK_RESULT();
-#endif /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION */
+#endif /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT */
 
+#if !defined(MW_VALID_U3)
   /* Tested : HSP_HW_IF_StartTaskComparator ----------------------------------------------------------------- */
   VALID_STORE_CONTEXT(context);
   if (AssertFailedCounterExpected == assert_failed_counter_previous)
@@ -1554,6 +1653,7 @@ uint32_t MW_HSP_E_Test_AssertDbgParam_interfaces(void)
     HSP_HW_IF_StopTaskComparator(NULL, 0U); /* NULL handle */
   }
   VALID_CHECK_RESULT();
+#endif /* !MW_VALID_U3 */
 
   /* Tested : HSP_HW_IF_EnableTaskComparator_IT ------------------------------------------------------------------ */
   VALID_STORE_CONTEXT(context);
@@ -1580,46 +1680,6 @@ uint32_t MW_HSP_E_Test_AssertDbgParam_interfaces(void)
   {
     AssertFailedCounterExpected++;
     HSP_HW_IF_TSC_Start(NULL, 0U); /* NULL handle */
-  }
-  VALID_CHECK_RESULT();
-
-  /* Tested : HSP_HW_IF_TSC_Start_IT ----------------------------------------------------------------------------- */
-  VALID_STORE_CONTEXT(context);
-  if (AssertFailedCounterExpected == assert_failed_counter_previous)
-  {
-    AssertFailedCounterExpected++;
-    HSP_HW_IF_TSC_Start_IT(NULL, 0U, (hsp_hw_if_buffer_t *)0xDEADDEADU); /* NULL handle */
-  }
-  VALID_CHECK_RESULT();
-
-  VALID_STORE_CONTEXT(context);
-  if (AssertFailedCounterExpected == assert_failed_counter_previous)
-  {
-    AssertFailedCounterExpected++;
-    HSP_HW_IF_TSC_Start_IT(&hw_if_ctx, 0U, NULL); /* NULL fetch buffer */
-  }
-  VALID_CHECK_RESULT();
-
-  VALID_STORE_CONTEXT(context);
-  if (AssertFailedCounterExpected == assert_failed_counter_previous)
-  {
-    hsp_hw_if_buffer_t fetch_buffer;
-    fetch_buffer.p_data = NULL;
-    fetch_buffer.data_counter = 1U;
-    AssertFailedCounterExpected++;
-    HSP_HW_IF_TSC_Start_IT(&hw_if_ctx, 0U, &fetch_buffer); /* NULL fetch data */
-  }
-  VALID_CHECK_RESULT();
-
-  VALID_STORE_CONTEXT(context);
-  if (AssertFailedCounterExpected == assert_failed_counter_previous)
-  {
-    uint32_t timestamp_buffer[2U];
-    hsp_hw_if_buffer_t fetch_buffer;
-    fetch_buffer.p_data = timestamp_buffer;
-    fetch_buffer.data_counter = 0U;
-    AssertFailedCounterExpected++;
-    HSP_HW_IF_TSC_Start_IT(&hw_if_ctx, 0U, &fetch_buffer); /* Empty fetch buffer */
   }
   VALID_CHECK_RESULT();
 
@@ -1705,35 +1765,6 @@ uint32_t MW_HSP_E_Test_AssertDbgParam_interfaces(void)
   }
   VALID_CHECK_RESULT();
 
-  /* Tested : HSP_HW_IF_SNOOP_SetSignal -------------------------------------------------------------------------- */
-#if !defined(STM32U3C5xx)
-  VALID_STORE_CONTEXT(context);
-  if (AssertFailedCounterExpected == assert_failed_counter_previous)
-  {
-    uint8_t config_array[2U] = {0U, 0U};
-    AssertFailedCounterExpected++;
-    HSP_HW_IF_SNOOP_SetSignal(NULL, config_array, 2U); /* NULL handle */
-  }
-  VALID_CHECK_RESULT();
-
-  VALID_STORE_CONTEXT(context);
-  if (AssertFailedCounterExpected == assert_failed_counter_previous)
-  {
-    uint8_t config_array[2U] = {0U, 0U};
-    AssertFailedCounterExpected++;
-    HSP_HW_IF_SNOOP_SetSignal(&hw_if_ctx, config_array, 0U); /* Invalid config size */
-  }
-  VALID_CHECK_RESULT();
-
-  VALID_STORE_CONTEXT(context);
-  if (AssertFailedCounterExpected == assert_failed_counter_previous)
-  {
-    uint8_t config_array[3U] = {0U, 0U, 0U};
-    AssertFailedCounterExpected++;
-    HSP_HW_IF_SNOOP_SetSignal(&hw_if_ctx, config_array, 3U); /* Invalid config size */
-  }
-  VALID_CHECK_RESULT();
-
   /* Tested : HSP_HW_IF_BREAK_SetMultiOutput --------------------------------------------------------------------- */
   VALID_STORE_CONTEXT(context);
   if (AssertFailedCounterExpected == assert_failed_counter_previous)
@@ -1769,14 +1800,14 @@ uint32_t MW_HSP_E_Test_AssertDbgParam_interfaces(void)
     HSP_HW_IF_BREAK_SetDebugEvents(NULL, 0U); /* NULL handle */
   }
   VALID_CHECK_RESULT();
-#endif /* STM32U3C5xx */
+
   /* Tested : HSP_HW_IF_RegisterErrorCallback ------------------------------------------------------------------ */
   VALID_STORE_CONTEXT(context);
   if (AssertFailedCounterExpected == assert_failed_counter_previous)
   {
     AssertFailedCounterExpected++;
 #if defined (USE_HAL_HSP_CUBE1_LEGACY)
-    HSP_HW_IF_RegisterErrorCallback(NULL, &empty_cb2); /* NULL handle */
+    HSP_HW_IF_RegisterErrorCallback(NULL, &empty_error_cb); /* NULL handle */
 #else
     HSP_HW_IF_RegisterErrorCallback(NULL, &empty_error_cb); /* NULL handle */
 #endif /* USE_HAL_HSP_CUBE1_LEGACY */
@@ -1825,6 +1856,7 @@ uint32_t MW_HSP_E_Test_AssertDbgParam_interfaces(void)
   }
   VALID_CHECK_RESULT();
 
+#if !defined(MW_VALID_U3)
   /* Tested : HSP_HW_IF_RegisterTCU_TaskStartedCallback ------------------------------------------------------------------------------------------ */
   VALID_STORE_CONTEXT(context);
   if (AssertFailedCounterExpected == assert_failed_counter_previous)
@@ -1842,7 +1874,9 @@ uint32_t MW_HSP_E_Test_AssertDbgParam_interfaces(void)
   }
   VALID_CHECK_RESULT();
 
-  /* Tested : HSP_HW_IF_RegisterTCU_TaskEndedCallback ------------------------------------------------------------------------------------------ */
+#if defined(USE_HSP_ENGINE_TCU_IT) && (USE_HSP_ENGINE_TCU_IT == 1U)
+
+  /* Tested : HSP_HW_IF_RegisterTCU_TaskEndedCallback ----------------------------------------------------------------*/
   VALID_STORE_CONTEXT(context);
   if (AssertFailedCounterExpected == assert_failed_counter_previous)
   {
@@ -1858,14 +1892,17 @@ uint32_t MW_HSP_E_Test_AssertDbgParam_interfaces(void)
     HSP_HW_IF_RegisterTCU_TaskEndedCallback((void *)0xDEADDEAD, NULL); /* Wrong event id */
   }
   VALID_CHECK_RESULT();
+#endif /* USE_HSP_ENGINE_TCU_IT */
+
+#endif /* !MW_VALID_U3 */
 
 #if defined(USE_HSP_ENGINE_TIMESTAMPCAPTURE) && (USE_HSP_ENGINE_TIMESTAMPCAPTURE == 1U)
-  /* Tested : HSP_HW_IF_RegisterTSC_TimestampBufferFullCallback --------------------------------------------------- */
+  /* Tested : HSP_HW_IF_RegisterTSC_TimestampBufferFullCallback ------------------------------------------------------*/
   VALID_STORE_CONTEXT(context);
   if (AssertFailedCounterExpected == assert_failed_counter_previous)
   {
     AssertFailedCounterExpected++;
-    HSP_HW_IF_RegisterTSC_TimestampBufferFullCallback(NULL, &empty_cb0); /* NULL handle */
+    HSP_HW_IF_RegisterTSC_CompleteCallback(NULL, &empty_cb0); /* NULL handle */
   }
   VALID_CHECK_RESULT();
 
@@ -1873,15 +1910,30 @@ uint32_t MW_HSP_E_Test_AssertDbgParam_interfaces(void)
   if (AssertFailedCounterExpected == assert_failed_counter_previous)
   {
     AssertFailedCounterExpected++;
-    HSP_HW_IF_RegisterTSC_TimestampBufferFullCallback(&hw_if_ctx, NULL); /* NULL callback */
+    HSP_HW_IF_RegisterTSC_CompleteCallback(&hw_if_ctx, NULL); /* NULL callback */
+  }
+  VALID_CHECK_RESULT();
+
+  VALID_STORE_CONTEXT(context);
+  if (AssertFailedCounterExpected == assert_failed_counter_previous)
+  {
+    AssertFailedCounterExpected++;
+    HSP_HW_IF_RegisterTSC_ErrorCallback(NULL, &empty_cb0); /* NULL handle */
+  }
+  VALID_CHECK_RESULT();
+
+  VALID_STORE_CONTEXT(context);
+  if (AssertFailedCounterExpected == assert_failed_counter_previous)
+  {
+    AssertFailedCounterExpected++;
+    HSP_HW_IF_RegisterTSC_ErrorCallback(&hw_if_ctx, NULL); /* NULL callback */
   }
   VALID_CHECK_RESULT();
 #endif /* USE_HSP_ENGINE_TIMESTAMPCAPTURE */
 {
   if (AssertFailedCounter != AssertFailedCounterExpected)
   {
-    VALIDATION_CHECK_FAIL(__LINE__);
-    goto __goto_end;
+    VALIDATION_CHECK_FAIL_GOTO(__LINE__, __goto_end);
   }
   assert_failed_counter_previous = AssertFailedCounterExpected;
 }
@@ -1909,7 +1961,7 @@ static void empty_cb2(void *p_mw_ctx, uint32_t value1, uint32_t value2)
 {}
 
 #if defined(STM32U3C5xx) || defined(STM32U3B5xx)
-static void empty_error_cb(void *p_mw_ctx, uint32_t value1, uint32_t value2)
+static void empty_error_cb(void *p_mw_ctx, uint32_t value1, uint32_t value2, uint32_t value3)
 {}
 #else
 static void empty_error_cb(void *p_mw_ctx, uint32_t error_status, uint32_t value1, uint32_t value2)

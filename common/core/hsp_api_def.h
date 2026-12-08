@@ -25,9 +25,7 @@ extern "C" {
 /* Includes ------------------------------------------------------------------*/
 #include <stdint.h>
 #include <string.h>
-#if defined(USE_HSP_ENGINE_LEGACY_NAMES) && (USE_HSP_ENGINE_LEGACY_NAMES == 1)
-#include "legacy/hsp_engine_legacy.h"  /* Aliases file for old names compatibility */
-#endif /* USE_HSP_ENGINE_LEGACY_NAMES */
+#include "hsp_conf.h"
 #include "interface.h"
 #include "hsp_fw_def.h"
 
@@ -433,8 +431,8 @@ typedef struct hsp_engine_context_s hsp_engine_context_t;
   */
 struct hsp_engine_context_s
 {
-  void *hdriver;
-  volatile hsp_core_state_t global_state;
+  void *hdriver; /*!< HSP driver handle */
+  volatile hsp_core_state_t global_state; /*!< HSP Engine global state */
 
   hsp_bram_handle_t hbram; /*!< Context for BRAM Interface */
   hsp_hw_if_ctx_t hw_if_ctx; /*!< Context for HSP Hardware Interface */
@@ -443,6 +441,16 @@ struct hsp_engine_context_s
   volatile uint32_t *p_send_dcmd_data_ptr;
   volatile uint32_t *p_send_parameter_data;
 };
+
+typedef struct
+{
+  void *hhsp_driver; /*!< HSP driver handle */
+#if defined(USE_HSP_ENGINE_TIMESTAMPCAPTURE) && (USE_HSP_ENGINE_TIMESTAMPCAPTURE == 1)
+  void *hdma_tsc; /*!< DMA driver handle for Timestamp Capture */
+#endif /* USE_HSP_ENGINE_TIMESTAMPCAPTURE */
+
+} hsp_engine_hw_context_t;
+
 
 #if defined(__HSP_DMA__)
 /**

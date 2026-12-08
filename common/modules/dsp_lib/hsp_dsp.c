@@ -1,7 +1,7 @@
 /**
   ******************************************************************************
   * @file hsp_dsp.c
-  * @brief API for HSP DSP functions
+  * @brief API for HSP DSP functions.
   ******************************************************************************
   * @attention
   *
@@ -140,7 +140,7 @@ stm32_hsp_status stm32_hsp_rfft_fast_init_f32(stm32_hsp_rfft_fast_instance_f32 *
 }
 
 /**
-  * @brief Initialization function for the cfft f32 function
+  * @brief Initialization function for the cfft f32 function.
   * @param S              points to an instance of the floating-point CFFT structure
   * @param fftLen         fft length (number of complex samples)
   * @return execution status
@@ -319,7 +319,8 @@ void stm32_hsp_biquad_cascade_df1_init_f32(stm32_hsp_biquad_casd_df1_inst_f32 *S
   *                    Each Biquad stage has 2 state variables d1, and d2.
   *                    The 2 state variables for stage 1 are first, then the 2 state variables for stage 2, and so on.
   *                    The state array has a total length of 2*numStages values.
-  *                    The state variables are updated after each block of data is processed; the coefficients are untouched.
+  *                    The state variables are updated after each block of data is processed; the coefficients
+  *                    are untouched.
  */
 void stm32_hsp_biquad_cascade_df2T_init_f32(stm32_hsp_biquad_cascade_df2T_instance_f32 *S, uint8_t numStages,
                                             const float32_t *pCoeffs, float32_t *pState)

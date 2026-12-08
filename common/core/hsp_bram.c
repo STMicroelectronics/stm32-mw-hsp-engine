@@ -1,8 +1,8 @@
 /**
   ******************************************************************************
   * @file    hsp_bram.c
-  * @brief   This file implements the functions for the core state machine process
-  *          the enumeration and the control transfer process
+  * @brief   This file implements the functions to manage the allocation
+  *          in the HSP BRAMAB memory region.
   ******************************************************************************
   * @attention
   *
@@ -42,7 +42,7 @@
   * @{
   */
 /**
-  * @brief  Allocation in BRAM_AB
+  * @brief  Allocation in BRAM_AB.
   * @param  hmw           Pointer to a @ref hsp_engine_context_t.
   * @param  size_in_word  Number of word to allocate
   * @param  area          HSP_BRAM_ALLOCATION_DEFAULT: allocation in all BRAM
@@ -58,7 +58,7 @@ void *HSP_BRAM_Malloc(hsp_engine_context_t *hmw, uint32_t size_in_word, hsp_bram
 }
 
 /**
-  * @brief Returns the free space in MEMAB
+  * @brief Returns the free space in MEMAB.
   * @param  hmw   Pointer to a @ref hsp_engine_context_t.
   * @param  area  HSP_BRAM_ALLOCATION_DEFAULT: allocation in all BRAM
   *               HSP_BRAM_ALLOCATION_PERSISTENT: allocation in persistent memory
@@ -228,6 +228,21 @@ hsp_filter_state_identifier_t HSP_BRAM_MallocStateBuffer_Iir4p4z(hsp_engine_cont
 
   return (HSP_BRAM_IF_MallocStateBuffer_Iir4p4z(&(hmw->hbram), area));
 }
+
+/**
+  * @brief Create IIR 5p5z filter state in HSP internal memory.
+  * @param hmw            Pointer to a @ref hsp_engine_context_t.
+  * @param area           HSP_BRAM_ALLOCATION_DEFAULT: allocation in all BRAM
+  *                       HSP_BRAM_ALLOCATION_PERSISTENT: allocation in persistent memory
+  * @retval               If allocation succeed, returns identifier of the created filter state
+  *                       otherwise returns 0
+  */
+hsp_filter_state_identifier_t HSP_BRAM_MallocStateBuffer_Iir5p5z(hsp_engine_context_t *hmw, hsp_bram_allocation_t area)
+{
+  HSP_ASSERT_DBG_PARAM((hmw != NULL));
+
+  return (HSP_BRAM_IF_MallocStateBuffer_Iir5p5z(&(hmw->hbram), area));
+}
 #endif /* __HSP_DMA__ */
 
 /**
@@ -268,7 +283,7 @@ hsp_filter_state_identifier_t HSP_BRAM_MallocStateBuffer_Iir2p2z(hsp_engine_cont
   */
 /* API to BRAM Access control ------------------------------------------------*/
 /**
-  * @brief Enable the HSP BRAMAB Conflict Access counter
+  * @brief Enable the HSP BRAMAB Conflict Access counter.
   * @param hmw  Pointer to a @ref hsp_engine_context_t.
   * @retval  HSP_CORE_OK     Deallocation succeeded.
   *          HSP_CORE_ERROR  Deallocation failed.
@@ -286,7 +301,7 @@ hsp_core_status_t HSP_BRAM_EnableConflictAccessCounter(hsp_engine_context_t *hmw
 }
 
 /**
-  * @brief Disable the HSP BRAMAB Conflict Access counter
+  * @brief Disable the HSP BRAMAB Conflict Access counter.
   * @param hmw  Pointer to a @ref hsp_engine_context_t.
   * @retval  HSP_CORE_OK     Deallocation succeeded.
   *          HSP_CORE_ERROR  Deallocation failed.
@@ -304,7 +319,7 @@ hsp_core_status_t HSP_BRAM_DisableConflictAccessCounter(hsp_engine_context_t *hm
 }
 
 /**
-  * @brief Get the HSP BRAMAB Conflict Access counter value
+  * @brief Get the HSP BRAMAB Conflict Access counter value.
   * @param hmw  HSP middleware context.
   * @return Counter value
   */

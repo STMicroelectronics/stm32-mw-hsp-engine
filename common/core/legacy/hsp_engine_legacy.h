@@ -42,6 +42,16 @@ extern "C" {
   HSP_SEQ_RegisterStreamBufferReadCpltCallback((hmw), (p_callback))
 #endif /* USE_HSP_ENGINE_STREAM_BUFFER */
 
+#if defined(USE_HSP_ENGINE_LEGACY_INIT) && (USE_HSP_ENGINE_LEGACY_INIT == 1)
+#define HSP_CORE_Init(hmw, hdriver) \
+  HSP_CORE_Init((hmw), &(hsp_engine_hw_context_t){ .hhsp_driver = (hdriver) })
+#endif /* USE_HSP_ENGINE_LEGACY_INIT */
+
+#define HSP_TRGO_0  HSP_SEQ_TRGO_0
+#define HSP_TRGO_1  HSP_SEQ_TRGO_1
+#define HSP_TRGO_2  HSP_SEQ_TRGO_2
+#define HSP_TRGO_3  HSP_SEQ_TRGO_3
+
 /**
   * @}
   */

@@ -43,7 +43,7 @@ extern "C" {
   * @{
   */
 #define hsp_hw_if_event_sync_t  hal_hsp_event_sync_t
-#define hsp_hw_if_event_config_t  hal_hsp_event_config_t
+#define hsp_hw_if_event_config_t  hal_hsp_prc_task_config_t
 #define hsp_hw_if_trgin_source_t  hal_hsp_trgin_source_t
 #define hsp_hw_if_trgin_config_t  hal_hsp_trgin_config_t
 #define hsp_hw_if_stream_buffer_config_t  hal_hsp_stream_buffer_config_t

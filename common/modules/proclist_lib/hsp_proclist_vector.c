@@ -2,7 +2,7 @@
   ******************************************************************************
   * @file    hsp_proclist_vector.c
   * @brief   This file implements the HSP VECTOR Processing functions used to
-  *          record a processing list
+  *          record a processing list.
   ******************************************************************************
   * @attention
   *
@@ -51,11 +51,11 @@
   * @{
   */
 /**
-  * @brief Add a function to the current processing list to compute the element-wise absolute value of a real vector
+  * @brief Add a function to the current processing list to compute the element-wise absolute value of a real vector.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -65,7 +65,8 @@ hsp_core_status_t HSP_SEQ_VectAbs_f32(hsp_engine_context_t *hmw, float32_t *pSrc
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -92,12 +93,12 @@ hsp_core_status_t HSP_SEQ_VectAbs_f32(hsp_engine_context_t *hmw, float32_t *pSrc
 }
 
 /**
-  * @brief Add a function to the current processing list to perform the addition of two real vectors
+  * @brief Add a function to the current processing list to perform the addition of two real vectors.
   * @param hmw          HSP middleware context.
   * @param pSrcA        Input A Buffer address
   * @param pSrcB        Input B Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   * @param ioType       User iotype information
   * @retval             Core status
   */
@@ -107,7 +108,9 @@ hsp_core_status_t HSP_SEQ_VectAdd_f32(hsp_engine_context_t *hmw, float32_t *pSrc
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrcA, &ouAddr1,
                                (uint32_t) pSrcB, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -132,11 +135,11 @@ hsp_core_status_t HSP_SEQ_VectAdd_f32(hsp_engine_context_t *hmw, float32_t *pSrc
 }
 
 /**
-  * @brief Add a function to the current processing list to compute the average value of a real vector
+  * @brief Add a function to the current processing list to compute the average value of a real vector.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   * @param ioType       User iotype information
   * @retval             Core status
   */
@@ -146,7 +149,8 @@ hsp_core_status_t HSP_SEQ_VectAvg_f32(hsp_engine_context_t *hmw, float32_t *pSrc
   HSP_ASSERT_DBG_PARAM(nbSamples > 1U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
                                (uint32_t) pDst, &ouAddr2, 0U, NULL, 2U) == HSP_IF_ERROR)
@@ -166,12 +170,12 @@ hsp_core_status_t HSP_SEQ_VectAvg_f32(hsp_engine_context_t *hmw, float32_t *pSrc
 }
 
 /**
-  * @brief Add a function to the current processing list to perform the element related division of two real vectors
+  * @brief Add a function to the current processing list to perform the element related division of two real vectors.
   * @param hmw        HSP middleware context.
   * @param pSrcA      Input A Buffer address
   * @param pSrcB      Input B Buffer address
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -181,7 +185,9 @@ hsp_core_status_t HSP_SEQ_VectDiv_f32(hsp_engine_context_t *hmw, float32_t *pSrc
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrcA, &ouAddr1,
                                (uint32_t) pSrcB, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -206,12 +212,12 @@ hsp_core_status_t HSP_SEQ_VectDiv_f32(hsp_engine_context_t *hmw, float32_t *pSrc
 }
 
 /**
-  * @brief Add a function to the current processing list to perform the dot product of two real vectors
+  * @brief Add a function to the current processing list to perform the dot product of two real vectors.
   * @param hmw         HSP middleware context.
   * @param pSrcA       Input A Buffer address
   * @param pSrcB       Input B Buffer address
   * @param pDst        Output Buffer address
-  * @param nbSamples   Number of float elements to proceed
+  * @param nbSamples   Number of float elements to process
   * @param ioType      User iotype information
   * @retval            Core status
   */
@@ -221,7 +227,9 @@ hsp_core_status_t HSP_SEQ_VectDotProd_f32(hsp_engine_context_t *hmw, float32_t *
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrcA, &ouAddr1,
                                (uint32_t) pSrcB, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -246,7 +254,7 @@ hsp_core_status_t HSP_SEQ_VectDotProd_f32(hsp_engine_context_t *hmw, float32_t *
 }
 
 /**
-  * @brief Add a function to the current processing list to perform the decimation of a real vector
+  * @brief Add a function to the current processing list to perform the decimation of a real vector.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param decim        Decimator factor
@@ -262,7 +270,8 @@ hsp_core_status_t HSP_SEQ_VectDecim_f32(hsp_engine_context_t *hmw, float32_t *pS
   HSP_ASSERT_DBG_PARAM(sizeOu > 1U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr3;
   ioType |= HSP_SEQ_IOTYPE_IMM_1;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -287,12 +296,12 @@ hsp_core_status_t HSP_SEQ_VectDecim_f32(hsp_engine_context_t *hmw, float32_t *pS
 
 /**
   * @brief Add a function to the current processing list to add to each real vector element
-  *        a immediate scalar real value
+  *        a immediate scalar real value.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param offset       Immediate real value offset to add Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   * @param ioType       User iotype information
   * @retval             Core status
   */
@@ -303,7 +312,8 @@ hsp_core_status_t HSP_SEQ_VectIOffset_f32(hsp_engine_context_t *hmw, float32_t *
   HSP_ASSERT_DBG_PARAM(nbSamples > 1U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr3;
   hsp_u32_f32_t val;
 
   val.f32 = offset;
@@ -329,12 +339,12 @@ hsp_core_status_t HSP_SEQ_VectIOffset_f32(hsp_engine_context_t *hmw, float32_t *
 
 /**
   * @brief Add a function to the current processing list to multiply each real vector element
-  *        by a immediate scalar real value
+  *        by a immediate scalar real value.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param scale        Scale immediate scalar value
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   * @param ioType       User iotype information
   * @retval             Core status
   */
@@ -345,7 +355,8 @@ hsp_core_status_t HSP_SEQ_VectIScale_f32(hsp_engine_context_t *hmw, float32_t *p
   HSP_ASSERT_DBG_PARAM(nbSamples > 1U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr3;
   hsp_u32_f32_t val;
 
   val.f32 = scale;
@@ -370,12 +381,12 @@ hsp_core_status_t HSP_SEQ_VectIScale_f32(hsp_engine_context_t *hmw, float32_t *p
 }
 
 /**
-  * @brief Add a function to the current processing list to add to each real vector element the offset real value
+  * @brief Add a function to the current processing list to add to each real vector element the offset real value.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pOffset    Offset Buffer address
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -385,7 +396,9 @@ hsp_core_status_t HSP_SEQ_VectOffset_f32(hsp_engine_context_t *hmw, float32_t *p
   HSP_ASSERT_DBG_PARAM(nbSamples > 1U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
                                (uint32_t) pOffset, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -405,12 +418,12 @@ hsp_core_status_t HSP_SEQ_VectOffset_f32(hsp_engine_context_t *hmw, float32_t *p
 }
 
 /**
-  * @brief Add a function to the current processing list to multiply each real vector element by the real scale value
+  * @brief Add a function to the current processing list to multiply each real vector element by the real scale value.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input A Buffer
   * @param pScale     Scale Buffer
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -420,7 +433,9 @@ hsp_core_status_t HSP_SEQ_VectScale_f32(hsp_engine_context_t *hmw, float32_t *pS
   HSP_ASSERT_DBG_PARAM(nbSamples > 1U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
                                (uint32_t) pScale, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -440,12 +455,12 @@ hsp_core_status_t HSP_SEQ_VectScale_f32(hsp_engine_context_t *hmw, float32_t *pS
 }
 
 /**
-  * @brief Add a function to the current processing list to perform the element related product of two real vectors
+  * @brief Add a function to the current processing list to perform the element related product of two real vectors.
   * @param hmw        HSP middleware context.
   * @param pSrcA      Input A Buffer address
   * @param pSrcB      Input B Buffer address
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -455,7 +470,9 @@ hsp_core_status_t HSP_SEQ_VectMul_f32(hsp_engine_context_t *hmw, float32_t *pSrc
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrcA, &ouAddr1,
                                (uint32_t) pSrcB, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -480,11 +497,11 @@ hsp_core_status_t HSP_SEQ_VectMul_f32(hsp_engine_context_t *hmw, float32_t *pSrc
 }
 
 /**
-  * @brief Add a function to the current processing list to compute the Root Mean Square (RMS) value of a real vector
+  * @brief Add a function to the current processing list to compute the Root Mean Square (RMS) value of a real vector.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -494,7 +511,8 @@ hsp_core_status_t HSP_SEQ_VectRms_f32(hsp_engine_context_t *hmw, float32_t *pSrc
   HSP_ASSERT_DBG_PARAM(nbSamples > 1U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -515,11 +533,11 @@ hsp_core_status_t HSP_SEQ_VectRms_f32(hsp_engine_context_t *hmw, float32_t *pSrc
 }
 
 /**
-  * @brief Add a function to the current processing list to perform the element related square-root of a real vector
+  * @brief Add a function to the current processing list to perform the element related square-root of a real vector.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -529,7 +547,8 @@ hsp_core_status_t HSP_SEQ_VectSqrt_f32(hsp_engine_context_t *hmw, float32_t *pSr
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -555,12 +574,12 @@ hsp_core_status_t HSP_SEQ_VectSqrt_f32(hsp_engine_context_t *hmw, float32_t *pSr
 }
 
 /**
-  * @brief Add a function to the current processing list to perform the element related subtraction of two real vectors
+  * @brief Add a function to the current processing list to perform the element related subtraction of two real vectors.
   * @param hmw        HSP middleware context.
   * @param pSrcA      Input A Buffer address
   * @param pSrcB      Input B Buffer address
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -570,7 +589,9 @@ hsp_core_status_t HSP_SEQ_VectSub_f32(hsp_engine_context_t *hmw, float32_t *pSrc
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrcA, &ouAddr1,
                                (uint32_t) pSrcB, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -596,12 +617,12 @@ hsp_core_status_t HSP_SEQ_VectSub_f32(hsp_engine_context_t *hmw, float32_t *pSrc
 
 /**
   * @brief Add a function to the current processing list to find value and position of the absolute biggest element
-  *         of a real vector
+  *         of a real vector.
   * @param hmw       HSP middleware context.
   * @param pSrc      Input Buffer address
   * @param outVal    Output max_value address
   * @param outIdx    Output max_pos address
-  * @param nbSamples Number of float elements to proceed
+  * @param nbSamples Number of float elements to process
   * @param ioType    User iotype information
   * @retval          Core status
   */
@@ -611,7 +632,9 @@ hsp_core_status_t HSP_SEQ_VectAbsmax_f32(hsp_engine_context_t *hmw, float32_t *p
   HSP_ASSERT_DBG_PARAM(nbSamples > 1U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
                                (uint32_t) outVal, &ouAddr2, (uint32_t) outIdx, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -632,17 +655,17 @@ hsp_core_status_t HSP_SEQ_VectAbsmax_f32(hsp_engine_context_t *hmw, float32_t *p
 
 /**
   * @brief Add a function to the current processing list to perform the product of each element
-  *        of a real vector and a cosine signal
+  *        of a real vector and a cosine signal.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
-  * @param startBuff    Start buffer address (I/O: input is start index and output is nextIdx)
+  * @param pIndex       Pointer on start index variable (I/O: input is start index and output is next index)
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   * @param step         Step value between 2 cos number in ROM
   * @param ioType       User iotype information
   * @retval             Core status
   */
-hsp_core_status_t HSP_SEQ_VectMulCos_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *startBuff,
+hsp_core_status_t HSP_SEQ_VectMulCos_f32(hsp_engine_context_t *hmw, float32_t *pSrc, uint32_t *pIndex,
                                          float32_t *pDst,
                                          uint32_t nbSamples, int32_t step, uint32_t ioType)
 {
@@ -650,10 +673,12 @@ hsp_core_status_t HSP_SEQ_VectMulCos_f32(hsp_engine_context_t *hmw, float32_t *p
   HSP_ASSERT_DBG_PARAM(nbSamples > 1U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
-                               (uint32_t) startBuff, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
+                               (uint32_t) pIndex, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
   {
     return HSP_CORE_ERROR;
   }
@@ -674,17 +699,17 @@ hsp_core_status_t HSP_SEQ_VectMulCos_f32(hsp_engine_context_t *hmw, float32_t *p
 /**
   * @brief Add a function to the current processing list to perform the product of each element
   *        of a real vector and a sine signal
-  * and an exponential complex signal
+  * and an exponential complex signal.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
-  * @param startBuff    Start buffer address (I/O: input is start index and output is nextIdx)
+  * @param pIndex       Pointer on start index variable (I/O: input is start index and output is next index)
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   * @param step         Step value between 2 sin number in ROM
   * @param ioType       User iotype information
   * @retval             Core status
   */
-hsp_core_status_t HSP_SEQ_VectMulSin_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *startBuff,
+hsp_core_status_t HSP_SEQ_VectMulSin_f32(hsp_engine_context_t *hmw, float32_t *pSrc, uint32_t *pIndex,
                                          float32_t *pDst,
                                          uint32_t nbSamples, int32_t step, uint32_t ioType)
 {
@@ -692,10 +717,12 @@ hsp_core_status_t HSP_SEQ_VectMulSin_f32(hsp_engine_context_t *hmw, float32_t *p
   HSP_ASSERT_DBG_PARAM(nbSamples > 1U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
-                               (uint32_t) startBuff, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
+                               (uint32_t) pIndex, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
   {
     return HSP_CORE_ERROR;
   }
@@ -715,12 +742,12 @@ hsp_core_status_t HSP_SEQ_VectMulSin_f32(hsp_engine_context_t *hmw, float32_t *p
 
 /**
   * @brief Add a function to the current processing list to find value and position of the biggest element
-  *         of a real vector
+  *         of a real vector.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param outVal     Output max_value address
   * @param outIdx     Output max_pos address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -730,7 +757,9 @@ hsp_core_status_t HSP_SEQ_VectMax_f32(hsp_engine_context_t *hmw, float32_t *pSrc
   HSP_ASSERT_DBG_PARAM(nbSamples > 1U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
                                (uint32_t) outVal, &ouAddr2, (uint32_t) outIdx, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -751,12 +780,12 @@ hsp_core_status_t HSP_SEQ_VectMax_f32(hsp_engine_context_t *hmw, float32_t *pSrc
 
 /**
   * @brief Add a function to the current processing list to find value and position of the smallest element
-  *         of a real vector
+  *         of a real vector.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param outVal     Output min_value address
   * @param outIdx     Output min_pos address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -766,7 +795,9 @@ hsp_core_status_t HSP_SEQ_VectMin_f32(hsp_engine_context_t *hmw, float32_t *pSrc
   HSP_ASSERT_DBG_PARAM(nbSamples > 1U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
                                (uint32_t) outVal, &ouAddr2, (uint32_t) outIdx, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -793,7 +824,7 @@ hsp_core_status_t HSP_SEQ_VectMin_f32(hsp_engine_context_t *hmw, float32_t *pSrc
   * @param pSrc         Input buffer address
   * @param pSat         Pointer on saturation limit [loTh, hiTh] (float)
   * @param pDst         Output buffer address
-  * @param nbSamples    Number of samples to proceed
+  * @param nbSamples    Number of samples to process
   * @param pRes         Res value address (1 if saturation)
   * @param ioType       User iotype information
   * @retval             Core status
@@ -805,7 +836,9 @@ hsp_core_status_t HSP_SEQ_VectSat_f32(hsp_engine_context_t *hmw, float32_t *pSrc
   HSP_ASSERT_DBG_PARAM(nbSamples > 1U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
   uint32_t ouAddr4;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -839,11 +872,11 @@ hsp_core_status_t HSP_SEQ_VectSat_f32(hsp_engine_context_t *hmw, float32_t *pSrc
   */
 
 /**
-  * @brief Add a function to the current processing list to calculate the exponential of each element of a real vector
+  * @brief Add a function to the current processing list to calculate the exponential of each element of a real vector.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -853,7 +886,8 @@ hsp_core_status_t HSP_SEQ_VectExp_f32(hsp_engine_context_t *hmw, float32_t *pSrc
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -905,11 +939,11 @@ hsp_core_status_t HSP_SEQ_VectExp_f32(hsp_engine_context_t *hmw, float32_t *pSrc
 
 
 /**
-  * @brief Add a function to the current processing list to perform the 10th power of each element of a real vector
+  * @brief Add a function to the current processing list to perform the 10th power of each element of a real vector.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -919,7 +953,8 @@ hsp_core_status_t HSP_SEQ_VectExp10_f32(hsp_engine_context_t *hmw, float32_t *pS
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -970,11 +1005,11 @@ hsp_core_status_t HSP_SEQ_VectExp10_f32(hsp_engine_context_t *hmw, float32_t *pS
 
 /**
   * @brief Add a function to the current processing list to calculate the natural logarithm
-  *        of each elements of a real vector
+  *        of each elements of a real vector.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -984,7 +1019,8 @@ hsp_core_status_t HSP_SEQ_VectLn_f32(hsp_engine_context_t *hmw, float32_t *pSrc,
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -1041,11 +1077,11 @@ hsp_core_status_t HSP_SEQ_VectLn_f32(hsp_engine_context_t *hmw, float32_t *pSrc,
 
 /**
   * @brief Add a function to the current processing list to calculate the decimal (base-10) logarithm
-  *        of each element of a real vector
+  *        of each element of a real vector.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -1055,7 +1091,8 @@ hsp_core_status_t HSP_SEQ_VectLog10_f32(hsp_engine_context_t *hmw, float32_t *pS
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -1112,11 +1149,11 @@ hsp_core_status_t HSP_SEQ_VectLog10_f32(hsp_engine_context_t *hmw, float32_t *pS
 
 /**
   * @brief Add a function to the current processing list to perform the fast calculation of natural logarithm
-  *        of each element of a real vector
+  *        of each element of a real vector.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -1127,7 +1164,8 @@ hsp_core_status_t HSP_SEQ_VectFastLn_f32(hsp_engine_context_t *hmw, float32_t *p
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
   hsp_u32_f32_t fln_val_a;
   hsp_u32_f32_t fln_val_b;
   hsp_u32_f32_t fln_val_c;
@@ -1171,11 +1209,11 @@ hsp_core_status_t HSP_SEQ_VectFastLn_f32(hsp_engine_context_t *hmw, float32_t *p
 
 /**
   * @brief Add a function to the current processing list to perform the fast calculation of decimal (base-10) logarithm
-  *       of each element of a real vector
+  *       of each element of a real vector.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -1186,7 +1224,8 @@ hsp_core_status_t HSP_SEQ_VectFastLog10_f32(hsp_engine_context_t *hmw, float32_t
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
   hsp_u32_f32_t flog10_val_a;
   hsp_u32_f32_t flog10_val_b;
   hsp_u32_f32_t flog10_val_c;
@@ -1232,11 +1271,11 @@ hsp_core_status_t HSP_SEQ_VectFastLog10_f32(hsp_engine_context_t *hmw, float32_t
 
 /**
   * @brief Add a function to the current processing list to perform the fast calculation of base-2 logarithm
-  *        of each element of a real vector
+  *        of each element of a real vector.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -1247,7 +1286,8 @@ hsp_core_status_t HSP_SEQ_VectFastLog2_f32(hsp_engine_context_t *hmw, float32_t 
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
   hsp_u32_f32_t flog2_val_a;
   hsp_u32_f32_t flog2_val_b;
   hsp_u32_f32_t flog2_val_c;
@@ -1292,11 +1332,11 @@ hsp_core_status_t HSP_SEQ_VectFastLog2_f32(hsp_engine_context_t *hmw, float32_t 
 
 /**
   * @brief Add a function to the current processing list to perform the fast calculation of dB (decibel)
-  *        based logarithm of each element of a real vector
+  *        based logarithm of each element of a real vector.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -1307,7 +1347,8 @@ hsp_core_status_t HSP_SEQ_VectFastLogdB_f32(hsp_engine_context_t *hmw, float32_t
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
   hsp_u32_f32_t flogdb_val_a;
   hsp_u32_f32_t flogdb_val_b;
   hsp_u32_f32_t flogdb_val_c;
@@ -1352,11 +1393,11 @@ hsp_core_status_t HSP_SEQ_VectFastLogdB_f32(hsp_engine_context_t *hmw, float32_t
 
 /**
   * @brief Add a function to the current processing list to perform the fast calculation of exponential
-  *        of each element of a real vector
+  *        of each element of a real vector.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -1367,7 +1408,8 @@ hsp_core_status_t HSP_SEQ_VectFastExpe_f32(hsp_engine_context_t *hmw, float32_t 
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
   hsp_u32_f32_t fexpe_val_a;
   hsp_u32_f32_t fexpe_val_b;
   hsp_u32_f32_t fexpe_val_c;
@@ -1411,11 +1453,11 @@ hsp_core_status_t HSP_SEQ_VectFastExpe_f32(hsp_engine_context_t *hmw, float32_t 
 
 /**
   * @brief Add a function to the current processing list to perform the fast calculation of base-10 exponential
-  *        of each element of a real vector
+  *        of each element of a real vector.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -1426,7 +1468,8 @@ hsp_core_status_t HSP_SEQ_VectFastExp10_f32(hsp_engine_context_t *hmw, float32_t
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
   hsp_u32_f32_t fexp10_val_a;
   hsp_u32_f32_t fexp10_val_b;
   hsp_u32_f32_t fexp10_val_c;
@@ -1470,11 +1513,11 @@ hsp_core_status_t HSP_SEQ_VectFastExp10_f32(hsp_engine_context_t *hmw, float32_t
 
 /**
   * @brief Add a function to the current processing list to perform the fast calculation of base-2 exponential
-  *        of each element of a real vector
+  *        of each element of a real vector.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -1485,7 +1528,8 @@ hsp_core_status_t HSP_SEQ_VectFastExp2_f32(hsp_engine_context_t *hmw, float32_t 
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
   hsp_u32_f32_t fexp2_val_a;
   hsp_u32_f32_t fexp2_val_b;
   hsp_u32_f32_t fexp2_val_c;
@@ -1528,11 +1572,11 @@ hsp_core_status_t HSP_SEQ_VectFastExp2_f32(hsp_engine_context_t *hmw, float32_t 
 
 /**
   * @brief Add a function to the current processing list to perform the fast calculation of base-dB exponential
-  *        of each element of a real vector
+  *        of each element of a real vector.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -1543,7 +1587,8 @@ hsp_core_status_t HSP_SEQ_VectFastExpdB_f32(hsp_engine_context_t *hmw, float32_t
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
   hsp_u32_f32_t fexpdb_val_a;
   hsp_u32_f32_t fexpdb_val_b;
   hsp_u32_f32_t fexpdb_val_c;
@@ -1593,11 +1638,11 @@ hsp_core_status_t HSP_SEQ_VectFastExpdB_f32(hsp_engine_context_t *hmw, float32_t
   * @{
   */
 /**
-  * @brief Add a function to the current processing list to perform the cosine of each element of a real vector
+  * @brief Add a function to the current processing list to perform the cosine of each element of a real vector.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -1607,7 +1652,8 @@ hsp_core_status_t HSP_SEQ_VectCos_f32(hsp_engine_context_t *hmw, float32_t *pSrc
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -1633,11 +1679,11 @@ hsp_core_status_t HSP_SEQ_VectCos_f32(hsp_engine_context_t *hmw, float32_t *pSrc
 }
 
 /**
-  * @brief Add a function to the current processing list to compute the sine of each element of a real vector
+  * @brief Add a function to the current processing list to compute the sine of each element of a real vector.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -1647,7 +1693,8 @@ hsp_core_status_t HSP_SEQ_VectSin_f32(hsp_engine_context_t *hmw, float32_t *pSrc
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -1674,11 +1721,11 @@ hsp_core_status_t HSP_SEQ_VectSin_f32(hsp_engine_context_t *hmw, float32_t *pSrc
 
 
 /**
-  * @brief Add a function to the current processing list to perform the sine and cosine of each element of real vector
+  * @brief Add a function to the current processing list to perform the sine and cosine of each element of real vector.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pDst       Output Buffer address (pDst[i]=cosine, pDst[i+1]=sine)
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -1688,7 +1735,8 @@ hsp_core_status_t HSP_SEQ_VectSinCos_f32(hsp_engine_context_t *hmw, float32_t *p
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -1715,12 +1763,12 @@ hsp_core_status_t HSP_SEQ_VectSinCos_f32(hsp_engine_context_t *hmw, float32_t *p
 
 /**
   * @brief Add a function to the current processing list to calculate the arctangent2 of a real vector
-  *        containing the X coordinates and an real vector containing the Y coordinates
+  *        containing the X coordinates and an real vector containing the Y coordinates.
   * @param hmw          HSP middleware context.
   * @param pSrcA        Input A Buffer address (contains x coordinates)
   * @param pSrcB        Input B Buffer address (contains y coordinates)
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   * @param ioType       User iotype information
   * @retval             Core status
   */
@@ -1730,7 +1778,9 @@ hsp_core_status_t HSP_SEQ_VectAtan2_f32(hsp_engine_context_t *hmw, float32_t *pS
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrcA, &ouAddr1,
                                (uint32_t) pSrcB, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -1764,11 +1814,11 @@ hsp_core_status_t HSP_SEQ_VectAtan2_f32(hsp_engine_context_t *hmw, float32_t *pS
   */
 /**
   * @brief Add a function to the current processing list to convert each element of a vector
-  *        from float32 to signed 32-bit integer
+  *        from float32 to signed 32-bit integer.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   * @param ioType       User iotype information
   * @retval             Core status
   */
@@ -1778,7 +1828,8 @@ hsp_core_status_t HSP_SEQ_VectF2I(hsp_engine_context_t *hmw, float32_t *pSrc, in
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -1805,13 +1856,13 @@ hsp_core_status_t HSP_SEQ_VectF2I(hsp_engine_context_t *hmw, float32_t *pSrc, in
 
 /**
   * @brief Add a function to the current processing list to convert a vector, where each element consists of
-  *        two contiguous float32 numbers into two Q15 numbers packed into the same 32-bit location
-  * @param hmw          HSP middleware context.
-  * @param pSrc         Input Buffer address
-  * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
-  * @param ioType       User iotype information
-  * @retval             Core status
+  *        two contiguous float32 numbers into two Q15 numbers packed into the same 32-bit location.
+  * @param hmw         HSP middleware context.
+  * @param pSrc        Input Buffer address
+  * @param pDst        Output Buffer address
+  * @param nbSamples   Number of float elements to process (restriction nbSamples must be even and greater than three)
+  * @param ioType      User iotype information
+  * @retval            Core status
   */
 hsp_core_status_t HSP_SEQ_VectF2Q15(hsp_engine_context_t *hmw, float32_t *pSrc, int32_t *pDst, uint32_t nbSamples,
                                     uint32_t ioType)
@@ -1820,7 +1871,8 @@ hsp_core_status_t HSP_SEQ_VectF2Q15(hsp_engine_context_t *hmw, float32_t *pSrc, 
   HSP_ASSERT_DBG_PARAM((nbSamples & 1U) == 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -1842,11 +1894,11 @@ hsp_core_status_t HSP_SEQ_VectF2Q15(hsp_engine_context_t *hmw, float32_t *pSrc, 
 }
 
 /**
-  * @brief Add a function to the current processing list to convert each element of a vector from float32 to Q31
+  * @brief Add a function to the current processing list to convert each element of a vector from float32 to Q31.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   * @param ioType       User iotype information
   * @retval             Core status
   */
@@ -1856,7 +1908,8 @@ hsp_core_status_t HSP_SEQ_VectF2Q31(hsp_engine_context_t *hmw, float32_t *pSrc, 
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -1883,11 +1936,11 @@ hsp_core_status_t HSP_SEQ_VectF2Q31(hsp_engine_context_t *hmw, float32_t *pSrc, 
 
 /**
   * @brief Add a function to the current processing list to convert each element of a vector
-  *        from float32 into unsigned 32-bit
+  *        from float32 into unsigned 32-bit.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   * @param ioType       User iotype information
   * @retval             Core status
   */
@@ -1897,7 +1950,8 @@ hsp_core_status_t HSP_SEQ_VectF2U(hsp_engine_context_t *hmw, float32_t *pSrc, ui
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -1924,11 +1978,11 @@ hsp_core_status_t HSP_SEQ_VectF2U(hsp_engine_context_t *hmw, float32_t *pSrc, ui
 
 /**
   * @brief Add a function to the current processing list to convert a vector containing elements packed
-  *         as two Q15 numbers in the same 32-bit location into two contiguous float32 numbers
+  *         as two Q15 numbers in the same 32-bit location into two contiguous float32 numbers.
   * @param hmw         HSP middleware context.
   * @param pSrc        Input Buffer address
   * @param pDst        Output Buffer address
-  * @param nbSamples   Number of float elements to proceed
+  * @param nbSamples   Number of Q15 elements to process (restriction nbSamples must be even)
   * @param ioType      User iotype information
   * @retval            Core status
   */
@@ -1939,7 +1993,8 @@ hsp_core_status_t HSP_SEQ_VectQ152F(hsp_engine_context_t *hmw, int32_t *pSrc, fl
   HSP_ASSERT_DBG_PARAM((nbSamples & 1U) == 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -1962,11 +2017,11 @@ hsp_core_status_t HSP_SEQ_VectQ152F(hsp_engine_context_t *hmw, int32_t *pSrc, fl
 
 /**
   * @brief Add a function to the current processing list to convert each element of a vector from
-  *        Q31 integers to float32
+  *        Q31 integers to float32.
   * @param hmw         HSP middleware context.
   * @param pSrc        Input Buffer address
   * @param pDst        Output Buffer address
-  * @param nbSamples   Number of float elements to proceed
+  * @param nbSamples   Number of float elements to process
   * @param ioType      User iotype information
   * @retval            Core status
   */
@@ -1976,7 +2031,8 @@ hsp_core_status_t HSP_SEQ_VectQ312F(hsp_engine_context_t *hmw, int32_t *pSrc, fl
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -2003,11 +2059,11 @@ hsp_core_status_t HSP_SEQ_VectQ312F(hsp_engine_context_t *hmw, int32_t *pSrc, fl
 
 /**
   * @brief Add a function to the current processing list to convert each element of a vector from
-  *       signed 32-bit integer into float32
+  *       signed 32-bit integer into float32.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   * @param ioType       User iotype information
   * @retval             Core status
   */
@@ -2017,7 +2073,8 @@ hsp_core_status_t HSP_SEQ_VectI2F(hsp_engine_context_t *hmw, int32_t *pSrc, floa
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -2044,11 +2101,11 @@ hsp_core_status_t HSP_SEQ_VectI2F(hsp_engine_context_t *hmw, int32_t *pSrc, floa
 
 /**
   * @brief Add a function to the current processing list to convert each element of a vector from
-  *        32-bit unsigned integer into float32
+  *        32-bit unsigned integer into float32.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   * @param ioType       User iotype information
   * @retval             Core status
   */
@@ -2058,7 +2115,8 @@ hsp_core_status_t HSP_SEQ_VectU2F(hsp_engine_context_t *hmw, uint32_t *pSrc, flo
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -2085,11 +2143,11 @@ hsp_core_status_t HSP_SEQ_VectU2F(hsp_engine_context_t *hmw, uint32_t *pSrc, flo
 
 /**
   * @brief Add a function to the current processing list to convert each element of a vector from
-  *        24-bit signed integer to float32
+  *        24-bit signed integer to float32.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   * @param ioType       User iotype information
   * @retval             Core status
   */
@@ -2099,7 +2157,8 @@ hsp_core_status_t HSP_SEQ_Vect24s2F(hsp_engine_context_t *hmw, int32_t *pSrc, fl
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -2127,11 +2186,11 @@ hsp_core_status_t HSP_SEQ_Vect24s2F(hsp_engine_context_t *hmw, int32_t *pSrc, fl
 #if defined(HSP_CMD_VEC_F2U8)
 /**
   * @brief Add a function to the current processing list to convert each element of a vector from
-  *        float32 into unsigned 8-bit
+  *        float32 into unsigned 8-bit.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   * @param ioType       User iotype information
   * @retval             Core status
   */
@@ -2165,11 +2224,11 @@ hsp_core_status_t HSP_SEQ_VectF2U8(hsp_engine_context_t *hmw, float32_t *pSrc, u
 #if defined(HSP_CMD_VEC_F2I8)
 /**
   * @brief Add a function to the current processing list to convert each element of a vector from
-  *        float32 into signed 8-bit
+  *        float32 into signed 8-bit.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   * @param ioType       User iotype information
   * @retval             Core status
   */
@@ -2179,7 +2238,8 @@ hsp_core_status_t HSP_SEQ_VectF2I8(hsp_engine_context_t *hmw, float32_t *pSrc, i
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
                                (uint32_t) pDst, &ouAddr2, 0U, NULL, 2U) == HSP_IF_ERROR)
@@ -2202,12 +2262,12 @@ hsp_core_status_t HSP_SEQ_VectF2I8(hsp_engine_context_t *hmw, float32_t *pSrc, i
 #if defined(HSP_CMD_VEC_F2U8Q)
 /**
   * @brief Add a function to the current processing list to convert each element of a vector from
-  *        float32 into quantified unsigned 8-bit
+  *        float32 into quantified unsigned 8-bit.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pCfg         Config Buffer address [scale, offset]
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   * @param ioType       User iotype information
   * @retval             Core status
   */
@@ -2217,7 +2277,9 @@ hsp_core_status_t HSP_SEQ_VectF2U8Q(hsp_engine_context_t *hmw, float32_t *pSrc, 
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -2247,12 +2309,12 @@ hsp_core_status_t HSP_SEQ_VectF2U8Q(hsp_engine_context_t *hmw, float32_t *pSrc, 
 #if defined(HSP_CMD_VEC_F2I8Q)
 /**
   * @brief Add a function to the current processing list to convert each element of a vector from
-  *        float32 into quantified signed 8-bit
+  *        float32 into quantified signed 8-bit.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pCfg         Config Buffer address [scale, offset]
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   * @param ioType       User iotype information
   * @retval             Core status
   */
@@ -2262,7 +2324,9 @@ hsp_core_status_t HSP_SEQ_VectF2I8Q(hsp_engine_context_t *hmw, float32_t *pSrc, 
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -2292,11 +2356,11 @@ hsp_core_status_t HSP_SEQ_VectF2I8Q(hsp_engine_context_t *hmw, float32_t *pSrc, 
 #if defined(HSP_CMD_VEC_U82F)
 /**
   * @brief Add a function to the current processing list to convert each element of a vector from
-  *        unsigned 8-bit integer into float32
+  *        unsigned 8-bit integer into float32.
   * @param hmw          HSP handle.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   * @param ioType       User iotype information
   * @retval             Status returned.
   */
@@ -2306,7 +2370,8 @@ hsp_core_status_t HSP_SEQ_VectU82F(hsp_engine_context_t *hmw, uint8_t *pSrc, flo
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -2330,11 +2395,11 @@ hsp_core_status_t HSP_SEQ_VectU82F(hsp_engine_context_t *hmw, uint8_t *pSrc, flo
 #if defined(HSP_CMD_VEC_I82F)
 /**
   * @brief Add a function to the current processing list to convert each element of a vector from
-  *        signed 8-bit integer into float32
+  *        signed 8-bit integer into float32.
   * @param hmw          HSP handle.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   * @param ioType       User iotype information
   * @retval             Status returned.
   */
@@ -2344,7 +2409,8 @@ hsp_core_status_t HSP_SEQ_VectI82F(hsp_engine_context_t *hmw, int8_t *pSrc, floa
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -2369,11 +2435,11 @@ hsp_core_status_t HSP_SEQ_VectI82F(hsp_engine_context_t *hmw, int8_t *pSrc, floa
 #if defined(HSP_CMD_VEC_F2U16)
 /**
   * @brief Add a function to the current processing list to convert each element of a vector
-  *        from float32 into unsigned 16-bit
+  *        from float32 into unsigned 16-bit.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed (restriction nbSamples must be even)
+  * @param nbSamples    Number of float elements to process (restriction nbSamples must be even)
   * @param ioType       User iotype information
   * @retval             Core status
   */
@@ -2409,11 +2475,11 @@ hsp_core_status_t HSP_SEQ_VectF2U16(hsp_engine_context_t *hmw, float32_t *pSrc, 
 #if defined(HSP_CMD_VEC_F2I16)
 /**
   * @brief Add a function to the current processing list to convert each element of a vector
-  *        from float32 into signed 16-bit
+  *        from float32 into signed 16-bit.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed (restriction nbSamples must be even)
+  * @param nbSamples    Number of float elements to process (restriction nbSamples must be even)
   * @param ioType       User iotype information
   * @retval             Core status
   */
@@ -2450,11 +2516,11 @@ hsp_core_status_t HSP_SEQ_VectF2I16(hsp_engine_context_t *hmw, float32_t *pSrc, 
 #if defined(HSP_CMD_VEC_U162F)
 /**
   * @brief Add a function to the current processing list to convert each element of a vector
-  *        from unsigned 16-bit to float32
+  *        from unsigned 16-bit to float32.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed (restriction nbSamples must be even)
+  * @param nbSamples    Number of float elements to process (restriction nbSamples must be even)
   * @param ioType       User iotype information
   * @retval             Core status
   */
@@ -2464,7 +2530,8 @@ hsp_core_status_t HSP_SEQ_VectU162F(hsp_engine_context_t *hmw, uint16_t *pSrc, f
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -2489,11 +2556,11 @@ hsp_core_status_t HSP_SEQ_VectU162F(hsp_engine_context_t *hmw, uint16_t *pSrc, f
 #if defined(HSP_CMD_VEC_I162F)
 /**
   * @brief Add a function to the current processing list to convert each element of a vector
-  *        from signed 16-bit to float32
+  *        from signed 16-bit to float32.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed (restriction nbSamples must be even)
+  * @param nbSamples    Number of float elements to process (restriction nbSamples must be even)
   * @param ioType       User iotype information
   * @retval             Core status
   */
@@ -2503,7 +2570,8 @@ hsp_core_status_t HSP_SEQ_VectI162F(hsp_engine_context_t *hmw, int16_t *pSrc, fl
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -2526,11 +2594,11 @@ hsp_core_status_t HSP_SEQ_VectI162F(hsp_engine_context_t *hmw, int16_t *pSrc, fl
 #endif /* HSP_CMD_VEC_I162F */
 
 /**
-  * @brief Add a function to the current processing list to set each element of a real vector to a value
+  * @brief Add a function to the current processing list to set each element of a real vector to a value.
   * @param hmw        HSP middleware context.
   * @param pSrc       Buffer address of the set value
   * @param pDst       Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param ioType     User iotype information
   * @retval           Core status
   */
@@ -2540,7 +2608,8 @@ hsp_core_status_t HSP_SEQ_VectSet_f32(hsp_engine_context_t *hmw, float32_t *pSrc
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -2566,11 +2635,11 @@ hsp_core_status_t HSP_SEQ_VectSet_f32(hsp_engine_context_t *hmw, float32_t *pSrc
 }
 
 /**
-  * @brief Add a function to the current processing list to set each element of a real vector to a immediate value
+  * @brief Add a function to the current processing list to set each element of a real vector to a immediate value.
   * @param hmw          HSP middleware context.
   * @param value        Value to set in vector
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   * @param ioType       User iotype information
   * @retval             Core status
   */
@@ -2614,11 +2683,11 @@ hsp_core_status_t HSP_SEQ_VectISet_f32(hsp_engine_context_t *hmw, float32_t valu
 
 /**
   * @brief Add a function to the current processing list to perform the copy of the vector source
-  *        to the vector destination
+  *        to the vector destination.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   * @param ioType       User iotype information
   * @retval             Core status
   */
@@ -2628,7 +2697,8 @@ hsp_core_status_t HSP_SEQ_VectCopy_f32(hsp_engine_context_t *hmw, float32_t *pSr
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
                                (uint32_t) pDst, &ouAddr2, 0U, NULL, 2U) == HSP_IF_ERROR)
@@ -2653,7 +2723,7 @@ hsp_core_status_t HSP_SEQ_VectCopy_f32(hsp_engine_context_t *hmw, float32_t *pSr
 }
 
 /**
-  * @brief Add a function to the current processing list to perform zero insertion of a real vector
+  * @brief Add a function to the current processing list to perform zero insertion of a real vector.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param znb          Number of inserted zeros
@@ -2669,7 +2739,8 @@ hsp_core_status_t HSP_SEQ_VectZins_f32(hsp_engine_context_t *hmw, float32_t *pSr
   HSP_ASSERT_DBG_PARAM(sizeIn > 1);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr3;
   ioType |= HSP_SEQ_IOTYPE_IMM_1;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -2693,12 +2764,12 @@ hsp_core_status_t HSP_SEQ_VectZins_f32(hsp_engine_context_t *hmw, float32_t *pSr
 }
 
 /**
-  * @brief Add a function to the current processing list to perform a comparison of an input vector to a threshold
+  * @brief Add a function to the current processing list to perform a comparison of an input vector to a threshold.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input vector Buffer address
   * @param pLim         Scalar buffer address
   * @param pRes         Vector comparison result flag: 1 if threshold is hit, 0 otherwise
-  * @param nbSamples    Number of samples to proceed
+  * @param nbSamples    Number of samples to process
   * @param cmpType      Comparison type: Greater, Greater Equal, Less, Less equal, Equal
   * @param ioType       User iotype information
   * @retval             Core status
@@ -2706,11 +2777,12 @@ hsp_core_status_t HSP_SEQ_VectZins_f32(hsp_engine_context_t *hmw, float32_t *pSr
 hsp_core_status_t HSP_SEQ_VectCmp_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pLim, uint32_t *pRes,
                                       uint32_t nbSamples, hsp_proclist_cmp_vect_cond_cmd_t cmpType, uint32_t ioType)
 {
-  /* Check command size */
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
                                (uint32_t) pLim, &ouAddr2, (uint32_t) pRes, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -2731,6 +2803,266 @@ hsp_core_status_t HSP_SEQ_VectCmp_f32(hsp_engine_context_t *hmw, float32_t *pSrc
 
   return HSP_CORE_OK;
 }
+
+#if defined(__HSP_DMA__)
+#if defined(HSP_CMD_VEC_FSQRT_F32)
+/**
+  * @brief Add a function to the current processing list to perform the fast square-root of each element of a vector.
+  * @param hmw        HSP middleware context.
+  * @param pSrc       Input Buffer address
+  * @param pDst       Output Buffer address
+  * @param nbSamples  Number of float elements to process
+  * @param ioType     User iotype information
+  * @retval           Core status
+  */
+hsp_core_status_t HSP_SEQ_VectFastSqrt_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pDst,
+                                           uint32_t nbSamples, uint32_t ioType)
+{
+  HSP_ASSERT_DBG_PARAM(nbSamples > 1U);
+
+  uint32_t encoded = 0U;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
+                               (uint32_t) pDst, &ouAddr2, 0U, NULL, 2U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, nbSamples);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, HSP_CMD_VEC_FSQRT_F32) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_VEC_FSQRT_F32 */
+
+#if defined(HSP_CMD_VEC_FRSQRT_F32)
+/**
+  * @brief Add a function to the current processing list to perform the fast reciprocal square-root
+  * of each element of a vector.
+  * Reciprocal square root relative approximation error in [1.17549e-38, 7.9349e+37] input range:
+  * rms 0.06% (-64.59dB), max 0.09% (-60.91dB), maximum amplitude ratio inaccuracy: 0.01dB
+  * @param hmw        HSP middleware context.
+  * @param pSrc       Input Buffer address
+  * @param pDst       Output Buffer address
+  * @param nbSamples  Number of float elements to process
+  * @param ioType     User iotype information
+  * @retval           Core status
+  */
+hsp_core_status_t HSP_SEQ_VectFastRsqrt_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pDst,
+                                            uint32_t nbSamples, uint32_t ioType)
+{
+  HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
+
+  uint32_t encoded = 0U;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
+                               (uint32_t) pDst, &ouAddr2, 0U, NULL, 2U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, nbSamples);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+  uint32_t cmdid = HSP_CMD_VEC_FRSQRT_F32;
+  if (nbSamples == 1)
+  {
+    cmdid = HSP_CMD_SCA_FRSQRT_F32;
+  }
+
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, cmdid) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_VEC_FRSQRT_F32 */
+
+#if defined(HSP_CMD_VEC_REC_F32)
+/**
+  * @brief Add a function to the current processing list to perform the reciprocal of each element a vector.
+  * @param hmw        HSP middleware context.
+  * @param pSrc       Input Buffer address
+  * @param pDst       Output Buffer address
+  * @param nbSamples  Number of float elements to process
+  * @param ioType     User iotype information
+  * @retval           Core status
+  */
+hsp_core_status_t HSP_SEQ_VectRec_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pDst,
+                                      uint32_t nbSamples, uint32_t ioType)
+{
+  HSP_ASSERT_DBG_PARAM(nbSamples > 1U);
+
+  uint32_t encoded = 0U;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
+                               (uint32_t) pDst, &ouAddr2, 0U, NULL, 2U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, nbSamples);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, HSP_CMD_VEC_REC_F32) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_VEC_REC_F32 */
+
+#if defined(HSP_CMD_VEC_FRECP_F32)
+/**
+  * @brief Add a function to the current processing list to perform the fast reciprocal of each element a vector.
+  * @param hmw        HSP middleware context.
+  * @param pSrc       Input Buffer address
+  * @param pDst       Output Buffer address
+  * @param nbSamples  Number of float elements to process
+  * @param ioType     User iotype information
+  * @retval           Core status
+  */
+hsp_core_status_t HSP_SEQ_VectFastRecPos_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pDst,
+                                             uint32_t nbSamples, uint32_t ioType)
+{
+  HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
+
+  uint32_t encoded = 0U;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
+                               (uint32_t) pDst, &ouAddr2, 0U, NULL, 2U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, nbSamples);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+
+  uint32_t cmdid = HSP_CMD_VEC_FRECP_F32;
+  if (nbSamples == 1)
+  {
+    cmdid = HSP_CMD_SCA_FRECP_F32;
+  }
+
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, cmdid) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_VEC_FRECP_F32 */
+
+#if defined(HSP_CMD_VEC_POW_F32)
+/**
+  * @brief Add a function to the current processing list to perform the power function of each element a vector.
+  * @param hmw        HSP middleware context.
+  * @param pBase      Input Buffer address
+  * @param pExponent  Exponent value address
+  * @param pDst       Output Buffer address
+  * @param nbSamples  Number of float elements to process
+  * @param ioType     User iotype information
+  * @retval           Core status
+  */
+hsp_core_status_t HSP_SEQ_VectPower_f32(hsp_engine_context_t *hmw, float32_t *pBase, float32_t *pExponent,
+                                        float32_t *pDst, uint32_t nbSamples, uint32_t ioType)
+{
+  HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
+
+  uint32_t encoded = 0U;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
+
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pBase, &ouAddr1,
+                               (uint32_t) pExponent, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, ouAddr3);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM3, nbSamples);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+
+  uint32_t cmdid = HSP_CMD_VEC_POW_F32;
+  if (nbSamples == 1U)
+  {
+    cmdid = HSP_CMD_SCA_POW_F32;
+  }
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, cmdid) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_VEC_POW_F32 */
+
+#if defined(HSP_CMD_VEC_FPOW_F32)
+/**
+  * @brief Add a function to the current processing list to perform the fast power function of each element a vector.
+  * @param hmw        HSP middleware context.
+  * @param pBase      Input Buffer address
+  * @param pExponent  Exponent value address
+  * @param pDst       Output Buffer address
+  * @param nbSamples  Number of float elements to process
+  * @param ioType     User iotype information
+  * @retval           Core status
+  */
+hsp_core_status_t HSP_SEQ_VectFastPower_f32(hsp_engine_context_t *hmw, float32_t *pBase, float32_t *pExponent,
+                                            float32_t *pDst, uint32_t nbSamples, uint32_t ioType)
+{
+  HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
+
+  uint32_t encoded = 0U;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
+
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pBase, &ouAddr1,
+                               (uint32_t) pExponent, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, ouAddr3);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM3, nbSamples);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+
+  uint32_t cmdid = HSP_CMD_VEC_FPOW_F32;
+  if (nbSamples == 1U)
+  {
+    cmdid = HSP_CMD_SCA_FPOW_F32;
+  }
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, cmdid) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_VEC_FPOW_F32 */
+#endif /* __HSP_DMA__ */
 
 
 /**
@@ -2758,11 +3090,11 @@ hsp_core_status_t HSP_SEQ_VectCmp_f32(hsp_engine_context_t *hmw, float32_t *pSrc
   */
 /**
   * @brief Add a function to the current processing list to perform a blocking memory transfer from external
-  *        (global) to internal (BRAM) memory
+  *        (global) to internal (BRAM) memory.
   * @param hmw          HSP middleware context.
   * @param pSrc         External input buffer pointer
   * @param pDst         Internal output buffer pointer
-  * @param nbElems      Number of elements to proceed
+  * @param nbElems      Number of elements to process
   * @param eltFormat    Source element format to transfer:
   *                     HSP_DMA_ELT_FMT_32B
   *                     HSP_DMA_ELT_FMT_64B
@@ -2783,7 +3115,8 @@ hsp_core_status_t HSP_SEQ_Ext2Int(hsp_engine_context_t *hmw, float32_t *pSrc, fl
   HSP_ASSERT_DBG_PARAM(nbElems > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, HSP_SEQ_IOTYPE_EXT_0, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -2805,7 +3138,7 @@ hsp_core_status_t HSP_SEQ_Ext2Int(hsp_engine_context_t *hmw, float32_t *pSrc, fl
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM5, nbIterOu);
   /* REG_6  Format of the data in the source buffer and mode */
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM6, eltFormat);
-  /* REG_7  Number of elements to proceed */
+  /* REG_7  Number of elements to process */
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM7, nbElems);
   /* REG_8  Input offset */
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM8, offsetIn);
@@ -2821,11 +3154,11 @@ hsp_core_status_t HSP_SEQ_Ext2Int(hsp_engine_context_t *hmw, float32_t *pSrc, fl
 
 /**
   * @brief Add a function to the current processing list to perform a blocking memory transfer from internal (BRAM)
-  *        to external (global) memory
+  *        to external (global) memory.
   * @param hmw          HSP middleware context.
   * @param pSrc         Internal input buffer pointer
   * @param pDst         External output buffer pointer
-  * @param nbElems      Number of elements to proceed
+  * @param nbElems      Number of elements to process
   * @param eltFormat    Destination element format to transfer
   *                     HSP_DMA_ELT_FMT_32B
   *                     HSP_DMA_ELT_FMT_64B
@@ -2846,7 +3179,8 @@ hsp_core_status_t HSP_SEQ_Int2Ext(hsp_engine_context_t *hmw, float32_t *pSrc, fl
   HSP_ASSERT_DBG_PARAM(nbElems > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, HSP_SEQ_IOTYPE_EXT_1, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -2869,7 +3203,7 @@ hsp_core_status_t HSP_SEQ_Int2Ext(hsp_engine_context_t *hmw, float32_t *pSrc, fl
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM5, nbIterOu);
   /* REG_6  Format of the data in the source buffer and mode */
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM6, eltFormat);
-  /* REG_7  Number of elements to proceed */
+  /* REG_7  Number of elements to process */
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM7, nbElems);
   /* REG_8  Input offset */
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM8, offsetIn);
@@ -2885,11 +3219,11 @@ hsp_core_status_t HSP_SEQ_Int2Ext(hsp_engine_context_t *hmw, float32_t *pSrc, fl
 
 /**
   * @brief Add a function to the current processing list to perform a blocking memory transfer from internal (BRAM)
-  *        to internal (BRAM) memory
+  *        to internal (BRAM) memory.
   * @param hmw          HSP middleware context.
   * @param pSrc         Internal input buffer pointer
   * @param pDst         Internal output buffer pointer
-  * @param nbElems      Number of elements to proceed
+  * @param nbElems      Number of elements to process
   * @param eltFormat    Element format to transfer:
   *                     HSP_DMA_ELT_FMT_32B 32-bits
   * @param iJump        Jump between 2 inputs element read, unit is input element size
@@ -2907,7 +3241,8 @@ hsp_core_status_t HSP_SEQ_Int2Int(hsp_engine_context_t *hmw, float32_t *pSrc, fl
   HSP_ASSERT_DBG_PARAM(nbElems > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, HSP_SEQ_IOTYPE_DEFAULT, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -2930,7 +3265,7 @@ hsp_core_status_t HSP_SEQ_Int2Int(hsp_engine_context_t *hmw, float32_t *pSrc, fl
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM5, nbIterOu);
   /* REG_6  Format of the data in the source buffer and mode */
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM6, eltFormat);
-  /* REG_7  Number of elements to proceed */
+  /* REG_7  Number of elements to process */
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM7, nbElems);
   /* REG_8  Input offset */
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM8, offsetIn);
@@ -2946,11 +3281,11 @@ hsp_core_status_t HSP_SEQ_Int2Int(hsp_engine_context_t *hmw, float32_t *pSrc, fl
 
 /**
   * @brief Add a function to the current processing list to perform memory transfer from external (global)
-  *        to internal (BRAM) memory
+  *        to internal (BRAM) memory.
   * @param hmw          HSP middleware context.
   * @param pSrc         External input buffer pointer
   * @param pDst         Internal output buffer pointer
-  * @param nbElems      Number of elements to proceed
+  * @param nbElems      Number of elements to process
   * @param eltFormat    Source element format to transfer
   *                     HSP_DMA_ELT_FMT_32B
   *                     HSP_DMA_ELT_FMT_64B
@@ -2975,7 +3310,8 @@ hsp_core_status_t HSP_SEQ_BgndExt2Int(hsp_engine_context_t *hmw, float32_t *pSrc
   HSP_ASSERT_DBG_PARAM(nbElems > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
   uint32_t tmp32 = eltFormat;
   tmp32 |= chanId;
 
@@ -3000,7 +3336,7 @@ hsp_core_status_t HSP_SEQ_BgndExt2Int(hsp_engine_context_t *hmw, float32_t *pSrc
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM5, nbIterOu);
   /* REG_6  Format of the data in the source buffer and mode */
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM6, tmp32);
-  /* REG_7  Number of elements to proceed */
+  /* REG_7  Number of elements to process */
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM7, nbElems);
   /* REG_8  Input offset */
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM8, offsetIn);
@@ -3020,11 +3356,11 @@ hsp_core_status_t HSP_SEQ_BgndExt2Int(hsp_engine_context_t *hmw, float32_t *pSrc
 
 /**
   * @brief Add a function to the current processing list to perform memory transfer from internal (BRAM)
-  *        to external (global) memory
+  *        to external (global) memory.
   * @param hmw          HSP middleware context.
   * @param pSrc         Internal input buffer pointer
   * @param pDst         External output buffer pointer
-  * @param nbElems      Number of elements to proceed
+  * @param nbElems      Number of elements to process
   * @param eltFormat    Destination element format to transfer
   *                     HSP_DMA_ELT_FMT_32B
   *                     HSP_DMA_ELT_FMT_64B
@@ -3049,7 +3385,8 @@ hsp_core_status_t HSP_SEQ_BgndInt2Ext(hsp_engine_context_t *hmw, float32_t *pSrc
   HSP_ASSERT_DBG_PARAM(nbElems > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
   uint32_t tmp32 = eltFormat;
   tmp32 |= chanId;
 
@@ -3074,7 +3411,7 @@ hsp_core_status_t HSP_SEQ_BgndInt2Ext(hsp_engine_context_t *hmw, float32_t *pSrc
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM5, nbIterOu);
   /* REG_6  Format of the data in the source buffer and mode */
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM6, tmp32);
-  /* REG_7  Number of elements to proceed */
+  /* REG_7  Number of elements to process */
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM7, nbElems);
   /* REG_8  Input offset */
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM8, offsetIn);
@@ -3094,11 +3431,11 @@ hsp_core_status_t HSP_SEQ_BgndInt2Ext(hsp_engine_context_t *hmw, float32_t *pSrc
 
 /**
   * @brief Add a function to the current processing list to perform memory transfer from internal (BRAM)
-  *        to internal (BRAM) memory
+  *        to internal (BRAM) memory.
   * @param hmw          HSP middleware context.
   * @param pSrc         Internal input buffer pointer
   * @param pDst         Internal output buffer pointer
-  * @param nbElems      Number of elements to proceed
+  * @param nbElems      Number of elements to process
   * @param eltFormat    Destination element format to transfer
   *                     HSP_DMA_ELT_FMT_32B
   * @param chanId       Channel index: 1 for channel 1,  2 for channel 2
@@ -3120,7 +3457,8 @@ hsp_core_status_t HSP_SEQ_BgndInt2Int(hsp_engine_context_t *hmw, float32_t *pSrc
   HSP_ASSERT_DBG_PARAM(nbElems > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
   uint32_t tmp32 = eltFormat;
   tmp32 |= chanId;
 
@@ -3145,7 +3483,7 @@ hsp_core_status_t HSP_SEQ_BgndInt2Int(hsp_engine_context_t *hmw, float32_t *pSrc
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM5, nbIterOu);
   /* REG_6  Format of the data in the source buffer and mode */
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM6, tmp32);
-  /* REG_7  Number of elements to proceed */
+  /* REG_7  Number of elements to process */
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM7, nbElems);
   /* REG_8  Input offset */
   HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM8, offsetIn);
@@ -3164,7 +3502,7 @@ hsp_core_status_t HSP_SEQ_BgndInt2Int(hsp_engine_context_t *hmw, float32_t *pSrc
 }
 
 /**
-  * @brief Add a function to the current processing list to execute background block transfer command
+  * @brief Add a function to the current processing list to execute background block transfer command.
   * @param hmw          HSP middleware context.
   * @param cmd          Background command: 0 for next, 1 for wait, 2 for stop
   * @param chanId       Background channel ID

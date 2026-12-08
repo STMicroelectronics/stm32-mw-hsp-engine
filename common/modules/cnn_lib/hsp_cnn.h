@@ -20,6 +20,9 @@
 /* Includes ------------------------------------------------------------------*/
 #include "hsp_api_def.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif /* __cplusplus */
 
 /** @addtogroup HSP_ENGINE
   * @{
@@ -190,5 +193,9 @@ hsp_core_status_t HSP_ACC_CnnPool1_s8(hsp_engine_context_t *hmw,
 /**
   * @}
   */
+
+#ifdef __cplusplus
+}
+#endif /* __cplusplus */
 
 #endif /* HSP_CNN_H */

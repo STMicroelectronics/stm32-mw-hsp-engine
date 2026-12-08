@@ -2,7 +2,7 @@
   ******************************************************************************
   * @file    hsp_proclist_matrix.c
   * @brief   This file implements the HSP MATRIX Processing functions used to
-  *          record a processing list
+  *          record a processing list.
   ******************************************************************************
   * @attention
   *
@@ -47,7 +47,7 @@
   * @{
   */
 /**
-  * @brief Add a function to the current processing list to compute the absolute value of each element of a matrix
+  * @brief Add a function to the current processing list to compute the absolute value of each element of a matrix.
   * @param hmw       HSP middleware context.
   * @param pSrc      Input Buffer address
   * @param pDst      Output Buffer address
@@ -64,7 +64,8 @@ hsp_core_status_t HSP_SEQ_MatrixAbs_f32(hsp_engine_context_t *hmw, float32_t *pS
 
   uint32_t nbSamples = nCols * nRows;
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -90,7 +91,7 @@ hsp_core_status_t HSP_SEQ_MatrixAbs_f32(hsp_engine_context_t *hmw, float32_t *pS
 }
 
 /**
-  * @brief Add a function to the current processing list to compute the addition of two matrices
+  * @brief Add a function to the current processing list to compute the addition of two matrices.
   * @param hmw        HSP middleware context.
   * @param pSrcA      Input A Buffer address
   * @param pSrcB      Input B Buffer address
@@ -108,7 +109,9 @@ hsp_core_status_t HSP_SEQ_MatrixAdd_f32(hsp_engine_context_t *hmw, float32_t *pS
 
   uint32_t nbSamples = nCols * nRows;
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrcA, &ouAddr1,
                                (uint32_t) pSrcB, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -134,7 +137,7 @@ hsp_core_status_t HSP_SEQ_MatrixAdd_f32(hsp_engine_context_t *hmw, float32_t *pS
 }
 
 /**
-  * @brief Add a function to the current processing list to compute the multiplication of two matrices
+  * @brief Add a function to the current processing list to compute the multiplication of two matrices.
   * @param hmw        HSP middleware context.
   * @param pSrcA      Input A Buffer address
   * @param pSrcB      Input B Buffer address
@@ -158,7 +161,9 @@ hsp_core_status_t HSP_SEQ_MatrixMult_f32(hsp_engine_context_t *hmw,
   HSP_ASSERT_DBG_PARAM(nColsA == nRowsB);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrcA, &ouAddr1,
                                (uint32_t) pSrcB, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -181,7 +186,7 @@ hsp_core_status_t HSP_SEQ_MatrixMult_f32(hsp_engine_context_t *hmw,
 }
 
 /**
-  * @brief Add a function to the current processing list to add a scalar real value to each element of a matrix
+  * @brief Add a function to the current processing list to add a scalar real value to each element of a matrix.
   * @param hmw        HSP middleware context.
   * @param pSrcA      Input A Buffer address
   * @param pSrcB      Offset to add Buffer address
@@ -199,7 +204,9 @@ hsp_core_status_t HSP_SEQ_MatrixOffset_f32(hsp_engine_context_t *hmw, float32_t 
 
   uint32_t nbSamples = nCols * nRows;
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrcA, &ouAddr1,
                                (uint32_t) pSrcB, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -219,7 +226,7 @@ hsp_core_status_t HSP_SEQ_MatrixOffset_f32(hsp_engine_context_t *hmw, float32_t 
 }
 
 /**
-  * @brief Add a function to the current processing list to multiply each element of a matrix by a scalar real value
+  * @brief Add a function to the current processing list to multiply each element of a matrix by a scalar real value.
   * @param hmw        HSP middleware context.
   * @param pSrcA      Input A Buffer address
   * @param pSrcB      Scale to add Buffer address
@@ -237,7 +244,9 @@ hsp_core_status_t HSP_SEQ_MatrixScale_f32(hsp_engine_context_t *hmw, float32_t *
 
   uint32_t nbSamples = nCols * nRows;
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrcA, &ouAddr1,
                                (uint32_t) pSrcB, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -257,7 +266,7 @@ hsp_core_status_t HSP_SEQ_MatrixScale_f32(hsp_engine_context_t *hmw, float32_t *
 }
 
 /**
-  * @brief Add a function to the current processing list to compute the subtraction of two matrices
+  * @brief Add a function to the current processing list to compute the subtraction of two matrices.
   * @param hmw        HSP middleware context.
   * @param pSrcA      Input A Buffer address
   * @param pSrcB      Scale to add Buffer address
@@ -275,7 +284,9 @@ hsp_core_status_t HSP_SEQ_MatrixSub_f32(hsp_engine_context_t *hmw, float32_t *pS
 
   uint32_t nbSamples = nCols * nRows;
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrcA, &ouAddr1,
                                (uint32_t) pSrcB, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -301,7 +312,7 @@ hsp_core_status_t HSP_SEQ_MatrixSub_f32(hsp_engine_context_t *hmw, float32_t *pS
 }
 
 /**
-  * @brief Add a function to the current processing list to compute matrix transpose
+  * @brief Add a function to the current processing list to compute matrix transpose.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pDst       Output Buffer address
@@ -317,7 +328,8 @@ hsp_core_status_t HSP_SEQ_MatrixTrans_f32(hsp_engine_context_t *hmw, float32_t *
   HSP_ASSERT_DBG_PARAM(nRows > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -340,7 +352,7 @@ hsp_core_status_t HSP_SEQ_MatrixTrans_f32(hsp_engine_context_t *hmw, float32_t *
 }
 
 /**
-  * @brief Add a function to the current processing list to compute matrix inverse
+  * @brief Add a function to the current processing list to compute matrix inverse.
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pDst       Output Buffer address
@@ -356,7 +368,8 @@ hsp_core_status_t HSP_SEQ_MatrixInv_f32(hsp_engine_context_t *hmw, float32_t *pS
   HSP_ASSERT_DBG_PARAM(nCols > 1U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -380,8 +393,8 @@ hsp_core_status_t HSP_SEQ_MatrixInv_f32(hsp_engine_context_t *hmw, float32_t *pS
 
 /**
   * @brief Add a function to the current processing list to perform the copy of NROW elements of a vector into
-  *        a column of a NROW-by-NCOL
-  *        Each call to this function copy only one matrix column in destination vector area
+  *        a column of a NROW-by-NCOL.
+  *        Each call to this function copy only one matrix column in destination vector area.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input vector address
   * @param pCurIdx      Points to the current column index
@@ -401,7 +414,9 @@ hsp_core_status_t HSP_SEQ_Vector2MatCol_f32(hsp_engine_context_t *hmw, float32_t
   HSP_ASSERT_DBG_PARAM(matWidth > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
                                (uint32_t) pCurIdx, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -426,7 +441,7 @@ hsp_core_status_t HSP_SEQ_Vector2MatCol_f32(hsp_engine_context_t *hmw, float32_t
 /**
   * @brief Add a function to the current processing list to perform the copy of a column of a NROW-by-NCOL matrix
   *        into a vector.
-  *        Each call to this function copy only one matrix column in destination vector area
+  *        Each call to this function copy only one matrix column in destination vector area.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input matrix address (float32_t *)
   * @param pCurIdx      Points to the current column index (uint32_t *)
@@ -439,13 +454,16 @@ hsp_core_status_t HSP_SEQ_Vector2MatCol_f32(hsp_engine_context_t *hmw, float32_t
   * @retval             Core status.
   */
 hsp_core_status_t HSP_SEQ_MatCol2Vector_f32(hsp_engine_context_t *hmw, float32_t *pSrc, uint32_t *pCurIdx,
-                                            float32_t *pDst, uint32_t matHeight, uint32_t matWidth, uint32_t incBetCol, uint32_t ioType)
+                                            float32_t *pDst, uint32_t matHeight, uint32_t matWidth, uint32_t incBetCol,
+                                            uint32_t ioType)
 {
   HSP_ASSERT_DBG_PARAM(matHeight > 0U);
   HSP_ASSERT_DBG_PARAM(matWidth > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
                                (uint32_t) pCurIdx, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -466,6 +484,80 @@ hsp_core_status_t HSP_SEQ_MatCol2Vector_f32(hsp_engine_context_t *hmw, float32_t
   }
   return HSP_CORE_OK;
 }
+
+#if defined(HSP_CMD_MAT_VMUL_2x2)
+/**
+  * @brief Performs the product of a 2x2 matrix and a vector.
+  * @param hmw          HSP handle.
+  * @param pSrcA        Input A Buffer address
+  * @param pSrcB        Input B Buffer address
+  * @param pDst         Output Buffer address
+  * @param ioType       User iotype information
+  * @retval             Status returned.
+  */
+hsp_core_status_t HSP_SEQ_MatVectMul2x2_f32(hsp_engine_context_t *hmw, float32_t *pSrcA, float32_t *pSrcB,
+                                            float32_t *pDst, uint32_t ioType)
+{
+  uint32_t encoded = 0U;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
+
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrcA, &ouAddr1,
+                               (uint32_t) pSrcB, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, ouAddr3);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, HSP_CMD_MAT_VMUL_2x2) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_MAT_VMUL_2x2 */
+
+#if defined(HSP_CMD_MAT_VMUL_3x2)
+/**
+  * @brief Performs the product of a 3x2 matrix and a vector.
+  * @param hmw          HSP handle.
+  * @param pSrcA        Input A Buffer address
+  * @param pSrcB        Input B Buffer address
+  * @param pDst         Output Buffer address
+  * @param ioType       User iotype information
+  * @retval             Status returned.
+  */
+hsp_core_status_t HSP_SEQ_MatVectMul3x2_f32(hsp_engine_context_t *hmw, float32_t *pSrcA, float32_t *pSrcB,
+                                            float32_t *pDst, uint32_t ioType)
+{
+  uint32_t encoded = 0U;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
+
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrcA, &ouAddr1,
+                               (uint32_t) pSrcB, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, ouAddr3);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, HSP_CMD_MAT_VMUL_3x2) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_MAT_VMUL_3x2 */
 
 /**
   * @}

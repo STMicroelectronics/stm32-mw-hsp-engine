@@ -17,7 +17,7 @@ It provides some modules:
   - CNN Library: Set of CNN functions,
   - Direct Library: Set of functions to execute Direct Command provided by the HSP Firmware,
   - ProcList Library: Set of functions used to record a processing list,
-  - Firmware: Set of HSP Firmwares & Plugins
+  - Firmware: Set of HSP Firmwares
 
 Here is the list of references to user documents:
 
@@ -27,22 +27,74 @@ Here is the list of references to user documents:
 
 # Update History
 
-<label for="collapse-section2" aria-hidden="true">__v1.1.0 / 26-May-2026__</label>
+<label for="collapse-section3" aria-hidden="true">__v1.2.0 / 04-September-2026__</label>
 <div>
 ## Main Changes
 
-  - Add new HSP RAM firmware v1.7 for STM32U396x and STM32U3A6x
-     - new **Direct_lib APIs** (*not supported for STM32U3C5, STM32U3B5*)
+  - Add Firmware RAM **v1.8**
+
+    - Support the Vector Conversion functions provided in the middleware HSP Engine v1.0.2
+    - Support periodic windowing process
+
+  - Add Periodic Windowing APIs
+
+      <span style="color: #0050b3;">
+        - HSP_ACC_WinPer_f32
+        - HSP_SEQ_WinPer_f32
+      </span>
+
+  - **HSP_CORE_Ini() Breaking change**
+
+      The 2nd parameter is now a pointer to a structure of type **hsp_engine_hw_context_t** instead of a **void * **
+
+      For legacy implementation, add the preprocessor directives in your project:
+
+        - USE_HSP_ENGINE_LEGACY=1
+        - USE_HSP_ENGINE_LEGACY_INIT=1
+
+  - Rename of USE_HSP_ENGINE_PROCLIST_NOTIFICATION by **USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT**
+  - Rename of HSP_TRGO_x by **HSP_SEQ_TRGO_x**
+  - Enhance Code quality
+  - Fix wrong 3rd parameter type and naming of **HSP_ACC_VectMulSin_f32** and **HSP_ACC_VectMulCos_f32**
+
+
+## Contents
+**Firmware ROM v1.1.7**
+  Support by STM32U3C5, STM32U3B5, **STM32U396x**, **STM32U3A6** devices.
+
+   FW RAM version     Comments
+  ----------------   ----------
+    v1.7              First official release
+    v1.8              Support Vector Conversion and Periodic Windowing functions
+
+
+## Known Limitations
+  - HSP Plugins not supported
+  - HSP Monitoring and Debug not supported
+  - USE_HSP_ACC_DIRECT_COMMAND_SYNCHRONOUS must always be set to 1 to avoid incorrect calculation results when two Direct Command functions are called consecutively.
+    The second Direct Command function may produce incorrect results.
+
+
+## Supported Devices
+  - Support of STM32U3C5x/STM32U3B5xx devices.
+  - Support of STM32U396x/STM32U3A6xx devices.
+
+</div>
+
+<label for="collapse-section3" aria-hidden="true">__v1.0.2 / 26-June-2026__</label>
+<div>
+## Main Changes
+
+  - Add new **Direct_lib APIs**
       <span style="color: #0050b3;">
         - HSP_ACC_VectF2U8, HSP_ACC_VectF2I8, HSP_ACC_VectF2U8Q, HSP_ACC_VectF2I8Q, HSP_ACC_VectF2I16
         - HSP_ACC_VectU82F, HSP_ACC_VectI82F, HSP_ACC_VectF2U16, HSP_ACC_VectU162F, HSP_ACC_VectI162F
       </span>
-
-      - new **Proclist_lib APIs** (*not supported for STM32U3C5, STM32U3B5*)
+  - Add new **Proclist_lib APIs**
         - **Scalar**: <span style="color: #0a7f3f;">HSP_SEQ_ScaF2U8Q, HSP_SEQ_ScaF2I8Q</span>
         - **Vector**: <span style="color: #0a7f3f;">HSP_SEQ_VectF2U8, HSP_SEQ_VectF2I8, HSP_SEQ_VectF2U8Q, HSP_SEQ_VectF2I8Q, HSP_SEQ_VectU82F,
-                HSP_SEQ_VectI82F, HSP_SEQ_VectF2U16, HSP_SEQ_VectF2I16, HSP_SEQ_VectU162F, HSP_SEQ_VectI162F</span>
-  - Add Software Security Level file (*<span style="color: #0050b3;">SW_Security_Level.md</span>*)
+                      HSP_SEQ_VectI82F, HSP_SEQ_VectF2U16, HSP_SEQ_VectF2I16, HSP_SEQ_VectU162F, HSP_SEQ_VectI162F</span>
+
   - Add HSP_BRAM_AllocateHook weak function called by HSP_CORE_Init as an alternative solution for BRAM memory allocation
   - Add HSP_SEQ_RecordPLHook weak function called by HSP_CORE_Init as an alternative solution for Processing List recording
   - Enhance robustness of CNN functions
@@ -53,14 +105,7 @@ Here is the list of references to user documents:
 
 ## Contents
 **Firmware ROM v1.1.7**
-  Support by STM32U3C5, STM32U3B5 devices.
-
-   FW RAM version     Comments
-  ----------------   ----------
-    v1.7              First official release
-
-**Firmware ROM v1.1.10**
-  Support by STM32U396x, STM32U3A6 devices.
+  Support by STM32U3C5, STM32U3B5, **STM32U396x**, **STM32U3A6** devices.
 
    FW RAM version     Comments
   ----------------   ----------
@@ -71,13 +116,38 @@ Here is the list of references to user documents:
   - wrong parameter type and naming for:
     - **HSP_ACC_VectMulSin_f32**: 3rd parameter is named **"startBuff"** but should be *"p_start_index"* and is expected to be in **"int32_t \*"** format instead of **"float32_t \*"**
     - **HSP_ACC_VectMulCos_f32**: 3rd parameter is named **"startBuff"** but should be *"p_start_index"* and is expected to be in **"int32_t \*"** format instead of **"float32_t \*"**
-  - Processing function API discrepancy between U3-2M and U3 1.5M
+  - HSP Plugins not supported
+  - **The new Direct_lib and Proclist_lib APIs are not supported by the HSP FW RAM v1.7 (CROM v1.1.7), and are therefore not functional in this release.**
+
+
+## Supported Devices
+  - Support of STM32U3C5x/STM32U3B5xx devices.
+  - **Support of STM32U396x/STM32U3A6xx devices.**
+
+</div>
+
+<label for="collapse-section2" aria-hidden="true">__v1.0.1 / 8-June-2026__</label>
+<div>
+## Main Changes
+  - Add Software Security Level file (*<span style="color: #0050b3;">SW_Security_Level.md</span>*)
+
+
+## Contents
+**Firmware ROM v1.1.7**
+  Support by STM32U3C5, STM32U3B5 devices.
+
+   FW RAM version     Comments
+  ----------------   ----------
+    v1.7              First official release
+
+
+## Known Limitations
   - HSP Plugins not supported
 
 
 ## Supported Devices
   - Support of STM32U3C5x/STM32U3B5xx devices.
-  - Support of STM32U396x/STM32U3A6xx devices.
+
 
 </div>
 

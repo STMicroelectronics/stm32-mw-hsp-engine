@@ -121,16 +121,7 @@ extern "C" {
   For PLAY OUT: #define HSP_TRGIN_PLAY_OUT_x  HAL_HSP_TRGIN_PLAY<y>_OUT<z>
     ex: #define HSP_TRGIN_PLAY_OUT_0 HAL_HSP_TRGIN_PLAY1_OUT6
   */
-
-/* Defines for HSP TRGO --------------------------------------------------*/
-#define HSP_CORE_TRGO_0  (uint32_t)HAL_HSP_OUTPUT_TRIGGER_0
-#define HSP_CORE_TRGO_1  (uint32_t)HAL_HSP_OUTPUT_TRIGGER_1
-#define HSP_CORE_TRGO_2  (uint32_t)HAL_HSP_OUTPUT_TRIGGER_2
-#define HSP_CORE_TRGO_3  (uint32_t)HAL_HSP_OUTPUT_TRIGGER_3
-
-#define HSP_CORE_TRGO_SOURCE_STREAM  (uint32_t)HAL_HSP_OUTPUT_TRIGGER_STREAM
-#define HSP_CORE_TRGO_SOURCE_SPE     (uint32_t)HAL_HSP_OUTPUT_TRIGGER_CORE
-#define HSP_CORE_TRGO_SOURCE_TSC     (uint32_t)HAL_HSP_OUTPUT_TRIGGER_TIMESTAMPCAPTURE
+#define HSP_TRGIN_DMA_TC_0  HAL_HSP_TRGIN_DMA1_CH1_TC
 
 
 /* Defines for GPO signals ---------------------------------------------------*/

@@ -112,10 +112,10 @@ hsp_core_status_t HSP_SEQ_VectSub_f32(hsp_engine_context_t *hmw, float32_t *pSrc
                                       uint32_t nbSamples, uint32_t ioType);
 hsp_core_status_t HSP_SEQ_VectAbsmax_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *outVal,
                                          uint32_t *outIdx, uint32_t nbSamples, uint32_t ioType);
-hsp_core_status_t HSP_SEQ_VectMulCos_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *startBuff,
+hsp_core_status_t HSP_SEQ_VectMulCos_f32(hsp_engine_context_t *hmw, float32_t *pSrc, uint32_t *pIndex,
                                          float32_t *pDst,
                                          uint32_t nbSamples, int32_t step, uint32_t ioType);
-hsp_core_status_t HSP_SEQ_VectMulSin_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *startBuff,
+hsp_core_status_t HSP_SEQ_VectMulSin_f32(hsp_engine_context_t *hmw, float32_t *pSrc, uint32_t *pIndex,
                                          float32_t *pDst,
                                          uint32_t nbSamples, int32_t step, uint32_t ioType);
 hsp_core_status_t HSP_SEQ_VectMax_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *outVal,
@@ -254,6 +254,32 @@ hsp_core_status_t HSP_SEQ_VectZins_f32(hsp_engine_context_t *hmw, float32_t *pSr
                                        uint32_t sizeIn, uint32_t ioType);
 hsp_core_status_t HSP_SEQ_VectCmp_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pLim, uint32_t *pRes,
                                       uint32_t nbSamples, hsp_proclist_cmp_vect_cond_cmd_t cmpType, uint32_t ioType);
+#if defined(__HSP_DMA__)
+#if defined(HSP_CMD_VEC_FSQRT_F32)
+hsp_core_status_t HSP_SEQ_VectFastSqrt_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pDst,
+                                           uint32_t nbSamples, uint32_t ioType);
+#endif /* HSP_CMD_VEC_FSQRT_F32 */
+#if defined(HSP_CMD_VEC_FRSQRT_F32)
+hsp_core_status_t HSP_SEQ_VectFastRsqrt_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pDst,
+                                            uint32_t nbSamples, uint32_t ioType);
+#endif /* HSP_CMD_VEC_FRSQRT_F32 */
+#if defined(HSP_CMD_VEC_REC_F32)
+hsp_core_status_t HSP_SEQ_VectRec_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pDst,
+                                      uint32_t nbSamples, uint32_t ioType);
+#endif /* HSP_CMD_VEC_REC_F32 */
+#if defined(HSP_CMD_VEC_FRECP_F32)
+hsp_core_status_t HSP_SEQ_VectFastRecPos_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pDst,
+                                             uint32_t nbSamples, uint32_t ioType);
+#endif /* HSP_CMD_VEC_FRECP_F32 */
+#if defined(HSP_CMD_VEC_POW_F32)
+hsp_core_status_t HSP_SEQ_VectPower_f32(hsp_engine_context_t *hmw, float32_t *pBase, float32_t *pExponent,
+                                        float32_t *pDst, uint32_t nbSamples, uint32_t ioType);
+#endif /* HSP_CMD_VEC_POW_F32 */
+#if defined(HSP_CMD_VEC_FPOW_F32)
+hsp_core_status_t HSP_SEQ_VectFastPower_f32(hsp_engine_context_t *hmw, float32_t *pBase, float32_t *pExponent,
+                                            float32_t *pDst, uint32_t nbSamples, uint32_t ioType);
+#endif /* HSP_CMD_VEC_FPOW_F32 */
+#endif /* __HSP_DMA__ */
 /**
   * @}
   */

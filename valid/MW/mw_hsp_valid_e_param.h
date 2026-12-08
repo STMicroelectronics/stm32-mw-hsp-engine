@@ -27,6 +27,6 @@
 /* Exported constants --------------------------------------------------------*/
 /* Exported macro ------------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */
-uint32_t MW_HSP_E_Test_CheckParam(void);  /* Test HAL HSP APIs with wrong parameters where APIs return a MW Error */
+uint32_t MW_HSP_E_Test_CheckParam(void);  /* Test MW APIs parameter checks guarded by USE_HSP_CHECK_PARAM */
 
 #endif /* MW_HSP_VALID_E_PARAM_H */

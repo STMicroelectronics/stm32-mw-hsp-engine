@@ -2,7 +2,7 @@
   ******************************************************************************
   * @file    hsp_hw_if.c
   * @brief   This file implements the service provide by the HSP Hardware
-  *          Interface
+  *          Interface.
   ******************************************************************************
   * @attention
   *
@@ -62,6 +62,11 @@
    (uint32_t)((1UL << 1U) | (1UL << 6U)):                                                                  \
    (((evt_id) == 5U) || ((evt_id) == 10U) || ((evt_id) == 15U))?(uint32_t)((1UL << 2U) | (1UL << 7U)):0xFFFFU)
 
+#define HSP_EVENT_GET_FIRST_TRGIN_ID(evt_id)  (((evt_id) + 2U) % 5U)
+#define HSP_EVENT_GET_SECOND_TRGIN_ID(evt_id)  ((HSP_EVENT_GET_FIRST_TRGIN_ID((evt_id))) + 5U)
+
+#define HSP_EVENT_GET_FIRST_ADCIN_ID(evt_id)  ((((evt_id) - 1U) & 0x3U))
+#define HSP_EVENT_GET_SECOND_ADCIN_ID(evt_id)  ((HSP_EVENT_GET_FIRST_ADCIN_ID((evt_id))) + 4U)
 /**
   * @}
   */
@@ -83,6 +88,15 @@
    ((clock_id) == HSP_HW_IF_SMARTCLOCKING_SPE)?HAL_HSP_SMARTCLOCKING_SPE:    \
    ((clock_id) == HSP_HW_IF_SMARTCLOCKING_MMC)?HAL_HSP_SMARTCLOCKING_MMC:0U)
 #endif /* HAL_HSP_SMARTCLOCKING_HSPDMA */
+
+/**
+  * @brief Verify the PRC Event identifier.
+  * @param  event_id  Event identifier.
+  * @retval SET    event_id is valid.
+  * @retval RESET  event_id is invalid.
+  */
+#define IS_HSP_HW_IF_PRC_EVENT_ID(event_id)  \
+  (((event_id) >= HSP_HW_IF_PRC_EVENT_1) && ((event_id) <= HSP_HW_IF_PRC_EVENT_22))
 
 /**
   * @brief Get the MW HSP Engine ID from the handle.
@@ -121,10 +135,11 @@ hsp_hw_if_ctx_t *a_hsp_hw_if_ctx[HSP_ENGINE_INSTANCE_COUNT];
   * @{
   */
 /* Overridden HAL Callbacks --------------------------------------------------*/
-static void HSP_HW_IF_ErrorCallback(hal_hsp_handle_t *hhsp, uint32_t fw_error_code, uint32_t spe_error_inf);
-#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION == 1U)
+static void HSP_HW_IF_ErrorCallback(hal_hsp_handle_t *hhsp,
+                                    uint32_t fw_error_code, uint32_t spe_error_inf);
+#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT == 1U)
 static void HSP_HW_IF_PROCLIST_EventsCallback(hal_hsp_handle_t *hhsp, uint32_t events_mask);
-#endif  /* USE_HSP_MODULES_PROCLIST */
+#endif /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT */
 #if defined(USE_HSP_ENGINE_STREAM_BUFFER) && (USE_HSP_ENGINE_STREAM_BUFFER == 1U)
 static void HSP_HW_IF_STREAM_BufferEmptyCallback(hal_hsp_handle_t *hhsp, uint32_t buffers_mask);
 static void HSP_HW_IF_STREAM_BufferFullCallback(hal_hsp_handle_t *hhsp, uint32_t buffers_mask);
@@ -133,13 +148,15 @@ static void HSP_HW_IF_TCU_TaskStartedCallback(hal_hsp_handle_t *hhsp, uint32_t t
 static void HSP_HW_IF_TCU_TaskEndedCallback(hal_hsp_handle_t *hhsp, uint32_t tcu_ids);
 
 #if defined(USE_HSP_ENGINE_TIMESTAMPCAPTURE) && (USE_HSP_ENGINE_TIMESTAMPCAPTURE == 1U)
-static void HSP_HW_IF_TSC_TimestampReadyCallback(hal_hsp_handle_t *hhsp, uint32_t timestamp);
+static void HSP_HW_IF_TSC_DMA_XferCpltCallback(hal_dma_handle_t *hdma);
+static void HSP_HW_IF_TSC_DMA_ErrorCallback(hal_dma_handle_t *hdma);
 #endif /* USE_HSP_ENGINE_TIMESTAMPCAPTURE */
 
 static uint32_t HSP_HW_IF_Retrieve_TRGIN_HAL_Event_Source_Enum(uint32_t event_id, uint32_t trgin_id,
                                                                hal_hsp_event_source_t *enum_value);
+
 #if defined(USE_HSP_ENGINE_STREAM_BUFFER) && (USE_HSP_ENGINE_STREAM_BUFFER == 1U)
-static uint32_t HSP_HW_IF_Retrieve_STREAM_HAL_Event_Source_Enum(uint32_t event_id, hal_hsp_event_source_t *enum_value);
+static hal_hsp_stream_buffer_t HSP_HW_IF_RetrieveSTREAMBufferFromEventID(uint32_t pl_id);
 #endif /* USE_HSP_ENGINE_STREAM_BUFFER */
 
 /**
@@ -170,9 +187,9 @@ void HSP_HW_IF_Init(hsp_hw_if_ctx_t *p_if_ctx, void *hdriver, void *p_user_data,
   p_if_ctx->p_user_data = p_user_data;
 
   (void)HAL_HSP_RegisterErrorCallback(hhsp, HSP_HW_IF_ErrorCallback);
-#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION == 1U)
+#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT == 1U)
   (void)HAL_HSP_RegisterFWEVT_ProcessingEventCallback(hhsp, HSP_HW_IF_PROCLIST_EventsCallback);
-#endif /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION */
+#endif /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT */
 #if defined(USE_HSP_ENGINE_STREAM_BUFFER) && (USE_HSP_ENGINE_STREAM_BUFFER == 1U)
   for (uint32_t i = 0U; i < 4U; i++)
   {
@@ -188,10 +205,8 @@ void HSP_HW_IF_Init(hsp_hw_if_ctx_t *p_if_ctx, void *hdriver, void *p_user_data,
   (void)HAL_HSP_RegisterTCU_TaskEndedCallback(hhsp, HSP_HW_IF_TCU_TaskEndedCallback);
 
 #if defined(USE_HSP_ENGINE_TIMESTAMPCAPTURE) && (USE_HSP_ENGINE_TIMESTAMPCAPTURE == 1U)
-  p_if_ctx->tsc_buffer.data_counter = 0U;
-  p_if_ctx->tsc_buffer.p_data = NULL;
-
-  (void)HAL_HSP_RegisterTSC_TimestampReadyCallback(hhsp, HSP_HW_IF_TSC_TimestampReadyCallback);
+  p_if_ctx->p_tsc_complete_cb = NULL;
+  p_if_ctx->p_tsc_error_cb = NULL;
 #endif /* USE_HSP_ENGINE_TIMESTAMPCAPTURE */
 
   /* Link the hdriver to the MW Ctx */
@@ -199,7 +214,7 @@ void HSP_HW_IF_Init(hsp_hw_if_ctx_t *p_if_ctx, void *hdriver, void *p_user_data,
 }
 
 /**
-  * @brief  Deinit the interface
+  * @brief  Deinit the interface.
   * @param  p_if_ctx  Pointer to the interface context.
   */
 void HSP_HW_IF_DeInit(hsp_hw_if_ctx_t *p_if_ctx)
@@ -230,7 +245,7 @@ void HSP_HW_IF_DeInit(hsp_hw_if_ctx_t *p_if_ctx)
 }
 
 /**
-  * @brief  Get the Direct Command Hardware Information
+  * @brief  Get the Direct Command Hardware Information.
   * @param  p_if_ctx          Pointer to the interface context.
   * @param  p_dcmd_id         Pointer to the direct command ID register pointer.
   * @param  p_dcmd_data_ptr   Pointer to the direct command data register pointer.
@@ -241,7 +256,7 @@ void HSP_HW_IF_GetDCMDHWInfo(hsp_hw_if_ctx_t *p_if_ctx,
                              volatile uint32_t **p_dcmd_param_data)
 {
   hal_hsp_handle_t *hhsp;
-  hal_hsp_capabilities_t hsp_hwinfo;
+  hal_hsp_hw_info_t hsp_hwinfo;
 
   HSP_ASSERT_DBG_PARAM(p_if_ctx != NULL);
 
@@ -259,7 +274,7 @@ void HSP_HW_IF_GetDCMDHWInfo(hsp_hw_if_ctx_t *p_if_ctx,
 }
 
 /**
-  * @brief  Load a Firmware OpCode & data respectively in CRAM & DRAM
+  * @brief  Load a Firmware OpCode & data respectively in CRAM & DRAM.
   * @param  p_if_ctx   Pointer to the interface context.
   * @param  p_fw_cram  Pointer to CRAM Firmware structure
   * @param  p_fw_dram  Pointer to DRAM Firmware structure
@@ -526,7 +541,6 @@ uint32_t HSP_HW_IF_IsEnabledSmartClocking(const hsp_hw_if_ctx_t *p_if_ctx, uint3
   return (uint32_t)HAL_HSP_SMARTCLOCKING_IsEnabled(hhsp, clock_id);
 }
 
-
 /* API to manage OUTPUT ------------------------------------------------------*/
 /**
   * @brief Configure the source of a TRGO output.
@@ -597,7 +611,7 @@ hsp_if_status_t HSP_HW_IF_OUTPUT_Disable(hsp_hw_if_ctx_t *p_if_ctx)
 }
 
 /**
-  * @brief Return the enabling status of HSP Outputs
+  * @brief Return the enabling status of HSP Outputs.
   * @param  p_if_ctx  Pointer to the interface context.
   * @retval HSP_IF_ACTIVATION_DISABLED  HSP Outputs are disabled
   * @retval HSP_IF_ACTIVATION_ENABLED   HSP Outputs are enabled
@@ -619,7 +633,7 @@ hsp_if_activation_status_t  HSP_HW_IF_OUTPUT_IsEnabled(const hsp_hw_if_ctx_t *p_
 
 /* API to manage Processing List ---------------------------------------------*/
 /**
-  * @brief  Start the record of a Processing List
+  * @brief  Start the record of a Processing List.
   * @param  p_if_ctx  Pointer to the interface context.
   * @param  pl_id     Processing List ID
   * @retval HSP_IF_OK     Action complete successfully
@@ -648,7 +662,7 @@ hsp_if_status_t HSP_HW_IF_SEQ_StartRecord(hsp_hw_if_ctx_t *p_if_ctx, uint32_t pl
 }
 
 /**
-  * @brief  Stop the record of the Processing List
+  * @brief  Stop the record of the Processing List.
   * @param  p_if_ctx  Pointer to the interface context.
   * @retval HSP_IF_OK     Action complete successfully
   * @retval HSP_IF_ERROR  Action failed
@@ -670,7 +684,7 @@ hsp_if_status_t HSP_HW_IF_SEQ_StopRecord(hsp_hw_if_ctx_t *p_if_ctx)
 }
 
 /**
-  * @brief  Reset all Processing List
+  * @brief  Reset all Processing List.
   * @param  p_if_ctx  Pointer to the interface context.
   * @retval HSP_IF_OK success
   *         HSP_IF_ERROR failure
@@ -722,9 +736,9 @@ hsp_if_status_t HSP_HW_IF_SEQ_RunTask(void *hdriver, uint32_t task_id, uint32_t 
   return HSP_IF_OK;
 }
 
-#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION == 1)
+#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT == 1)
 /**
-  * @brief  Enable all Processing List ITs
+  * @brief  Enable all Processing List ITs.
   * @param  p_if_ctx  Pointer to the interface context.
   * @retval HSP_IF_OK success
   *         HSP_IF_ERROR failure
@@ -746,7 +760,7 @@ hsp_if_status_t HSP_HW_IF_SEQ_EnableProclistNotificationIT(const hsp_hw_if_ctx_t
 }
 
 /**
-  * @brief  Disable all Processing List ITs
+  * @brief  Disable all Processing List ITs.
   * @param  p_if_ctx  Pointer to the interface context.
   * @retval HSP_IF_OK success
   *         HSP_IF_ERROR failure
@@ -766,9 +780,10 @@ hsp_if_status_t HSP_HW_IF_SEQ_DisableProclistNotificationIT(const hsp_hw_if_ctx_
 
   return HSP_IF_OK;
 }
+#endif /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT */
 
 /**
-  * @brief  Poll for Processing List notifications
+  * @brief  Poll for Processing List notifications.
   * @param  p_if_ctx  Pointer to the interface context.
   * @retval HSP_IF_OK success
   * @retval HSP_IF_ERROR failure
@@ -792,14 +807,13 @@ hsp_if_status_t HSP_HW_IF_SEQ_PollForProclistNotification(const hsp_hw_if_ctx_t 
 
   return HSP_IF_OK;
 }
-#endif /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION */
 
 /* API to manage Trigger & Event configuration -------------------------------*/
 #if defined(USE_HSP_ENGINE_STREAM_BUFFER) && (USE_HSP_ENGINE_STREAM_BUFFER == 1U)
 /**
   * @brief Configure an event with a STREAM Buffer as source.
   * @param  hdriver           HSP Driver handle.
-  * @param  event_id          Event ID.
+  * @param  event_id          Event identifier in range [1..22].
   * @param  stream_buffer_id  STREAM Buffer Identifier.
   * @param  direction         STREAM Buffer Direction (0:RX, 1:TX)
   * @param  buffer_sync       Synchronization with the adjacent STREAM Buffer
@@ -817,9 +831,10 @@ hsp_if_status_t HSP_HW_IF_SEQ_EVENT_SetConfig_StreamBuffer(void *hdriver, uint32
 {
   hal_hsp_handle_t *hhsp;
   hal_hsp_stream_buffer_config_t stream_cfg;
-  hal_hsp_event_config_t evt_cfg;
+  hal_hsp_prc_task_config_t evt_cfg;
 
   HSP_ASSERT_DBG_PARAM(hdriver != NULL);
+  HSP_ASSERT_DBG_PARAM(IS_HSP_HW_IF_PRC_EVENT_ID(event_id));
 
   hhsp = (hal_hsp_handle_t *)(hdriver);
 
@@ -835,13 +850,14 @@ hsp_if_status_t HSP_HW_IF_SEQ_EVENT_SetConfig_StreamBuffer(void *hdriver, uint32
     stream_cfg.sync_state = HAL_HSP_STREAM_BUFFER_SYNC_ENABLE;
   }
 
-  if (HAL_HSP_STREAM_SetConfig(hhsp, (hal_hsp_stream_buffer_t)(stream_buffer_id), &stream_cfg) != HAL_OK)
+  if (HAL_HSP_STREAM_SetConfig(hhsp, HSP_HW_IF_RetrieveSTREAMBufferFromEventID(event_id), &stream_cfg) != HAL_OK)
   {
     return HSP_IF_ERROR;
   }
 
   /* Configure the Event */
-  if (HSP_HW_IF_Retrieve_STREAM_HAL_Event_Source_Enum(event_id, &evt_cfg.source) != 0U)
+  evt_cfg.source = HAL_HSP_EVENT_SOURCE_GET_ENUM_FOR_STREAM(event_id);
+  if (evt_cfg.source == HAL_HSP_EVENT_RESERVED)
   {
     return HSP_IF_ERROR;
   }
@@ -924,8 +940,8 @@ hsp_if_status_t HSP_HW_IF_SEQ_STREAM_Enable(hsp_hw_if_ctx_t *p_if_ctx)
   uint32_t err_its = 0U;
   for (uint32_t i = 0U; i < 4U; i++)
   {
-    hsp_hw_if_buffer_t *p_hw_if_stream_buffer = &(p_if_ctx->a_user_stream_buffer[i]);
-    if (p_hw_if_stream_buffer->data_counter > 0U)
+    hsp_hw_if_buffer_t *p_if_buffer = &(p_if_ctx->a_user_stream_buffer[i]);
+    if (p_if_buffer->data_counter > 0U)
     {
       evt_its |= (HAL_HSP_IT_EVT_STREAM0_READY << i);
       err_its |= (HAL_HSP_IT_ERR_STREAM0_OVR << i);
@@ -978,6 +994,32 @@ volatile uint32_t *HSP_HW_IF_SEQ_STREAM_GetBufferAddress(void *hdriver, uint32_t
 }
 
 /**
+  * @brief  Retrieve the STREAM Buffer address from Processing List identifier.
+  * @param  hdriver  Pointer to a driver.
+  * @param  pl_id  Processing List identifier.
+  * @return Buffer address.
+  */
+volatile uint32_t *HSP_HW_IF_SEQ_STREAM_GetBufferAddressFromPLID(void *hdriver, uint32_t pl_id)
+{
+  hal_hsp_stream_buffer_t stream_buffer_id;
+
+  HSP_ASSERT_DBG_PARAM(hdriver != NULL);
+  HSP_ASSERT_DBG_PARAM(IS_HSP_HW_IF_PRC_EVENT_ID(pl_id));
+
+  hal_hsp_handle_t *hhsp = (hal_hsp_handle_t *)(hdriver);
+
+  if (!IS_HSP_HW_IF_PRC_EVENT_ID(pl_id))
+  {
+    return NULL;
+  }
+
+  /* The processing list identifier must has the same value of PRC Event identifier attached to the STREAM Buffer */
+  stream_buffer_id = HSP_HW_IF_RetrieveSTREAMBufferFromEventID(pl_id);
+
+  return HAL_HSP_STREAM_GetBufferAddress(hhsp, stream_buffer_id);
+}
+
+/**
   * @brief  Start the write/read of data to/from a STREAM Buffer in IT mode.
   *         The Write or Read is depend of the Stream Buffer Direction.
   * @param  p_if_ctx           Pointer to the interface context.
@@ -993,12 +1035,13 @@ hsp_if_status_t HSP_HW_IF_SEQ_STREAM_Buffer_Start(hsp_hw_if_ctx_t *p_if_ctx, uin
   HSP_ASSERT_DBG_PARAM(p_buffer != NULL);
 
   /* Store the data buffer in the Interface Context */
-  hsp_hw_if_buffer_t *p_hw_if_stream_buffer = &(p_if_ctx->a_user_stream_buffer[stream_buffer_id]);
-  p_hw_if_stream_buffer->p_data = (uint32_t *)p_buffer;
-  p_hw_if_stream_buffer->data_counter = buffer_size;
+  hsp_hw_if_buffer_t *p_if_buffer = &(p_if_ctx->a_user_stream_buffer[stream_buffer_id]);
+  p_if_buffer->p_data = (uint32_t *)p_buffer;
+  p_if_buffer->data_counter = buffer_size;
 
   return HSP_IF_OK;
 }
+
 #endif /* USE_HSP_ENGINE_STREAM_BUFFER */
 
 /**
@@ -1018,9 +1061,10 @@ hsp_if_status_t HSP_HW_IF_SEQ_EVENT_SetConfig_Trigger(hsp_hw_if_ctx_t *p_if_ctx,
   hal_hsp_handle_t *hhsp;
   uint32_t trgin_instances;
   uint32_t evt_trgins_msk;
-  hal_hsp_event_config_t evt_cfg;
+  hal_hsp_prc_task_config_t evt_cfg;
 
   HSP_ASSERT_DBG_PARAM(p_if_ctx != NULL);
+  HSP_ASSERT_DBG_PARAM(IS_HSP_HW_IF_PRC_EVENT_ID(event_id));
 
   hhsp = (hal_hsp_handle_t *)(p_if_ctx->hdriver);
 
@@ -1097,7 +1141,7 @@ hsp_if_status_t HSP_HW_IF_SEQ_EVENT_SetConfig_Trigger(hsp_hw_if_ctx_t *p_if_ctx,
 hsp_if_status_t HSP_HW_IF_SEQ_EVENT_SetConfig_CSEG(void *hdriver, uint32_t event_id, uint32_t tcu_sync)
 {
   hal_hsp_handle_t *hhsp;
-  hal_hsp_event_config_t evt_cfg;
+  hal_hsp_prc_task_config_t evt_cfg;
 
   HSP_ASSERT_DBG_PARAM(hdriver != NULL);
 
@@ -1135,7 +1179,7 @@ hsp_if_status_t HSP_HW_IF_SEQ_EVENT_SetConfig_CSEG(void *hdriver, uint32_t event
 hsp_if_status_t HSP_HW_IF_SEQ_EVENT_SetConfig_SPE(void *hdriver, uint32_t event_id, uint32_t tcu_sync)
 {
   hal_hsp_handle_t *hhsp;
-  hal_hsp_event_config_t evt_cfg;
+  hal_hsp_prc_task_config_t evt_cfg;
 
   HSP_ASSERT_DBG_PARAM(hdriver != NULL);
 
@@ -1314,12 +1358,28 @@ uint32_t HSP_HW_IF_BRAM_GetConflictAccessCounter(void *hdriver)
 hsp_if_status_t HSP_HW_IF_BRAM_SetBandwidthArbitration(void *hdriver, uint32_t latency)
 {
   hal_hsp_handle_t *hhsp;
+  hal_hsp_bram_latency_t hal_latency;
 
   HSP_ASSERT_DBG_PARAM(hdriver != NULL);
 
   hhsp = (hal_hsp_handle_t *)(hdriver);
 
-  if (HAL_HSP_BRAM_SetBandwidthArbitration(hhsp, (hal_hsp_bram_arbitration_t) latency) != HAL_OK)
+  switch (latency)
+  {
+    case 0 :
+      hal_latency = HAL_HSP_BRAM_ARBITRATION_LATENCY_16_CYCLES;
+      break;
+    case 1 :
+      hal_latency = HAL_HSP_BRAM_ARBITRATION_LATENCY_8_CYCLES;
+      break;
+    case 2 :
+      hal_latency = HAL_HSP_BRAM_ARBITRATION_LATENCY_4_CYCLES;
+      break;
+    default:
+      return HSP_IF_ERROR;
+  }
+
+  if (HAL_HSP_BRAM_SetBandwidthArbitration(hhsp, hal_latency) != HAL_OK)
   {
     return HSP_IF_ERROR;
   }
@@ -1330,12 +1390,30 @@ hsp_if_status_t HSP_HW_IF_BRAM_SetBandwidthArbitration(void *hdriver, uint32_t l
 uint32_t HSP_HW_IF_BRAM_GetBandwidthArbitration(void *hdriver)
 {
   hal_hsp_handle_t *hhsp;
+  hal_hsp_bram_latency_t hal_value;
+  uint32_t mw_hsp_latency;
 
   HSP_ASSERT_DBG_PARAM(hdriver != NULL);
 
   hhsp = (hal_hsp_handle_t *)(hdriver);
 
-  return (uint32_t)HAL_HSP_BRAM_GetBandwidthArbitration(hhsp);
+  hal_value = HAL_HSP_BRAM_GetBandwidthArbitration(hhsp);
+  switch (hal_value)
+  {
+    case HAL_HSP_BRAM_ARBITRATION_LATENCY_16_CYCLES:
+      mw_hsp_latency = 0U;
+      break;
+    case HAL_HSP_BRAM_ARBITRATION_LATENCY_8_CYCLES:
+      mw_hsp_latency = 1U;
+      break;
+    case HAL_HSP_BRAM_ARBITRATION_LATENCY_4_CYCLES:
+      mw_hsp_latency = 2U;
+      break;
+    default:
+      return 0U;
+  }
+
+  return mw_hsp_latency;
 }
 
 /* API for secure Access -----------------------------------------------------*/
@@ -1483,13 +1561,14 @@ hsp_if_status_t HSP_HW_IF_TSC_SetConfig(const hsp_hw_if_ctx_t *p_if_ctx,
 
   hhsp = (hal_hsp_handle_t *)(p_if_ctx->hdriver);
 
-  tsc_cfg.prescaler = (hal_hsp_tsc_prescaler_t)prescaler;
   if (prescaler == 0U)
   {
+    tsc_cfg.prescaler = HAL_HSP_TSC_PRESCALER_BYPASSED;
     tsc_cfg.counter = HAL_HSP_TSC_FREE_COUNTER_DISABLE;
   }
   else
   {
+    tsc_cfg.prescaler = (hal_hsp_tsc_prescaler_t)prescaler;
     tsc_cfg.counter = HAL_HSP_TSC_FREE_COUNTER_ENABLE;
   }
 
@@ -1543,36 +1622,6 @@ hsp_if_status_t HSP_HW_IF_TSC_Start(hsp_hw_if_ctx_t *p_if_ctx, uint32_t mode)
 }
 
 /**
-  * @brief  Start the TimeStamp Capture in IT mode.
-  * @param  p_if_ctx       Pointer to the interface context.
-  * @param  mode           Mode of capture
-  * @param  p_fetch_buffer Pointer to the fetch buffer.
-  * @retval HSP_IF_OK     Action complete successfully
-  * @retval HSP_IF_ERROR  Action failed
-  */
-hsp_if_status_t HSP_HW_IF_TSC_Start_IT(hsp_hw_if_ctx_t *p_if_ctx, uint32_t mode, hsp_hw_if_buffer_t *p_fetch_buffer)
-{
-  hal_hsp_handle_t *hhsp;
-
-  HSP_ASSERT_DBG_PARAM((p_if_ctx != NULL));
-  HSP_ASSERT_DBG_PARAM(p_fetch_buffer != NULL);
-  HSP_ASSERT_DBG_PARAM(p_fetch_buffer->p_data != NULL);
-  HSP_ASSERT_DBG_PARAM(p_fetch_buffer->data_counter > 0U);
-
-  hhsp = (hal_hsp_handle_t *)(p_if_ctx->hdriver);
-
-  p_if_ctx->tsc_buffer.p_data = p_fetch_buffer->p_data;
-  p_if_ctx->tsc_buffer.data_counter = p_fetch_buffer->data_counter;
-
-  if (HAL_HSP_TSC_Enable_IT(hhsp, (HAL_HSP_TSC_Capture_ModeTypeDef)mode) != HAL_OK)
-  {
-    return HSP_IF_ERROR;
-  }
-
-  return HSP_IF_OK;
-}
-
-/**
   * @brief Stop the TimeStamp Capture.
   * @param  p_if_ctx  Pointer to the interface context.
   * @retval HSP_IF_OK     Action complete successfully
@@ -1598,6 +1647,23 @@ hsp_if_status_t HSP_HW_IF_TSC_Stop(const hsp_hw_if_ctx_t *p_if_ctx)
 
   return HSP_IF_OK;
 }
+
+/**
+  * @brief  Get the address of the TimeStamp Capture buffer.
+  * @param  p_if_ctx  Pointer to the interface context.
+  * @retval Pointer to the TimeStamp Capture buffer
+  */
+volatile const uint32_t *HSP_HW_IF_TSC_GetBufferAddress(const hsp_hw_if_ctx_t *p_if_ctx)
+{
+  hal_hsp_handle_t *hhsp;
+
+  HSP_ASSERT_DBG_PARAM(p_if_ctx != NULL);
+
+  hhsp = (hal_hsp_handle_t *)(p_if_ctx->hdriver);
+
+  return &(((HSP_TypeDef *)(hhsp->Instance))->CAPDR); /* HAL_HSP_TSC_GetBufferAddress(hhsp);*/
+}
+
 #endif /* USE_HSP_ENGINE_TIMESTAMPCAPTURE */
 
 /**
@@ -1760,22 +1826,28 @@ hsp_if_status_t HSP_HW_IF_CNN_End(void *hdriver)
   return HSP_IF_OK;
 }
 
-/* API for SNOOP -------------------------------------------------------------*/
-hsp_if_status_t HSP_HW_IF_SNOOP_SetSignal(hsp_hw_if_ctx_t *p_if_ctx,
-                                          const uint8_t *p_config_array, uint32_t config_array_size)
-{
-  return HSP_IF_ERROR;
-}
-
 /* API for BREAK -------------------------------------------------------------*/
 hsp_if_status_t HSP_HW_IF_BREAK_SetMultiOutput(hsp_hw_if_ctx_t *p_if_ctx,
                                                const uint32_t *p_config_array, uint32_t config_array_size)
 {
+  HSP_ASSERT_DBG_PARAM(p_if_ctx != NULL);
+  HSP_ASSERT_DBG_PARAM(p_config_array != NULL);
+  HSP_ASSERT_DBG_PARAM(config_array_size > 0U);
+
   return HSP_IF_ERROR;
 }
 
 hsp_if_status_t HSP_HW_IF_BREAK_SetDebugEvents(hsp_hw_if_ctx_t *p_if_ctx, uint32_t debug_events)
 {
+  HSP_ASSERT_DBG_PARAM(p_if_ctx != NULL);
+
+  return HSP_IF_ERROR;
+}
+
+hsp_if_status_t HSP_HW_IF_BREAK_ResumeDebugEvents(hsp_hw_if_ctx_t *p_if_ctx)
+{
+  HSP_ASSERT_DBG_PARAM(p_if_ctx != NULL);
+
   return HSP_IF_ERROR;
 }
 
@@ -1798,6 +1870,17 @@ hsp_if_status_t HSP_HW_IF_STI_SetPortAddress(hsp_hw_if_ctx_t *p_if_ctx, uint32_t
 }
 #endif /* USE_HSP_STI_AP_PORT */
 
+/* API for DMA ---------------------------------------------------------------*/
+hsp_if_status_t HSP_HW_IF_DMA_Start(void *hdma, uint32_t src_addr, uint32_t dest_addr, uint32_t data_size)
+{
+  HSP_ASSERT_DBG_PARAM(hdma != NULL);
+  UNUSED(src_addr);
+  UNUSED(dest_addr);
+  UNUSED(data_size);
+
+  return HSP_IF_ERROR;
+}
+
 /* API Register MW Callbacks ------------------------------------------------ */
 /**
   * @brief  Register a User HSP callback for any Error Event.
@@ -1805,7 +1888,7 @@ hsp_if_status_t HSP_HW_IF_STI_SetPortAddress(hsp_hw_if_ctx_t *p_if_ctx, uint32_t
   * @param  p_callback  Pointer to the callback function.
   * @retval HSP_IF_OK   Registering completed successfully.
   */
-hsp_if_status_t HSP_HW_IF_RegisterErrorCallback(hsp_hw_if_ctx_t *p_if_ctx, p_hsp_engine_two_params_cb_t p_callback)
+hsp_if_status_t HSP_HW_IF_RegisterErrorCallback(hsp_hw_if_ctx_t *p_if_ctx, p_hsp_engine_error_cb_t p_callback)
 {
   HSP_ASSERT_DBG_PARAM(p_if_ctx != NULL);
   HSP_ASSERT_DBG_PARAM(p_callback != NULL);
@@ -1904,7 +1987,7 @@ hsp_if_status_t HSP_HW_IF_RegisterTCU_TaskEndedCallback(hsp_hw_if_ctx_t *p_if_ct
   return HSP_IF_OK;
 }
 
-#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION == 1U)
+#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT == 1U)
 /**
   * @brief  Register a User HSP callback for Processing List Notification by interrupt.
   * @param  p_if_ctx    Pointer to the interface context
@@ -1921,22 +2004,65 @@ hsp_if_status_t HSP_HW_IF_RegisterProcessingEventCallback(hsp_hw_if_ctx_t *p_if_
 
   return HSP_IF_OK;
 }
-#endif /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION */
+#endif /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT */
 
 #if defined(USE_HSP_ENGINE_TIMESTAMPCAPTURE) && (USE_HSP_ENGINE_TIMESTAMPCAPTURE == 1U)
 /**
-  * @brief  Register a User HSP callback to inform the Timestamp buffer is full.
+  * @brief Check if a User HSP callback for Timestamp Capture Complete is registered.
+  * @param  p_if_ctx    Pointer to the interface context
+  * @retval HSP_IF_ERROR  No callback registered
+  * @retval HSP_IF_OK     Callback registered
+  */
+hsp_if_status_t HSP_HW_IF_TSC_IsCompleteCallback(hsp_hw_if_ctx_t *p_if_ctx)
+{
+  HSP_ASSERT_DBG_PARAM(p_if_ctx != NULL);
+
+  return (p_if_ctx->p_tsc_complete_cb == NULL) ? HSP_IF_ERROR : HSP_IF_OK;
+}
+
+/**
+  * @brief Check if a User HSP callback for Timestamp Capture Error is registered.
+  * @param  p_if_ctx    Pointer to the interface context
+  * @retval HSP_IF_ERROR  No callback registered
+  * @retval HSP_IF_OK     Callback registered
+  */
+hsp_if_status_t HSP_HW_IF_TSC_IsErrorCallback(hsp_hw_if_ctx_t *p_if_ctx)
+{
+  HSP_ASSERT_DBG_PARAM(p_if_ctx != NULL);
+
+  return (p_if_ctx->p_tsc_error_cb == NULL) ? HSP_IF_ERROR : HSP_IF_OK;
+}
+
+/**
+  * @brief  Register a User HSP callback to inform the Timestamp Capture is completed.
   * @param  p_if_ctx    Pointer to the interface context
   * @param  p_callback  Pointer to the callback function.
   * @retval HSP_IF_OK   Registering completed successfully.
   */
-hsp_if_status_t HSP_HW_IF_RegisterTSC_TimestampBufferFullCallback(hsp_hw_if_ctx_t *p_if_ctx,
-                                                                  p_hsp_engine_cb_t p_callback)
+hsp_if_status_t HSP_HW_IF_RegisterTSC_CompleteCallback(hsp_hw_if_ctx_t *p_if_ctx,
+                                                       p_hsp_engine_cb_t p_callback)
 {
   HSP_ASSERT_DBG_PARAM(p_if_ctx != NULL);
   HSP_ASSERT_DBG_PARAM(p_callback != NULL);
 
-  p_if_ctx->p_tsc_buffer_full_cb = p_callback;
+  p_if_ctx->p_tsc_complete_cb = p_callback;
+
+  return HSP_IF_OK;
+}
+
+/**
+  * @brief  Register a User HSP callback to inform an error on the Timestamp Capture service.
+  * @param  p_if_ctx    Pointer to the interface context
+  * @param  p_callback  Pointer to the callback function.
+  * @retval HSP_IF_OK   Registering completed successfully.
+  */
+hsp_if_status_t HSP_HW_IF_RegisterTSC_ErrorCallback(hsp_hw_if_ctx_t *p_if_ctx,
+                                                    p_hsp_engine_cb_t p_callback)
+{
+  HSP_ASSERT_DBG_PARAM(p_if_ctx != NULL);
+  HSP_ASSERT_DBG_PARAM(p_callback != NULL);
+
+  p_if_ctx->p_tsc_error_cb = p_callback;
 
   return HSP_IF_OK;
 }
@@ -1952,23 +2078,23 @@ hsp_if_status_t HSP_HW_IF_RegisterTSC_TimestampBufferFullCallback(hsp_hw_if_ctx_
   */
 /**
   * @brief  Error callback.
-  * @param  fw_error_code  FW Error Code value
-  * @param  spe_error_inf  SPE Error information value
-  * @param  hhsp Pointer to a @ref hal_hsp_handle_t.
+  * @param  hhsp          Pointer to a @ref hal_hsp_handle_t.
+  * @param  fw_error_code  FW Error Code value.
+  * @param  spe_error_inf  SPE Error information value.
   */
 static void HSP_HW_IF_ErrorCallback(hal_hsp_handle_t *hhsp, uint32_t fw_error_code, uint32_t spe_error_inf)
 {
   uint32_t mw_id = 0U;
   GET_MW_ID_FROM_HSP_HANDLE(hhsp, mw_id);
 
-  a_hsp_hw_if_ctx[mw_id]->p_error_cb(a_hsp_hw_if_ctx[mw_id], fw_error_code, spe_error_inf);
+  a_hsp_hw_if_ctx[mw_id]->p_error_cb(a_hsp_hw_if_ctx[mw_id], 0U, fw_error_code, spe_error_inf);
 }
 
-#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION == 1U)
+#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT == 1U)
 /**
-  * @brief  Proccesing List Events callback.
+  * @brief  Processing List Events callback.
   * @param  hhsp         Pointer to a @ref hal_hsp_handle_t.
-  * @param  events_mask  Mask of processing list events.
+  * @param  events_mask  Mask of Processing list events.
   */
 static void HSP_HW_IF_PROCLIST_EventsCallback(hal_hsp_handle_t *hhsp, uint32_t events_mask)
 {
@@ -1977,7 +2103,7 @@ static void HSP_HW_IF_PROCLIST_EventsCallback(hal_hsp_handle_t *hhsp, uint32_t e
 
   a_hsp_hw_if_ctx[mw_id]->p_proclist_event_cb(a_hsp_hw_if_ctx[mw_id], events_mask);
 }
-#endif /* USE_HSP_MODULES_PROCLIST */
+#endif /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT */
 
 #if defined(USE_HSP_ENGINE_STREAM_BUFFER) && (USE_HSP_ENGINE_STREAM_BUFFER == 1U)
 /**
@@ -1996,14 +2122,14 @@ static void HSP_HW_IF_STREAM_BufferEmptyCallback(hal_hsp_handle_t *hhsp, uint32_
     if ((buffers_mask & (1UL << id)) != 0U)
     {
       /* The STREAM Buffer <id> is empty */
-      hsp_hw_if_buffer_t *p_hw_if_stream_buffer = (hsp_hw_if_buffer_t *) & (a_hsp_hw_if_ctx[mw_id]->a_user_stream_buffer[id]);
-      HAL_HSP_STREAM_WriteBufferData(hhsp, (hal_hsp_stream_buffer_t) id, *(p_hw_if_stream_buffer->p_data));
+      hsp_hw_if_buffer_t *p_buffer = (hsp_hw_if_buffer_t *) & (a_hsp_hw_if_ctx[mw_id]->a_user_stream_buffer[id]);
+      HAL_HSP_STREAM_WriteBufferData(hhsp, (hal_hsp_stream_buffer_t) id, *(p_buffer->p_data));
 
-      p_hw_if_stream_buffer->p_data++;
-      p_hw_if_stream_buffer->data_counter--;
-      if (p_hw_if_stream_buffer->data_counter == 0U)
+      p_buffer->p_data++;
+      p_buffer->data_counter--;
+      if (p_buffer->data_counter == 0U)
       {
-        p_hw_if_stream_buffer->p_data = NULL;
+        p_buffer->p_data = NULL;
         buffer_cplt |= (1UL << id);
       }
       else
@@ -2036,14 +2162,14 @@ static void HSP_HW_IF_STREAM_BufferFullCallback(hal_hsp_handle_t *hhsp, uint32_t
     if ((buffers_mask & (1UL << id)) != 0U)
     {
       /* The STREAM Buffer <id> is full */
-      hsp_hw_if_buffer_t *p_hw_if_stream_buffer = (hsp_hw_if_buffer_t *) & (a_hsp_hw_if_ctx[mw_id]->a_user_stream_buffer[id]);
-      *(p_hw_if_stream_buffer->p_data) = HAL_HSP_STREAM_ReadBufferData(hhsp, (hal_hsp_stream_buffer_t) id);
+      hsp_hw_if_buffer_t *p_buffer = (hsp_hw_if_buffer_t *) & (a_hsp_hw_if_ctx[mw_id]->a_user_stream_buffer[id]);
+      *(p_buffer->p_data) = HAL_HSP_STREAM_ReadBufferData(hhsp, (hal_hsp_stream_buffer_t) id);
 
-      p_hw_if_stream_buffer->p_data++;
-      p_hw_if_stream_buffer->data_counter--;
-      if (p_hw_if_stream_buffer->data_counter == 0U)
+      p_buffer->p_data++;
+      p_buffer->data_counter--;
+      if (p_buffer->data_counter == 0U)
       {
-        p_hw_if_stream_buffer->p_data = NULL;
+        p_buffer->p_data = NULL;
         buffer_cplt |= (1UL << id);
       }
       else
@@ -2087,31 +2213,6 @@ static void HSP_HW_IF_TCU_TaskEndedCallback(hal_hsp_handle_t *hhsp, uint32_t tcu
   a_hsp_hw_if_ctx[mw_id]->p_tcu_task_ended_cb(a_hsp_hw_if_ctx[mw_id], tcu_ids);
 }
 
-#if defined(USE_HSP_ENGINE_TIMESTAMPCAPTURE) && (USE_HSP_ENGINE_TIMESTAMPCAPTURE == 1U)
-/**
-  * @brief  Timestamp ready callback.
-  * @param  hhsp       Pointer to a @ref hal_hsp_handle_t.
-  * @param  timestamp  Timestamp data.
-  */
-static void HSP_HW_IF_TSC_TimestampReadyCallback(hal_hsp_handle_t *hhsp, uint32_t timestamp)
-{
-  uint32_t mw_id = 0U;
-  GET_MW_ID_FROM_HSP_HANDLE(hhsp, mw_id);
-
-  hsp_hw_if_buffer_t *p_hw_if_tsc_buffer = (hsp_hw_if_buffer_t *) & (a_hsp_hw_if_ctx[mw_id]->tsc_buffer);
-  if (p_hw_if_tsc_buffer->data_counter != 0U)
-  {
-    *(p_hw_if_tsc_buffer->p_data) = timestamp;
-    p_hw_if_tsc_buffer->p_data++;
-    p_hw_if_tsc_buffer->data_counter--;
-  }
-  else
-  {
-    a_hsp_hw_if_ctx[mw_id]->p_tsc_buffer_full_cb(a_hsp_hw_if_ctx[mw_id]);
-  }
-}
-#endif /* USE_HSP_ENGINE_TIMESTAMPCAPTURE */
-
 /**
   * @brief  Retrieve the HAL enum value of Event TRGIN source related to event ID and TRGIN ID.
   * @param  event_id  Event ID.
@@ -2123,292 +2224,184 @@ static void HSP_HW_IF_TSC_TimestampReadyCallback(hal_hsp_handle_t *hhsp, uint32_
 static uint32_t HSP_HW_IF_Retrieve_TRGIN_HAL_Event_Source_Enum(uint32_t event_id, uint32_t trgin_id,
                                                                hal_hsp_event_source_t *enum_value)
 {
+  HSP_ASSERT_DBG_PARAM(enum_value != NULL);
+
   switch (event_id)
   {
     case 1U:
     {
       if (trgin_id == 3U) { *enum_value = HAL_HSP_EVENT_1_TRGIN3; }
       else if (trgin_id == 8U) { *enum_value = HAL_HSP_EVENT_1_TRGIN8; }
-      else return 1;
+      else return 1U;
       break;
     }
     case 2U:
     {
       if (trgin_id == 4U) { *enum_value = HAL_HSP_EVENT_2_TRGIN4; }
       else if (trgin_id == 9U) { *enum_value = HAL_HSP_EVENT_2_TRGIN9; }
-      else return 1;
+      else return 1U;
       break;
     }
     case 3U:
     {
       if (trgin_id == 0U) { *enum_value = HAL_HSP_EVENT_3_TRGIN0; }
       else if (trgin_id == 5U) { *enum_value = HAL_HSP_EVENT_3_TRGIN5; }
-      else return 1;
+      else return 1U;
       break;
     }
     case 4U:
     {
       if (trgin_id == 1U) { *enum_value = HAL_HSP_EVENT_4_TRGIN1; }
       else if (trgin_id == 6U) { *enum_value = HAL_HSP_EVENT_4_TRGIN6; }
-      else return 1;
+      else return 1U;
       break;
     }
     case 5U:
     {
       if (trgin_id == 2U) { *enum_value = HAL_HSP_EVENT_5_TRGIN2; }
       else if (trgin_id == 7U) { *enum_value = HAL_HSP_EVENT_5_TRGIN7; }
-      else return 1;
+      else return 1U;
       break;
     }
     case 6U:
     {
       if (trgin_id == 3U) { *enum_value = HAL_HSP_EVENT_6_TRGIN3; }
       else if (trgin_id == 8U) { *enum_value = HAL_HSP_EVENT_6_TRGIN8; }
-      else return 1;
+      else return 1U;
       break;
     }
     case 7U:
     {
       if (trgin_id == 4U) { *enum_value = HAL_HSP_EVENT_7_TRGIN4; }
       else if (trgin_id == 9U) { *enum_value = HAL_HSP_EVENT_7_TRGIN9; }
-      else return 1;
+      else return 1U;
       break;
     }
     case 8U:
     {
       if (trgin_id == 0U) { *enum_value = HAL_HSP_EVENT_8_TRGIN0; }
       else if (trgin_id == 5U) { *enum_value = HAL_HSP_EVENT_8_TRGIN5; }
-      else return 1;
+      else return 1U;
       break;
     }
     case 9U:
     {
       if (trgin_id == 1U) { *enum_value = HAL_HSP_EVENT_9_TRGIN1; }
       else if (trgin_id == 6U) { *enum_value = HAL_HSP_EVENT_9_TRGIN6; }
-      else return 1;
+      else return 1U;
       break;
     }
     case 10U:
     {
       if (trgin_id == 2U) { *enum_value = HAL_HSP_EVENT_10_TRGIN2; }
       else if (trgin_id == 7U) { *enum_value = HAL_HSP_EVENT_10_TRGIN7; }
-      else return 1;
+      else return 1U;
       break;
     }
     case 11U:
     {
       if (trgin_id == 3U) { *enum_value = HAL_HSP_EVENT_11_TRGIN3; }
       else if (trgin_id == 8U) { *enum_value = HAL_HSP_EVENT_11_TRGIN8; }
-      else return 1;
+      else return 1U;
       break;
     }
     case 12U:
     {
       if (trgin_id == 4U) { *enum_value = HAL_HSP_EVENT_12_TRGIN4; }
       else if (trgin_id == 9U) { *enum_value = HAL_HSP_EVENT_12_TRGIN9; }
-      else return 1;
+      else return 1U;
       break;
     }
     case 13U:
     {
       if (trgin_id == 0U) { *enum_value = HAL_HSP_EVENT_13_TRGIN0; }
       else if (trgin_id == 5U) { *enum_value = HAL_HSP_EVENT_13_TRGIN5; }
-      else return 1;
+      else return 1U;
       break;
     }
     case 14U:
     {
       if (trgin_id == 1U) { *enum_value = HAL_HSP_EVENT_14_TRGIN1; }
       else if (trgin_id == 6U) { *enum_value = HAL_HSP_EVENT_14_TRGIN6; }
-      else return 1;
+      else return 1U;
       break;
     }
     case 15U:
     {
       if (trgin_id == 2U) { *enum_value = HAL_HSP_EVENT_15_TRGIN2; }
       else if (trgin_id == 7U) { *enum_value = HAL_HSP_EVENT_15_TRGIN7; }
-      else return 1;
+      else return 1U;
       break;
     }
     case 16U:
     {
       if (trgin_id == 3U) { *enum_value = HAL_HSP_EVENT_16_TRGIN3; }
       else if (trgin_id == 8U) { *enum_value = HAL_HSP_EVENT_16_TRGIN8; }
-      else return 1;
+      else return 1U;
       break;
     }
     case 17U:
     {
       if (trgin_id == 4U) { *enum_value = HAL_HSP_EVENT_17_TRGIN4; }
       else if (trgin_id == 9U) { *enum_value = HAL_HSP_EVENT_17_TRGIN9; }
-      else return 1;
+      else return 1U;
       break;
     }
     case 18U:
     {
       if (trgin_id == 0U) { *enum_value = HAL_HSP_EVENT_18_TRGIN0; }
       else if (trgin_id == 5U) { *enum_value = HAL_HSP_EVENT_18_TRGIN5; }
-      else return 1;
+      else return 1U;
       break;
     }
     case 19U:
     {
       if (trgin_id == 1U) { *enum_value = HAL_HSP_EVENT_19_TRGIN1; }
       else if (trgin_id == 6U) { *enum_value = HAL_HSP_EVENT_19_TRGIN6; }
-      else return 1;
+      else return 1U;
       break;
     }
     case 20U:
     {
       if (trgin_id == 2U) { *enum_value = HAL_HSP_EVENT_20_TRGIN2; }
       else if (trgin_id == 7U) { *enum_value = HAL_HSP_EVENT_20_TRGIN7; }
-      else return 1;
+      else return 1U;
       break;
     }
     case 21U:
     {
       if (trgin_id == 3U) { *enum_value = HAL_HSP_EVENT_21_TRGIN3; }
       else if (trgin_id == 8U) { *enum_value = HAL_HSP_EVENT_21_TRGIN8; }
-      else return 1;
+      else return 1U;
       break;
     }
     case 22U:
     {
       if (trgin_id == 4U) { *enum_value = HAL_HSP_EVENT_22_TRGIN4; }
       else if (trgin_id == 9U) { *enum_value = HAL_HSP_EVENT_22_TRGIN9; }
-      else return 1;
+      else return 1U;
       break;
     }
+    default:
+      return 1U;
   }
 
-  return 0;
+  return 0U;
 }
 
 #if defined(USE_HSP_ENGINE_STREAM_BUFFER) && (USE_HSP_ENGINE_STREAM_BUFFER == 1U)
 /**
-  * @brief  Retrieve the HAL enum value of Event STREAM source related to event ID.
-  * @param  event_id  Event ID.
+  * @brief  Retrieve the HAL STREAM Buffer enum value from the HSP PRC Event identifier.
+  * @param  event_id  Event Identifier in range [1..22].
   * @param  enum_value Pointer to hal_hsp_event_source_t to be filled.
+  * @note  The Processing List identifier has the same value thant the HSP PRC Event identifier
+  *        if attached to a STREAM Buffer
   * @retval 0 Success.
   * @retval 1 Error.
   */
-static uint32_t HSP_HW_IF_Retrieve_STREAM_HAL_Event_Source_Enum(uint32_t event_id, hal_hsp_event_source_t *enum_value)
+static hal_hsp_stream_buffer_t HSP_HW_IF_RetrieveSTREAMBufferFromEventID(uint32_t evt_id)
 {
-  switch (event_id)
-  {
-    case 1U:
-    {
-      *enum_value = HAL_HSP_EVENT_1_STREAM0;
-      break;
-    }
-    case 2U:
-    {
-      *enum_value = HAL_HSP_EVENT_2_STREAM1;
-      break;
-    }
-    case 3U:
-    {
-      *enum_value = HAL_HSP_EVENT_3_STREAM2;
-      break;
-    }
-    case 4U:
-    {
-      *enum_value = HAL_HSP_EVENT_4_STREAM3;
-      break;
-    }
-    case 5U:
-    {
-      *enum_value = HAL_HSP_EVENT_5_STREAM0;
-      break;
-    }
-    case 6U:
-    {
-      *enum_value = HAL_HSP_EVENT_6_STREAM1;
-      break;
-    }
-    case 7U:
-    {
-      *enum_value = HAL_HSP_EVENT_7_STREAM2;
-      break;
-    }
-    case 8U:
-    {
-      *enum_value = HAL_HSP_EVENT_8_STREAM3;
-      break;
-    }
-    case 9U:
-    {
-      *enum_value = HAL_HSP_EVENT_9_STREAM0;
-      break;
-    }
-    case 10U:
-    {
-      *enum_value = HAL_HSP_EVENT_10_STREAM1;
-      break;
-    }
-    case 11U:
-    {
-      *enum_value = HAL_HSP_EVENT_11_STREAM2;
-      break;
-    }
-    case 12U:
-    {
-      *enum_value = HAL_HSP_EVENT_12_STREAM3;
-      break;
-    }
-    case 13U:
-    {
-      *enum_value = HAL_HSP_EVENT_13_STREAM0;
-      break;
-    }
-    case 14U:
-    {
-      *enum_value = HAL_HSP_EVENT_14_STREAM1;
-      break;
-    }
-    case 15U:
-    {
-      *enum_value = HAL_HSP_EVENT_15_STREAM2;
-      break;
-    }
-    case 16U:
-    {
-      *enum_value = HAL_HSP_EVENT_16_STREAM3;
-      break;
-    }
-    case 17U:
-    {
-      *enum_value = HAL_HSP_EVENT_17_STREAM0;
-      break;
-    }
-    case 18U:
-    {
-      *enum_value = HAL_HSP_EVENT_18_STREAM1;
-      break;
-    }
-    case 19U:
-    {
-      *enum_value = HAL_HSP_EVENT_19_STREAM2;
-      break;
-    }
-    case 20U:
-    {
-      *enum_value = HAL_HSP_EVENT_20_STREAM3;
-      break;
-    }
-    case 21U:
-    {
-      *enum_value = HAL_HSP_EVENT_21_STREAM0;
-      break;
-    }
-    case 22U:
-    {
-      *enum_value = HAL_HSP_EVENT_22_STREAM1;
-      break;
-    }
-  }
-
-  return 0;
+  return (hal_hsp_stream_buffer_t)((evt_id - 1U) % 4U);
 }
 #endif /* USE_HSP_ENGINE_STREAM_BUFFER */
 

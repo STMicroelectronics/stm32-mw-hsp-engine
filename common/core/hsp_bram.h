@@ -81,6 +81,7 @@ hsp_filter_state_identifier_t HSP_BRAM_MallocStateBuffer_IirDf1(hsp_engine_conte
                                                                 hsp_bram_allocation_t area);
 #if defined(__HSP_DMA__)
 hsp_filter_state_identifier_t HSP_BRAM_MallocStateBuffer_Iir4p4z(hsp_engine_context_t *hmw, hsp_bram_allocation_t area);
+hsp_filter_state_identifier_t HSP_BRAM_MallocStateBuffer_Iir5p5z(hsp_engine_context_t *hmw, hsp_bram_allocation_t area);
 #endif /* __HSP_DMA__ */
 hsp_filter_state_identifier_t HSP_BRAM_MallocStateBuffer_Iir3p3z(hsp_engine_context_t *hmw, hsp_bram_allocation_t area);
 hsp_filter_state_identifier_t HSP_BRAM_MallocStateBuffer_Iir2p2z(hsp_engine_context_t *hmw, hsp_bram_allocation_t area);

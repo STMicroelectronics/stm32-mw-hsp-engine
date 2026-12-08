@@ -2,7 +2,7 @@
   ******************************************************************************
   * @file    hsp_proclist_transform.c
   * @brief   This file implements the HSP TRANSFORM Processing functions used to
-  *          record a processing list
+  *          record a processing list.
   ******************************************************************************
   * @attention
   *
@@ -64,8 +64,8 @@
   * @{
   */
 /**
-  * @brief Add a function to the current processing list to perform an in-place FFT transform of a complex vector
-  * @param hmw          HSP middleware context
+  * @brief Add a function to the current processing list to perform an in-place FFT transform of a complex vector.
+  * @param hmw          HSP middleware context.
   * @param buff         Input and output Buffer address (must be in HSP memory)
   * @param log2Nbp      log2(number of FFT complex point)
   * @param ifftFlag     Inverse FFT flag
@@ -104,8 +104,8 @@ hsp_core_status_t HSP_SEQ_Fft_f32(hsp_engine_context_t *hmw, float32_t *buff, hs
 }
 
 /**
-  * @brief Add a function to the current processing list to perform an in-place FFT transform of real vector
-  * @param hmw          HSP middleware context
+  * @brief Add a function to the current processing list to perform an in-place FFT transform of real vector.
+  * @param hmw          HSP middleware context.
   * @param buff         Input and output Buffer address (must be in HSP memory)
   * @param log2Nbp      log2(number of FFT point)
   * @param ifftFlag     Inverse FFT flag: 0: not inverse, 1: inverse
@@ -145,8 +145,8 @@ hsp_core_status_t HSP_SEQ_Rfft_f32(hsp_engine_context_t *hmw, float32_t *buff, h
 }
 
 /**
-  * @brief Add a function to the current processing list to perform an in-place DCT transform of a real vector
-  * @param hmw          HSP middleware context
+  * @brief Add a function to the current processing list to perform an in-place DCT transform of a real vector.
+  * @param hmw          HSP middleware context.
   * @param buff         Input and output Buffer address (must be in HSP memory)
   * @param log2Nbp      log2(number of FFT point)
   * @param ioType       User iotype information
@@ -181,8 +181,8 @@ hsp_core_status_t HSP_SEQ_Dct_f32(hsp_engine_context_t *hmw, float32_t *buff, hs
 }
 
 /**
-  * @brief Add a function to the current processing list to perform an in-place inverse DCT transform of a real vector
-  * @param hmw        HSP middleware context
+  * @brief Add a function to the current processing list to perform an in-place inverse DCT transform of a real vector.
+  * @param hmw        HSP middleware context.
   * @param buff       Input and output Buffer address (must be in HSP memory)
   * @param log2Nbp    log2(number of FFT point)
   * @param ioType     User iotype information

@@ -1,6 +1,6 @@
 /**
   ******************************************************************************
-  * @file    hsp_utilities.h
+  * @file    hsp_services.h
   * @brief   Header file for hsp_utilities.c.
   ******************************************************************************
   * @attention
@@ -15,8 +15,8 @@
   ******************************************************************************
   */
 
-#ifndef HSP_UTILITIES_H
-#define HSP_UTILITIES_H
+#ifndef HSP_SERVICES_H
+#define HSP_SERVICES_H
 
 #ifdef __cplusplus
 extern "C" {
@@ -73,4 +73,4 @@ hsp_if_status_t HSP_UTILITIES_BuildParam(hsp_engine_context_t *hmw,
 }
 #endif /* __cplusplus */
 
-#endif /* HSP_UTILITIES_H */
+#endif /* HSP_SERVICES_H */

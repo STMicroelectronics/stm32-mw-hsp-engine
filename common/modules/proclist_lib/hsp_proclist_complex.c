@@ -2,7 +2,7 @@
   ******************************************************************************
   * @file    hsp_proclist_complex.c
   * @brief   This file implements the HSP COMPLEX Processing functions used to
-  *          record a processing list
+  *          record a processing list.
   ******************************************************************************
   * @attention
   *
@@ -48,7 +48,7 @@
   */
 /**
   * @brief Add a function to the current processing list to compute the conjugate of each vector element.
-  *        Each vector element is a complex number stored in interleaved format: (real, imag)
+  *        Each vector element is a complex number stored in interleaved format: (real, imag).
   * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pDst       Output Buffer address
@@ -62,7 +62,8 @@ hsp_core_status_t HSP_SEQ_CmplxConj_f32(hsp_engine_context_t *hmw, float32_t *pS
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -85,7 +86,7 @@ hsp_core_status_t HSP_SEQ_CmplxConj_f32(hsp_engine_context_t *hmw, float32_t *pS
 
 /**
   * @brief Add a function to the current processing list to compute the dot product of two complex vectors.
-  *        Each vector element is a complex number stored in interleaved format: (real, imag)
+  *        Each vector element is a complex number stored in interleaved format: (real, imag).
   * @param hmw         HSP middleware context.
   * @param pSrcA       Input A Buffer address
   * @param pSrcB       Input B Buffer address
@@ -100,7 +101,9 @@ hsp_core_status_t HSP_SEQ_CmplxDotProd_f32(hsp_engine_context_t *hmw, float32_t 
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrcA, &ouAddr1,
                                (uint32_t) pSrcB, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -121,8 +124,8 @@ hsp_core_status_t HSP_SEQ_CmplxDotProd_f32(hsp_engine_context_t *hmw, float32_t 
 
 /**
   * @brief Add a function to the current processing list to compute the magnitude of a complex vector.
-  *        Each input vector element is a complex number stored in interleaved format: (real, imag)
-  *        Each output vector element is a real number
+  *        Each input vector element is a complex number stored in interleaved format: (real, imag).
+  *        Each output vector element is a real number.
   * @param hmw         HSP middleware context.
   * @param pSrc        Input Buffer address
   * @param pDst        Output Buffer address
@@ -136,7 +139,8 @@ hsp_core_status_t HSP_SEQ_CmplxMag_f32(hsp_engine_context_t *hmw, float32_t *pSr
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -157,8 +161,8 @@ hsp_core_status_t HSP_SEQ_CmplxMag_f32(hsp_engine_context_t *hmw, float32_t *pSr
 
 /**
   * @brief Add a function to the current processing list to compute the fast magnitude of a complex vector.
-  *        Each input vector element is a complex number stored in interleaved format: (real, imag)
-  *        Each output vector element is a real number
+  *        Each input vector element is a complex number stored in interleaved format: (real, imag).
+  *        Each output vector element is a real number.
   * @param hmw         HSP middleware context.
   * @param pSrc        Input Buffer address
   * @param pDst        Output Buffer address
@@ -172,7 +176,8 @@ hsp_core_status_t HSP_SEQ_CmplxFastMag_f32(hsp_engine_context_t *hmw, float32_t 
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -194,8 +199,8 @@ hsp_core_status_t HSP_SEQ_CmplxFastMag_f32(hsp_engine_context_t *hmw, float32_t 
 
 /**
   * @brief Add a function to the current processing list to compute magnitude squared of a complex vector.
-  *        Each input vector element is a complex number stored in interleaved format: (real, imag)
-  *        Each output vector element is a real number
+  *        Each input vector element is a complex number stored in interleaved format: (real, imag).
+  *        Each output vector element is a real number.
   * @param hmw         HSP middleware context.
   * @param pSrc        Input Buffer address
   * @param pDst        Output Buffer address
@@ -209,7 +214,8 @@ hsp_core_status_t HSP_SEQ_CmplxMagSquared_f32(hsp_engine_context_t *hmw, float32
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -231,7 +237,7 @@ hsp_core_status_t HSP_SEQ_CmplxMagSquared_f32(hsp_engine_context_t *hmw, float32
 
 /**
   * @brief Add a function to the current processing list to compute the  multiplication of 2 complex vector element.
-  *        Each vector element is a complex number stored in interleaved format: (real, imag)
+  *        Each vector element is a complex number stored in interleaved format: (real, imag).
   * @param hmw         HSP middleware context.
   * @param pSrcA       Input A Buffer address
   * @param pSrcB       Input B Buffer address
@@ -246,7 +252,9 @@ hsp_core_status_t HSP_SEQ_CmplxMul_f32(hsp_engine_context_t *hmw, float32_t *pSr
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrcA, &ouAddr1,
                                (uint32_t) pSrcB, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -284,7 +292,9 @@ hsp_core_status_t HSP_SEQ_CmplxRMul_f32(hsp_engine_context_t *hmw, float32_t *pS
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrcA, &ouAddr1,
                                (uint32_t) pSrcB, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -309,7 +319,7 @@ hsp_core_status_t HSP_SEQ_CmplxRMul_f32(hsp_engine_context_t *hmw, float32_t *pS
   * @brief Add a function to the current processing list to compute the complex multiplication of
   *        one complex vector element and an exponential complex signal. This function takes advantage
   *        of the exponential function already implemented in the DROM.
-  *        Each vector element is a complex number stored in interleaved format: (real, imag)
+  *        Each vector element is a complex number stored in interleaved format: (real, imag).
   * @param hmw            HSP middleware context.
   * @param pSrc           Input Buffer address
   * @param pStart         Start buffer address (I/O: input is start index and output is nextIdx)
@@ -325,7 +335,9 @@ hsp_core_status_t HSP_SEQ_CmplxMulExp_f32(hsp_engine_context_t *hmw, float32_t *
   HSP_ASSERT_DBG_PARAM(nbSamples > 0U);
 
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
                                (uint32_t) pStart, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)

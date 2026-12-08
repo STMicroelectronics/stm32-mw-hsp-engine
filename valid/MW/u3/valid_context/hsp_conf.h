@@ -52,11 +52,17 @@ extern "C" {
 #define USE_HSP_MODULES_PROCLIST_TRANSFORM       1U
 #define USE_HSP_MODULES_PROCLIST_VECTOR          1U
 
-  /**
+/**
   * @brief Enable the use of STM32 HSP memcpy
   *        (0U to use the standard lib C memcpy, 1U to use STM32 HSP memcpy)
   */
 #define USE_HSP_MEMCPY                1U
+
+/**
+  * @brief Enable the use of HSP Engine Processing List feature
+  *        (0U disable, 1U Enable)
+  */
+#define USE_HSP_PROCLIST  1U
 
 /**
   * @brief Enable the Synchronous mode of Direct Command APIs
@@ -83,8 +89,9 @@ extern "C" {
 #define HSP_TIMEOUT_MS  2000U
 
 #define USE_HSP_ENGINE_STREAM_BUFFER  1U
-#define USE_HSP_ENGINE_TIMESTAMPCAPTURE  1U
-#define USE_HSP_ENGINE_PROCLIST_NOTIFICATION  1U
+#define USE_HSP_ENGINE_TIMESTAMPCAPTURE  0U
+#define USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT  1U
+#define USE_HSP_ENGINE_TCU_IT  1U
 
 /* BRAM --------------------------------------------------------------------- */
 /**
@@ -94,25 +101,30 @@ extern "C" {
 
 #define HSP_BRAM_AI_SIZE 128U  /*!< Size in word */
 
-/**
-  * @brief Enable the load of Plugin (0U to disable, 1U to enable)
-  *   If enabled the Application must allocate the array like this:
-  *     1- hsp_plugin_t *name_of_array;
-  *     2- hsp_plugin_t name_of_array[NB_HSP_PLUGIN];
-  *     3- hsp_plugin_t name_of_array[] = { {}, {}...};
-  *
-  *   And the alias HSP_PLUGIN_ARRAY_NAME must be updated like this:
-  *     #define HSP_PLUGIN_ARRAY_NAME  name_of_array
+/** @defgroup HSP_CONF_Exported_Macros HSP Configuration Macros
+  * @{
   */
-#define USE_HSP_PLUGIN  0U
-#if defined(USE_HSP_PLUGIN) && (USE_HSP_PLUGIN == 1)
-/* Replace the literal "a_hsp_plugins" by the one defined by the Application */
-#define HSP_PLUGIN_ARRAY_NAME  a_hsp_plugins
-#define HSP_PLUGIN_ARRAY_SIZE  COUNTOF(HSP_PLUGIN_ARRAY_NAME)
-#else
-#define HSP_PLUGIN_ARRAY_NAME
-#define HSP_PLUGIN_ARRAY_SIZE  0UL
-#endif /* USE_HSP_PLUGIN */
+/* HSP DATA SYNCHRONIZATION --------------------------------------------------*/
+/**
+  * @brief Macro to synchronize data (uses Data Synchronization Barrier) in BRAM
+  * This macro is customizable by the user application.
+  * 3 examples of implementation are given below:
+  *   1- default implementation using __DSB (Data Synchronization Barrier)
+  *   2- implementation to disable the synchronization using __NOP()
+  *       #define HSP_DATA_SYNCHRONIZATION()  __NOP()
+  *   3- implementation to add application-specific synchronization code.
+  *       #define HSP_DATA_SYNCHRONIZATION()    \
+  *         do {                                \
+  *           ... User synchronization code ... \
+  *           ...                               \
+  *         } while (0);                        \
+  */
+#define HSP_DATA_SYNCHRONIZATION()  __NOP()
+
+/**
+  * @}
+  */
+
 /**
   * @}
   */

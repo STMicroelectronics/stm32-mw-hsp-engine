@@ -23,6 +23,10 @@
 #include "hsp_bram.h"
 #include "hsp_bram_if.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif /* __cplusplus */
+
 /** @addtogroup HSP_ENGINE
   * @{
   */
@@ -121,7 +125,7 @@ static void align_factor_cmsisnn_fast_ch(float32_t in_scale, float32_t out_scale
         ou_c * 4                         : Size (word aligned) in bytes of bias buffer
         ou_c * 4 * 2                     : Size (word aligned) in bytes of quantification buffer
       In BRAM_B:
-        ou_c * (in_c + align4)           : Size (word aligned) in bytes of the coefficient buffer. Number of
+        ou_c * (in_c + nbPadK0)          : Size (word aligned) in bytes of the coefficient buffer. Number of
                                            input channel are aligned to a multiple of 4 for memory allocation
     @endverbatim
   */
@@ -143,7 +147,7 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise0_s8(hsp_engine_context_t *hmw,
   int32_mema_t *pQS;
   int32_mema_t *pBias;
   uint32_t jump_in = 0U;
-  uint32_t moreChanIn = (0x4U - (in_c & 0x3U)) & 0x3U;
+  uint32_t nbPadK0 = (0x4U - (in_c & 0x3U)) & 0x3U;
 
   if (stridey != 1U)
   {
@@ -171,7 +175,7 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise0_s8(hsp_engine_context_t *hmw,
     return HSP_CORE_ERROR;
   }
   /* Allocate and copy kernel data in MemB */
-  if ((pSrcB = (int8_memb_t *)alloc_in_memB(&(hmw->hbram), (ou_c * (in_c + moreChanIn)))) == NULL)
+  if ((pSrcB = (int8_memb_t *)alloc_in_memB(&(hmw->hbram), (ou_c * (in_c + nbPadK0)))) == NULL)
   {
     free_all_ai(&(hmw->hbram));
     HSP_HW_IF_CNN_End(hmw->hdriver);
@@ -218,20 +222,20 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise0_s8(hsp_engine_context_t *hmw,
   align_factor_cmsisnn_fast_ch(in_scale, out_scale, p_wt_scale, (uint16_t)ou_c, (int32_t *)pQS);
 
   /* Load all coeffs */
-  if (moreChanIn)
+  if (nbPadK0)
   {
     int8_memb_t *pDstCoeffTmp = pSrcB;
     int8_t *pInCoeffTmp = p_filter_data;
     int8_t zeroArray[3] = {0, 0, 0};
     for (uint32_t i = 0; i < ou_c; i++)
     {
-      /* For each coeff add moreChanIn 0 coefficient */
+      /* For each coeff add nbPadK0 0 coefficient */
       HSP_MEMCPY(pDstCoeffTmp, pInCoeffTmp, in_c);
       pDstCoeffTmp += in_c;
       pInCoeffTmp += in_c;
       /* Add extra 0 coefficients */
-      HSP_MEMCPY(pDstCoeffTmp, zeroArray, moreChanIn);
-      pDstCoeffTmp += moreChanIn;
+      HSP_MEMCPY(pDstCoeffTmp, zeroArray, nbPadK0);
+      pDstCoeffTmp += nbPadK0;
     }
   }
   else
@@ -252,9 +256,7 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise0_s8(hsp_engine_context_t *hmw,
   /* Clear sem before send CNN event */
   HSP_HW_IF_ReleaseSemaphore(hmw->hdriver);
 
-#ifdef STM32H7P5xx
-  __DSB();
-#endif  /* STM32H7P5xx */
+  HSP_DATA_SYNCHRONIZATION();
 
   /* Load only necessary lines (depending of stride) in circular buffer. */
   for (uint32_t i = 0; i < ou_h; i++)
@@ -263,14 +265,13 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise0_s8(hsp_engine_context_t *hmw,
     pInput8 +=  inLineSize + jump_in;
     pCurrSrc +=  inLineSize;
   }
+
   /* Start working: go */
   HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
 
   /*  Wait output line  */
   HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-  __DSB();
-#endif  /* STM32H7P5xx */
+  HSP_DATA_SYNCHRONIZATION();
 
   /*  Copy output from HSP to CPU buffer  */
   HSP_MEMCPY(pTmpOutput, pCurrDst, (ou_h * ou_w * ou_c));
@@ -316,12 +317,12 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise0_s8(hsp_engine_context_t *hmw,
     Buffer footprint:
       All memory allocation in BRAM_A or BRAM_B are aligned on 32 bits
       In BRAM_A:
-        in_c * in_w * 2        : Size (word aligned) in bytes of circular input buffer
-        ou_c * ou_w * 2        : Size (word aligned) in bytes of circular output buffer
-        ou_c * 4               : Size (word aligned) in bytes of bias buffer
-        ou_c * 4 * 2           : Size (word aligned) in bytes of quantification buffer
+        in_c * in_w * 2         : Size (word aligned) in bytes of circular input buffer
+        ou_c * ou_w * 2         : Size (word aligned) in bytes of circular output buffer
+        ou_c * 4                : Size (word aligned) in bytes of bias buffer
+        ou_c * 4 * 2            : Size (word aligned) in bytes of quantification buffer
       In BRAM_B:
-        ou_c * (in_c + align4) : Size (word aligned) in bytes of the coefficient buffer. Number of
+        ou_c * (in_c + nbPadK0) : Size (word aligned) in bytes of the coefficient buffer. Number of
                                  input channel are aligned to a multiple of 4 for memory allocation
     Constraints:
       1  : Minimal input width
@@ -350,7 +351,7 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise1_s8(hsp_engine_context_t *hmw,
   int32_mema_t *pBias;
   int32_mema_t *pQS;
   uint32_t jump_in = 0U;
-  uint32_t moreChanIn = (0x4U - (in_c & 0x3U)) & 0x3U;
+  uint32_t nbPadK0 = (0x4U - (in_c & 0x3U)) & 0x3U;
 
   if (stridey != 1U)
   {
@@ -379,7 +380,7 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise1_s8(hsp_engine_context_t *hmw,
     return HSP_CORE_ERROR;
   }
   /* Allocate and copy kernel data in MemB */
-  if ((pSrcB = (int8_memb_t *)alloc_in_memB(&(hmw->hbram), (ou_c * (in_c + moreChanIn)))) == NULL)
+  if ((pSrcB = (int8_memb_t *)alloc_in_memB(&(hmw->hbram), (ou_c * (in_c + nbPadK0)))) == NULL)
   {
     free_all_ai(&(hmw->hbram));
     HSP_HW_IF_CNN_End(hmw->hdriver);
@@ -434,20 +435,20 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise1_s8(hsp_engine_context_t *hmw,
   align_factor_cmsisnn_fast_ch(in_scale, out_scale, p_wt_scale, (uint16_t)ou_c, (int32_t *)pQS);
 
   /* Load all coeffs */
-  if (moreChanIn)
+  if (nbPadK0)
   {
     int8_memb_t *pDstCoeffTmp = pSrcB;
     int8_t *pInCoeffTmp = p_filter_data;
     int8_t zeroArray[3] = {0, 0, 0};
     for (uint32_t i = 0; i < ou_c; i++)
     {
-      /* For each coeff add moreChanIn 0 coefficient */
+      /* For each coeff add nbPadK0 0 coefficient */
       HSP_MEMCPY(pDstCoeffTmp, pInCoeffTmp, in_c);
       pDstCoeffTmp += in_c;
       pInCoeffTmp += in_c;
       /* Add extra 0 coefficients */
-      HSP_MEMCPY(pDstCoeffTmp, zeroArray, moreChanIn);
-      pDstCoeffTmp += moreChanIn;
+      HSP_MEMCPY(pDstCoeffTmp, zeroArray, nbPadK0);
+      pDstCoeffTmp += nbPadK0;
     }
   }
   else
@@ -467,9 +468,7 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise1_s8(hsp_engine_context_t *hmw,
   }
   /* Clear sem before send CNN event */
   HSP_HW_IF_ReleaseSemaphore(hmw->hdriver);
-#ifdef STM32H7P5xx
-  __DSB();
-#endif  /* STM32H7P5xx */
+  HSP_DATA_SYNCHRONIZATION();
 
   /* Load 2 lines in circular buffer with stride_h respect */
   HSP_MEMCPY(pCurrSrc, pInput8, inLineSize);
@@ -486,9 +485,7 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise1_s8(hsp_engine_context_t *hmw,
   {
     /* Wait output line */
     HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-    __DSB();
-#endif  /* STM32H7P5xx */
+    HSP_DATA_SYNCHRONIZATION();
     /* Send event through CDEG */
     HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
 
@@ -514,9 +511,7 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise1_s8(hsp_engine_context_t *hmw,
   }
   /* Wait output line */
   HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-  __DSB();
-#endif  /* STM32H7P5xx */
+  HSP_DATA_SYNCHRONIZATION();
   /* Copy output from HSP to CPU buffer */
   HSP_MEMCPY(pTmpOutput, pCurrDst, outLineSize);
 
@@ -568,7 +563,7 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise1_s8(hsp_engine_context_t *hmw,
         ou_c * 4                         : Size (word aligned) in bytes of bias buffer
         ou_c * 4 * 2                     : Size (word aligned) in bytes of quantification buffer
       In BRAM_B:
-        ou_c * (in_c + align4)           : Size (word aligned) in bytes of the coefficient buffer. Number of
+        ou_c * (in_c + nbPadK0)          : Size (word aligned) in bytes of the coefficient buffer. Number of
                                            input channel are aligned to a multiple of 4 for memory allocation
     Constraints:
       2 : Minimal number of nb_line_per_blocks (exception: for ou_h = 1, nb_line_per_blocks = 1)
@@ -601,8 +596,12 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise2_s8(hsp_engine_context_t *hmw,
 
   uint32_t nbinLine = 2U; /* For circular mode */
   uint32_t circiSize = (in_c * in_w) * nbinLine;
-  uint32_t moreChanIn = (0x4U - (in_c & 0x3U)) & 0x3U;
+  uint32_t nbPadK0 = (0x4U - (in_c & 0x3U)) & 0x3U;
 
+  if (nb_line_per_blocks > ou_h)
+  {
+    nb_line_per_blocks = ou_h;
+  }
   /* Allocate and copy input data in MemA */
   if ((pSrcA = (int8_mema_t *)alloc_in_memA(&(hmw->hbram), circiSize)) == NULL)
   {
@@ -625,7 +624,7 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise2_s8(hsp_engine_context_t *hmw,
     return HSP_CORE_ERROR;
   }
   /* Allocate and copy kernel data in MemB */
-  if ((pSrcB = (int8_memb_t *)alloc_in_memB(&(hmw->hbram), (ou_c * (in_c + moreChanIn)))) == NULL)
+  if ((pSrcB = (int8_memb_t *)alloc_in_memB(&(hmw->hbram), (ou_c * (in_c + nbPadK0)))) == NULL)
   {
     free_all_ai(&(hmw->hbram));
     HSP_HW_IF_CNN_End(hmw->hdriver);
@@ -668,18 +667,18 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise2_s8(hsp_engine_context_t *hmw,
   /* Load only first channel out coeffs */
   int8_t *pKe = p_filter_data;
 
-  if (moreChanIn)
+  if (nbPadK0)
   {
     int8_memb_t *pDstCoeffTmp = pSrcB;
     int8_t *pInCoeffTmp = p_filter_data;
     int8_t zeroArray[3] = {0, 0, 0};
-    /* Add moreChanIn 0 in first set of coefficient */
+    /* Add nbPadK0 0 in first set of coefficient */
     HSP_MEMCPY(pDstCoeffTmp, pInCoeffTmp, in_c);
     pDstCoeffTmp += in_c;
     pInCoeffTmp += in_c;
     /* Add extra 0 coefficients */
-    HSP_MEMCPY(pDstCoeffTmp, zeroArray, moreChanIn);
-    pDstCoeffTmp += moreChanIn;
+    HSP_MEMCPY(pDstCoeffTmp, zeroArray, nbPadK0);
+    pDstCoeffTmp += nbPadK0;
   }
   else
   {
@@ -714,33 +713,28 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise2_s8(hsp_engine_context_t *hmw,
   uint8_t *pDstEnd = (uint8_t *)(pDst + (nb_line_per_blocks * outLineSize8));
   uint8_t *pDstCur = (uint8_t *) pDst;
 
-#ifdef STM32H7P5xx
-  __DSB();
-#endif  /* STM32H7P5xx */
+  HSP_DATA_SYNCHRONIZATION();
   /* Send event through CDEG */
   HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
 
   /* Loop to load all kernels in BRAM */
-  if (moreChanIn)
+  if (nbPadK0)
   {
-    int8_memb_t *pDstCoeffTmp = pSrcB  + in_c +  moreChanIn;
+    int8_memb_t *pDstCoeffTmp = pSrcB  + in_c +  nbPadK0;
     int8_t *pInCoeffTmp = (int8_t *)pKerCur;
     int8_t zeroArray[3] = {0, 0, 0};
     for (uint32_t i = 1; i < ou_c; i++)
     {
-      /* For each coeff add moreChanIn 0 coefficient */
+      /* For each coeff add nbPadK0 0 coefficient */
       HSP_MEMCPY(pDstCoeffTmp, pInCoeffTmp, in_c);
       pDstCoeffTmp += in_c;
       pInCoeffTmp += in_c;
       /* Add extra 0 coefficients */
-      HSP_MEMCPY(pDstCoeffTmp, zeroArray, moreChanIn);
-      pDstCoeffTmp += moreChanIn;
-
+      HSP_MEMCPY(pDstCoeffTmp, zeroArray, nbPadK0);
+      pDstCoeffTmp += nbPadK0;
       /* Wait output channel done */
       HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-      __DSB();
-#endif  /* STM32H7P5xx */
+      HSP_DATA_SYNCHRONIZATION();
       /* Send event through CDEG */
       HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
     }
@@ -755,14 +749,13 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise2_s8(hsp_engine_context_t *hmw,
       pSrcbCur += in_c;
       /* Wait output channel done */
       HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-      __DSB();
-#endif  /* STM32H7P5xx */
+      HSP_DATA_SYNCHRONIZATION();
       /* Send event through CDEG */
       HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
     }
   }
 
+  /* Second step, loop on input lines */
   for (uint32_t lineIdx = 0; lineIdx < (ou_h - 1); lineIdx++)
   {
     /* Copy input line in circular buffer */
@@ -775,9 +768,7 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise2_s8(hsp_engine_context_t *hmw,
     }
     /* Wait output line */
     HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-    __DSB();
-#endif  /* STM32H7P5xx */
+    HSP_DATA_SYNCHRONIZATION();
     /* Send event through CDEG */
     HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
     HSP_MEMCPY((int8_t *)pOu, (int8_t *)pDstCur, outLineSize8);
@@ -790,9 +781,7 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise2_s8(hsp_engine_context_t *hmw,
   }
   /* Wait last output line */
   HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-  __DSB();
-#endif  /* STM32H7P5xx */
+  HSP_DATA_SYNCHRONIZATION();
   HSP_MEMCPY((int8_t *)pOu, (int8_t *)pDstCur, outLineSize8);
 
   HSP_HW_IF_CNN_End(hmw->hdriver);
@@ -841,12 +830,12 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise2_s8(hsp_engine_context_t *hmw,
     Buffer footprint:
       All memory allocation in BRAM_A or BRAM_B are aligned on 32 bits
       In BRAM_A:
-        in_c * in_w * nb_line_per_blocks : Size (word aligned) in bytes of circular input buffer
-        ou_c * 4                         : Size (word aligned) in bytes of bias buffer
-        ou_c * 4 * 2                     : Size (word aligned) in bytes of quantification buffer
+        in_c * in_w * nb_line_per_blocks  : Size (word aligned) in bytes of circular input buffer
+        ou_c * 4                          : Size (word aligned) in bytes of bias buffer
+        ou_c * 4 * 2                      : Size (word aligned) in bytes of quantification buffer
       In BRAM_B:
-        ou_c * ou_w * nb_line_per_blocks : Size (word aligned) in bytes of circular output buffer
-        ou_c * (in_c + align4)           : Size (word aligned) in bytes of the coefficient buffer. Number of
+        ou_c * ou_w * nb_line_per_blocks  : Size (word aligned) in bytes of circular output buffer
+        ou_c * (in_c + nbPadK0)           : Size (word aligned) in bytes of the coefficient buffer. Number of
                                            input channel are aligned to a multiple of 4 for memory allocation
     Constraints:
       2 : Minimal number of nb_line_per_blocks
@@ -876,8 +865,12 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise3_s8(hsp_engine_context_t *hmw,
   int8_memb_t *pSrcB;
   int32_mema_t *pBias;
   int32_mema_t *pQS;
-  uint32_t moreChanIn = (0x4U - (in_c & 0x3U)) & 0x3U;
+  uint32_t nbPadK0 = (0x4U - (in_c & 0x3U)) & 0x3U;
 
+  if (nb_line_per_blocks > ou_h)
+  {
+    nb_line_per_blocks = ou_h;
+  }
   uint32_t circiSize = nb_line_per_blocks * (in_c * in_w); /* For circular mode */
   /* Allocate and copy input data in MemA */
   if ((pSrcA = (int8_mema_t *)alloc_in_memA(&(hmw->hbram), circiSize)) == NULL)
@@ -894,7 +887,7 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise3_s8(hsp_engine_context_t *hmw,
     return HSP_CORE_ERROR;
   }
   /* Allocate and copy kernel data in MemB : Only 2 kernels in ping pong */
-  if ((pSrcB = (int8_memb_t *)alloc_in_memB(&(hmw->hbram), ((in_c + moreChanIn) * 2))) == NULL)
+  if ((pSrcB = (int8_memb_t *)alloc_in_memB(&(hmw->hbram), ((in_c + nbPadK0) * 2))) == NULL)
   {
     free_all_ai(&(hmw->hbram));
     HSP_HW_IF_CNN_End(hmw->hdriver);
@@ -942,18 +935,18 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise3_s8(hsp_engine_context_t *hmw,
   int8_t *pKe = p_filter_data;
 
   int8_t zeroArray[3] = {0, 0, 0};
-  if (moreChanIn)
+  if (nbPadK0)
   {
     int8_memb_t *pDstCoeffTmp = pSrcB;
     int8_t *pInCoeffTmp = p_filter_data;
     int8_t zeroArray[3] = {0, 0, 0};
-    /* Add moreChanIn 0 in first set of coefficient */
+    /* Add nbPadK0 0 in first set of coefficient */
     HSP_MEMCPY(pDstCoeffTmp, pInCoeffTmp, in_c);
     pDstCoeffTmp += in_c;
     pInCoeffTmp += in_c;
     /* Add extra 0 coefficients */
-    HSP_MEMCPY(pDstCoeffTmp, zeroArray, moreChanIn);
-    pDstCoeffTmp += moreChanIn;
+    HSP_MEMCPY(pDstCoeffTmp, zeroArray, nbPadK0);
+    pDstCoeffTmp += nbPadK0;
   }
   else
   {
@@ -978,18 +971,16 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise3_s8(hsp_engine_context_t *hmw,
   /* Clear sem before send CNN event */
   HSP_HW_IF_ReleaseSemaphore(hmw->hdriver);
 
-  uint32_t outLineSize8 = ou_c * ou_w; /* 1 output line */
+  HSP_DATA_SYNCHRONIZATION();
 
-#ifdef STM32H7P5xx
-  __DSB();
-#endif  /* STM32H7P5xx */
+  uint32_t outLineSize8 = ou_c * ou_w; /* 1 output line */
   uint8_t *pSrcEnd = (uint8_t *)pSrcA + circiSize;
   uint8_t *pSrcCur = (uint8_t *)pSrcA + inLineSize8;
   uint8_t *pDstCur = (uint8_t *)pDst;
   uint8_t *pDstEnd = (uint8_t *)(pDst + (nb_line_per_blocks * ou_c * ou_w));
   uint8_t *pKerCur = (uint8_t *)pKe + in_c;
-  uint8_t *pSrcbCur = (uint8_t *)pSrcB + (in_c + moreChanIn);
-  uint8_t *pSrcbEnd = (uint8_t *)pSrcB + ((in_c + moreChanIn) * 2);
+  uint8_t *pSrcbCur = (uint8_t *)pSrcB + (in_c + nbPadK0);
+  uint8_t *pSrcbEnd = (uint8_t *)pSrcB + ((in_c + nbPadK0) * 2);
   uint32_t nbLinesBlck = 0; /* Init with one block for more simple comparison at end of while */
   uint32_t nbLineLoop = nb_line_per_blocks;
 
@@ -1001,15 +992,15 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise3_s8(hsp_engine_context_t *hmw,
   {
     if (nbLinesBlck)
     {
-      if (moreChanIn)
+      if (nbPadK0)
       {
         /* Load all coeffs needed for first channel out */
         HSP_MEMCPY((int8_t *)pSrcbCur, (int8_t *)pKe, in_c);
         pKerCur = (uint8_t *)pKe + in_c;
         pSrcbCur += in_c;
         /* Add extra 0 coefficients */
-        HSP_MEMCPY((int8_t *)pSrcbCur, (int8_t *)zeroArray, moreChanIn);
-        pSrcbCur += moreChanIn;
+        HSP_MEMCPY((int8_t *)pSrcbCur, (int8_t *)zeroArray, nbPadK0);
+        pSrcbCur += nbPadK0;
       }
       else
       {
@@ -1055,24 +1046,22 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise3_s8(hsp_engine_context_t *hmw,
       }
       /* Wait output line */
       HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-      __DSB();
-#endif  /* STM32H7P5xx */
+      HSP_DATA_SYNCHRONIZATION();
       /* Send event through CDEG */
       HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
     }
     /* Whole input block is now in BRAM loop on all channels: Loop on each ping pong kernel */
     for (uint32_t out_num = 1; out_num < ou_c; out_num++)
     {
-      if (moreChanIn)
+      if (nbPadK0)
       {
         /* Load all coeffs needed for first channel out */
         HSP_MEMCPY((int8_t *)pSrcbCur, (int8_t *)pKerCur, in_c);
         pKerCur += in_c;
         pSrcbCur += in_c;
         /* Add extra 0 coefficients */
-        HSP_MEMCPY((int8_t *)pSrcbCur, (int8_t *)zeroArray, moreChanIn);
-        pSrcbCur += moreChanIn;
+        HSP_MEMCPY((int8_t *)pSrcbCur, (int8_t *)zeroArray, nbPadK0);
+        pSrcbCur += nbPadK0;
       }
       else
       {
@@ -1087,9 +1076,7 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise3_s8(hsp_engine_context_t *hmw,
       }
       /* Wait output channel done */
       HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-      __DSB();
-#endif  /* STM32H7P5xx */
+      HSP_DATA_SYNCHRONIZATION();
       /* Send event through CDEG */
       HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
     }
@@ -1099,9 +1086,7 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise3_s8(hsp_engine_context_t *hmw,
     {
       /* Wait output line */
       HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-      __DSB();
-#endif  /* STM32H7P5xx */
+      HSP_DATA_SYNCHRONIZATION();
       /* Send event through CDEG */
       HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
       HSP_MEMCPY((int8_t *)pOu, (int8_t *)pDstCur, outLineSize8);
@@ -1114,9 +1099,7 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise3_s8(hsp_engine_context_t *hmw,
     }
     /* Wait output line */
     HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-    __DSB();
-#endif  /* STM32H7P5xx */
+    HSP_DATA_SYNCHRONIZATION();
     HSP_MEMCPY((int8_t *)pOu, (int8_t *)pDstCur, outLineSize8);
     pOu += outLineSize8;
     pDstCur += outLineSize8;
@@ -1176,7 +1159,8 @@ hsp_core_status_t HSP_ACC_CnnConvPointwise3_s8(hsp_engine_context_t *hmw,
         ou_c * 3 * 4                                                   : Quantification and bias size (word aligned)
                                                                          in bytes
         In BRAM_B:
-        (ou_c * k_h * ((k_w * in_c) + nbPadK0))                        : Filter coefficients size (word aligned) in bytes
+        (ou_c * k_h * ((k_w * in_c) + nbPadK0))                        : Filter coefficients size (word aligned)
+                                                                         in bytes
     Constraints:
       Support all filter sizes except WHC: 1x1x1, 1x2x1, 2x1x1, 1x3x1, 3x1x1, 1x4x1
     @endverbatim
@@ -1316,16 +1300,12 @@ hsp_core_status_t HSP_ACC_CnnConv2d0_s8(hsp_engine_context_t *hmw,
   }
   /* Clear sem before send event */
   HSP_HW_IF_ReleaseSemaphore(hmw->hdriver);
-#ifdef STM32H7P5xx
-  __DSB();
-#endif  /* STM32H7P5xx */
+  HSP_DATA_SYNCHRONIZATION();
   /* Send event through CDEG */
   HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
   /* Wait direct command done */
   HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-  __DSB();
-#endif  /* STM32H7P5xx */
+  HSP_DATA_SYNCHRONIZATION();
 
   /* Copy result in external memory */
   HSP_MEMCPY(p_output_data, pDst, (ou_c * ou_h * ou_w));
@@ -1380,7 +1360,7 @@ hsp_core_status_t HSP_ACC_CnnConv2d0_s8(hsp_engine_context_t *hmw,
         (nb_line_per_blocks_m2 + 2) * ou_w * ou_c            : Output lines size (word aligned) in bytes
         ou_c * 3 * 4                                         : Quantification and bias size (word aligned) in bytes
       In BRAM_B:
-        (ou_c * k_h * ((k_w * in_c) + 3))                    : Filter coefficients size (word aligned) in bytes
+        (ou_c * k_h * ((k_w * in_c) + nbPadK0))              : Filter coefficients size (word aligned) in bytes
     Constraints:
       Support all sizes except WHC: 1x1x1, 1x2x1, 2x1x1, 1x3x1, 3x1x1, 1x4x1
       No restriction on number of output line
@@ -1443,6 +1423,7 @@ hsp_core_status_t HSP_ACC_CnnConv2d1_s8(hsp_engine_context_t *hmw,
     HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
+
   /* Put bias in MEMA */
   if ((pBQ = (uint32_mema_t *)alloc_in_memA(&(hmw->hbram), (3 * ou_c) * sizeof(uint32_t))) == NULL)
   {
@@ -1604,11 +1585,11 @@ hsp_core_status_t HSP_ACC_CnnConv2d1_s8(hsp_engine_context_t *hmw,
     }
     /* Wait output line */
     HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-    __DSB();
-#endif  /* STM32H7P5xx */
+    HSP_DATA_SYNCHRONIZATION();
     /* Send event through CDEG */
     HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
+
+    /* Copy output while HSP is working */
     HSP_MEMCPY((int8_t *)p_output_data, (int8_t *)pDstCur, outLineSize8);
     p_output_data += outLineSize8;
     pDstCur += outLineSize8;
@@ -1619,9 +1600,8 @@ hsp_core_status_t HSP_ACC_CnnConv2d1_s8(hsp_engine_context_t *hmw,
   }
   /* Wait last output line */
   HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-  __DSB();
-#endif  /* STM32H7P5xx */
+  HSP_DATA_SYNCHRONIZATION();
+  /* Copy output from HSP to CPU buffer */
   HSP_MEMCPY((int8_t *)p_output_data, (int8_t *)pDstCur, outLineSize8);
 
   HSP_HW_IF_CNN_End(hmw->hdriver);
@@ -1676,7 +1656,7 @@ hsp_core_status_t HSP_ACC_CnnConv2d1_s8(hsp_engine_context_t *hmw,
         (nb_line_per_blocks_m2 + 2) * ou_w * ou_c              : Output lines size (word aligned) in bytes
         ou_c * 3 * 4                                           : Quantification and bias size (word aligned) in bytes
       In BRAM_B:
-        (ou_c * k_h * ((k_w * in_c) + 3))                      : Filter coefficients size (word aligned) in bytes
+        (ou_c * k_h * ((k_w * in_c) + nbPadK0))                : Filter coefficients size (word aligned) in bytes
     Constraints:
       Support all sizes except WHC: 1x1x1, 1x2x1, 2x1x1, 1x3x1, 3x1x1, 1x4x1, 3x3x1, 3x3x3
       Restriction on output line: one line not supported for CROM 1.1.7
@@ -1737,6 +1717,7 @@ hsp_core_status_t HSP_ACC_CnnConv2d2_s8(hsp_engine_context_t *hmw,
     HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
+
   /* Put bias in MEMA */
   if ((pBQ  = (uint32_mema_t *)alloc_in_memA(&(hmw->hbram), (3U * ou_c) * sizeof(uint32_t))) == NULL)
   {
@@ -1857,9 +1838,8 @@ hsp_core_status_t HSP_ACC_CnnConv2d2_s8(hsp_engine_context_t *hmw,
   uint8_t *pSrcCur = pSrcA + (inLineSize8 * k_h);
   uint8_t *pDstEnd = (uint8_t *)(pDst + (nbLinePerBlocks * outLineSize8));
   uint8_t *pDstCur = (uint8_t *) pDst;
-#ifdef STM32H7P5xx
-  __DSB();
-#endif /* STM32H7P5xx */
+
+  HSP_DATA_SYNCHRONIZATION();
 
   /* Send event through CDEG */
   HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
@@ -1889,9 +1869,7 @@ hsp_core_status_t HSP_ACC_CnnConv2d2_s8(hsp_engine_context_t *hmw,
     }
     /* Wait output channel done */
     HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-    __DSB();
-#endif /* STM32H7P5xx */
+    HSP_DATA_SYNCHRONIZATION();
 
     /* Send event through CDEG */
     HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
@@ -1937,9 +1915,7 @@ hsp_core_status_t HSP_ACC_CnnConv2d2_s8(hsp_engine_context_t *hmw,
     }
     /* Wait output line */
     HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-    __DSB();
-#endif /* STM32H7P5xx */
+    HSP_DATA_SYNCHRONIZATION();
 
     /* Send event through CDEG */
     HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
@@ -1954,9 +1930,7 @@ hsp_core_status_t HSP_ACC_CnnConv2d2_s8(hsp_engine_context_t *hmw,
   }
   /* Wait last output line */
   HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-  __DSB();
-#endif  /* STM32H7P5xx */
+  HSP_DATA_SYNCHRONIZATION();
   HSP_MEMCPY((int8_t *)p_output_data, (int8_t *)pDstCur, outLineSize8);
 
   HSP_HW_IF_CNN_End(hmw->hdriver);
@@ -2013,7 +1987,7 @@ hsp_core_status_t HSP_ACC_CnnConv2d2_s8(hsp_engine_context_t *hmw,
         ou_c * 3 * 4                                                             : Quantification and bias size
                                                                                    (word aligned) in bytes
       In BRAM_B:
-        (2 * k_h * (((k_w * in_c) + 3)))                                         : Filter coefficients size
+        (2 * k_h * (((k_w * in_c) + nbPadK0)))                                   : Filter coefficients size
                                                                                    (word aligned) in bytes
         nb_line_per_blocks * ou_w * ou_c                                         : Output linessize (word aligned)
                                                                                    in bytes
@@ -2046,6 +2020,10 @@ hsp_core_status_t HSP_ACC_CnnConv2d3_s8(hsp_engine_context_t *hmw,
   uint32_t inp_w = in_w + (padx_l + padx_r);
   uint32_t inp_h = in_h + (pady_t + pady_b);
   uint32_t nbLineInPerBlocks = (nb_line_per_blocks * stridey) + k_h - stridey; /* For circular mode */
+  if (nbLineInPerBlocks > inp_h)
+  {
+    nbLineInPerBlocks = inp_h;
+  }
   if (nb_line_per_blocks > ou_h)
   {
     nb_line_per_blocks = ou_h;
@@ -2077,6 +2055,7 @@ hsp_core_status_t HSP_ACC_CnnConv2d3_s8(hsp_engine_context_t *hmw,
     HSP_HW_IF_CNN_End(hmw->hdriver);
     return HSP_CORE_ERROR;
   }
+
   /* Put bias in MEMA */
   if ((pBQ  = (uint32_mema_t *)alloc_in_memA(&(hmw->hbram), (3U * ou_c) * sizeof(uint32_t))) == NULL)
   {
@@ -2188,9 +2167,7 @@ hsp_core_status_t HSP_ACC_CnnConv2d3_s8(hsp_engine_context_t *hmw,
   /* Clear sem */
   HSP_HW_IF_ReleaseSemaphore(hmw->hdriver);
 
-#ifdef STM32H7P5xx
-  __DSB();
-#endif  /* STM32H7P5xx */
+  HSP_DATA_SYNCHRONIZATION();
 
   uint8_t *pSrcEnd = pSrcA + (circiSize);
   uint8_t *pSrcCur = pSrcA + (inLineSize8 * k_h);
@@ -2270,6 +2247,7 @@ hsp_core_status_t HSP_ACC_CnnConv2d3_s8(hsp_engine_context_t *hmw,
         }
       }
     }
+
     /* Send event through CDEG */
     HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
     nbLinesBlck += nbLineLoop;
@@ -2321,9 +2299,7 @@ hsp_core_status_t HSP_ACC_CnnConv2d3_s8(hsp_engine_context_t *hmw,
       }
       /* Wait output line */
       HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-      __DSB();
-#endif  /* STM32H7P5xx */
+      HSP_DATA_SYNCHRONIZATION();
 
       /* Send event through CDEG */
       HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
@@ -2358,9 +2334,7 @@ hsp_core_status_t HSP_ACC_CnnConv2d3_s8(hsp_engine_context_t *hmw,
       }
       /* Wait output channel done */
       HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-      __DSB();
-#endif  /* STM32H7P5xx */
+      HSP_DATA_SYNCHRONIZATION();
 
       /* Send event through CDEG */
       HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
@@ -2371,22 +2345,19 @@ hsp_core_status_t HSP_ACC_CnnConv2d3_s8(hsp_engine_context_t *hmw,
     {
       /* Wait output line */
       HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-      __DSB();
-#endif  /* STM32H7P5xx */
+      HSP_DATA_SYNCHRONIZATION();
 
       /* Send event through CDEG */
       HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
+
       HSP_MEMCPY((int8_t *)p_output_data, (int8_t *)pDstCur, outLineSize8);
       p_output_data += outLineSize8;
       pDstCur += outLineSize8;
     }
+
     /* Wait output line */
     HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-    __DSB();
-#endif  /* STM32H7P5xx */
-
+    HSP_DATA_SYNCHRONIZATION();
     HSP_MEMCPY((int8_t *)p_output_data, (int8_t *)pDstCur, outLineSize8);
     p_output_data += outLineSize8;
     pDstCur = pDst;
@@ -2441,7 +2412,7 @@ hsp_core_status_t HSP_ACC_CnnConv2d3_s8(hsp_engine_context_t *hmw,
       ou_c * 4                                              : Size (word aligned) in bytes of bias buffer
       ou_c * 4 * 2                                          : Size (word aligned) in bytes of quantification buffer
       In BRAM_B:
-      (in_c + align4) * k_h * k_w                           : Size (word aligned) in bytes of the coefficient buffer
+      (in_c + nbPadK0) * k_h * k_w                          : Size (word aligned) in bytes of the coefficient buffer
                                                               Number of input channel are aligned to a multiple of 4
                                                               for memory allocation
     Constraints:
@@ -2544,6 +2515,27 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise1_s8(hsp_engine_context_t *hmw,
   HSP_HW_IF_WRITE_DCMDPTR2(hmw, (uint32_t)pDst);
 
   /* Load all coeffs */
+#if defined (__HSP_DMA__)
+  int8_t *pKe = (int8_t *) p_filter_data;
+  if ((in_c & 0x3) == 0)
+  {
+    HSP_MEMCPY(pSrcB, pKe, (k_h * k_w * k_c));
+  }
+  else
+  {
+    /* Not aligned on 4, add extra kernels to 0 or special sizes */
+    for (uint32_t i = 0; i < k_w * k_h; i++)
+    {
+      HSP_MEMCPY(pSrcB, pKe, k_c);
+      pKe += k_c;
+      pSrcB += k_c;
+      for (uint32_t kp = 0; kp < nbPadK0; kp++)
+      {
+        *pSrcB++ = 0;
+      }
+    }
+  }
+#else /* __HSP_DMA__ */
   /* Depthwise works 4 by 4 then we need to load (4*k_h*k_w) kernel */
   int8_t *ptmp = (int8_t *) p_filter_data;
   int8_memb_t *pSrcB8 = (int8_memb_t *) pSrcB;
@@ -2589,7 +2581,7 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise1_s8(hsp_engine_context_t *hmw,
       ptmpKe += k_c;
     }
   }
-
+#endif /* __HSP_DMA__ */
   /* Now copy biais */
   for (uint32_t i = 0; i < ou_c; i++)
   {
@@ -2662,9 +2654,7 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise1_s8(hsp_engine_context_t *hmw,
   uint32_t countmax = inp_h - pady_b;
   uint32_t xloop = inLineSize8 - ((padx_l + padx_r) * in_c);
 
-#ifdef STM32H7P5xx
-  __DSB();
-#endif  /* STM32H7P5xx */
+  HSP_DATA_SYNCHRONIZATION();
   /* Send event through CDEG */
   HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
 
@@ -2705,9 +2695,7 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise1_s8(hsp_engine_context_t *hmw,
     }
     /* Wait output line */
     HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-    __DSB();
-#endif  /* STM32H7P5xx */
+    HSP_DATA_SYNCHRONIZATION();
     /* Send event through CDEG */
     HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
 
@@ -2721,9 +2709,7 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise1_s8(hsp_engine_context_t *hmw,
   }
   /* Wait last output line */
   HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-  __DSB();
-#endif  /* STM32H7P5xx */
+  HSP_DATA_SYNCHRONIZATION();
   HSP_MEMCPY((int8_t *)p_output_data, (int8_t *)pDstCur, outLineSize8);
 
   HSP_HW_IF_CNN_End(hmw->hdriver);
@@ -2778,7 +2764,7 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise1_s8(hsp_engine_context_t *hmw,
         ou_c * 4                                              : Size (word aligned) in bytes of bias buffer
         ou_c * 4 * 2                                          : Size (word aligned) in bytes of quantification buffer
       In BRAM_B:
-        (in_c + align4) * k_h * k_w                           : Size (word aligned) in bytes of the coefficient buffer
+        (in_c + nbPadK0) * k_h * k_w                          : Size (word aligned) in bytes of the coefficient buffer
                                                                 Number of input channel are aligned to a multiple
                                                                 of 4 for memory allocation
     Constraints:
@@ -2813,6 +2799,10 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise2_s8(hsp_engine_context_t *hmw,
   /* First of all, wakeup HSP with Direct command */
   HSP_HW_IF_CNN_Begin(hmw->hdriver, HSP_DIRECT_CMD_CNN_CONVDW_I8);
 
+  if (nb_line_per_blocks > ou_h)
+  {
+    nb_line_per_blocks = ou_h;
+  }
   /* Then update all parameters */
   uint32_t pad = padx_l + padx_r + pady_t + pady_b;
   uint32_t inp_w = in_w + (padx_l + padx_r);
@@ -2883,6 +2873,34 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise2_s8(hsp_engine_context_t *hmw,
   HSP_HW_IF_WRITE_DCMDPTR1(hmw, (uint32_t) pSrcB);
   HSP_HW_IF_WRITE_DCMDPTR2(hmw, (uint32_t) pDst);
 
+#if defined(__HSP_DMA__)
+  /* Depthwise works  4 by 4 then we need to load (4*k_h*k_w) kernel for first line */
+  int8_t *pKe = (int8_t *) p_filter_data;
+  int8_t *ptmp = (int8_t *) pKe;
+  int8_memb_t *ptmpSrcB = (int8_memb_t *) pSrcB;
+
+  if (nbPadK0)
+  {
+    for (uint32_t j = 0; j < (k_h * k_w); j++)
+    {
+      HSP_MEMCPY(ptmpSrcB, ptmp, 4U);
+      ptmpSrcB += (k_c + nbPadK0);
+      ptmp += (k_c);
+    }
+  }
+  else
+  {
+    for (uint32_t j = 0; j < (k_h * k_w); j++)
+    {
+      ptmpSrcB[0] = ptmp[0];
+      ptmpSrcB[1] = ptmp[1];
+      ptmpSrcB[2] = ptmp[2];
+      ptmpSrcB[3] = ptmp[3];
+      ptmpSrcB += k_c;
+      ptmp += k_c;
+    }
+  }
+#else /* __HSP_DMA__ */
   /* Depthwise works  4 by 4 then we need to load (4*k_h*k_w) kernel for first line */
   int8_t *ptmp = (int8_t *)p_filter_data;
 
@@ -2926,6 +2944,7 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise2_s8(hsp_engine_context_t *hmw,
     }
   }
   ptmp += 4; /* next 4 channels */
+#endif /* __HSP_DMA__ */
 
   /* Now copy bias */
   for (uint32_t i = 0; i < ou_c; i++)
@@ -3001,16 +3020,64 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise2_s8(hsp_engine_context_t *hmw,
   uint32_t countmax = inp_h - pady_b;
   uint32_t xloop = inLineSize8 - ((padx_l + padx_r) * in_c);
 
-#ifdef STM32H7P5xx
-  __DSB();
-#endif /* STM32H7P5xx */
+  HSP_DATA_SYNCHRONIZATION();
 
   /* Send event through CDEG */
   HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
 
+#if defined(__HSP_DMA__)
+  uint8_t *pKerCur = (uint8_t *)pKe + 4;
+  uint8_t *pSrcbCur = (uint8_t *)pSrcB + 4;
+#endif /* __HSP_DMA__ */
   /* Loop to load all remaining kernels minus 4 already loaded in BRAM */
   for (uint32_t out_num = 4; out_num < ou_c; out_num += 4)
   {
+#if defined(__HSP_DMA__)
+    /* Copy 4 kernel by 4 kernel */
+    int8_t *ptmpKe = (int8_t *) pKerCur;
+    int8_memb_t *ptmpKb = (int8_memb_t *) pSrcbCur;
+    if (nbPadK0 && ((out_num + 4) >= ou_c))
+    {
+      for (uint32_t j = 0; j < (k_h * k_w); j++)
+      {
+        ptmpKb[0] = ptmpKe[0];
+        if (nbPadK0 == 1)
+        {
+          ptmpKb[1] = ptmpKe[1];
+          ptmpKb[2] = ptmpKe[2];
+          ptmpKb[3] = 0;
+        }
+        else if (nbPadK0 == 2)
+        {
+          ptmpKb[1] = ptmpKe[1];
+          ptmpKb[2] = 0;
+          ptmpKb[3] = 0;
+        }
+        else if (nbPadK0 == 3)
+        {
+          ptmpKb[1] = 0;
+          ptmpKb[2] = 0;
+          ptmpKb[3] = 0;
+        }
+        ptmpKb += (k_c + nbPadK0);
+        ptmpKe += k_c;
+      }
+    }
+    else
+    {
+      for (uint32_t j = 0; j < (k_h * k_w); j++)
+      {
+        ptmpKb[0] = ptmpKe[0];
+        ptmpKb[1] = ptmpKe[1];
+        ptmpKb[2] = ptmpKe[2];
+        ptmpKb[3] = ptmpKe[3];
+        ptmpKb += (k_c + nbPadK0);
+        ptmpKe += k_c;
+      }
+      pKerCur += 4;
+      pSrcbCur += 4;
+    }
+#else /* __HSP_DMA__ */
     /* Copy 4 kernel by 4 kernel */
     ptmpKe = (int8_t *) ptmp;
     if (nbPadK0 && ((out_num + 4) >= ou_c))
@@ -3051,12 +3118,11 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise2_s8(hsp_engine_context_t *hmw,
       }
     }
     ptmp += 4; /* next 4 channels */
+#endif /* __HSP_DMA__ */
 
     /* Wait output line */
     HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-    __DSB();
-#endif /* STM32H7P5xx */
+    HSP_DATA_SYNCHRONIZATION();
 
     /* Send event through CDEG */
     HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
@@ -3098,9 +3164,7 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise2_s8(hsp_engine_context_t *hmw,
     }
     /* Wait output line */
     HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-    __DSB();
-#endif /* STM32H7P5xx */
+    HSP_DATA_SYNCHRONIZATION();
 
     /* Send event through CDEG */
     HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
@@ -3115,9 +3179,7 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise2_s8(hsp_engine_context_t *hmw,
   }
   /* Wait output line */
   HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-  __DSB();
-#endif  /* STM32H7P5xx */
+  HSP_DATA_SYNCHRONIZATION();
   HSP_MEMCPY((int8_t *)p_output_data, (int8_t *)pDstCur, outLineSize8);
 
   HSP_HW_IF_CNN_End(hmw->hdriver);
@@ -3177,7 +3239,7 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise2_s8(hsp_engine_context_t *hmw,
         ou_c * 4 * 2                                     : Size (word aligned) in bytes of quantification buffer
       In BRAM_B:
         ou_c * ou_w * nb_line_per_blocks                 : Size (word aligned) in bytes of circular output buffer
-        (4 * k_h * k_w) * 2)                             : Size (word aligned) in bytes of the coefficient buffer
+        (4 * k_h * k_w) * 2                              : Size (word aligned) in bytes of the coefficient buffer
     Constraints:
       1        : nb_line_per_blocks
       2        : Minimal input width
@@ -3216,6 +3278,15 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise3_s8(hsp_engine_context_t *hmw,
   uint32_t inp_h = in_h + (pady_t + pady_b);
 
   uint32_t nbLineInPerBlocks = (nb_line_per_blocks * stridey) + k_h - stridey; /* For circular mode */
+
+  if (nbLineInPerBlocks > inp_h)
+  {
+    nbLineInPerBlocks = inp_h;
+  }
+  if (nb_line_per_blocks > ou_h)
+  {
+    nb_line_per_blocks = ou_h;
+  }
 
   /* Then update all parameters */
   HSP_HW_IF_WRITE_PARAMR0(hmw, inp_w);
@@ -3359,11 +3430,7 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise3_s8(hsp_engine_context_t *hmw,
   }
   /* Clear sem */
   HSP_HW_IF_ReleaseSemaphore(hmw->hdriver);
-
-#ifdef STM32H7P5xx
-  __DSB();
-#endif /* STM32H7P5xx */
-
+  HSP_DATA_SYNCHRONIZATION();
 
   uint8_t *pSrcEnd = (uint8_t *)pSrcA + (circiSize);
   uint8_t *pSrcCur = (uint8_t *)pSrcA + (inLineSize8 * k_h);
@@ -3476,9 +3543,7 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise3_s8(hsp_engine_context_t *hmw,
       }
       /* Send ready to FW */
       HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-      __DSB();
-#endif /* STM32H7P5xx */
+      HSP_DATA_SYNCHRONIZATION();
 
       /* Send event through CDEG */
       HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
@@ -3540,9 +3605,7 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise3_s8(hsp_engine_context_t *hmw,
       }
       /* Wait output channel done */
       HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-      __DSB();
-#endif /* STM32H7P5xx */
+      HSP_DATA_SYNCHRONIZATION();
 
       /* Send event through CDEG */
       HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
@@ -3553,9 +3616,7 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise3_s8(hsp_engine_context_t *hmw,
     {
       /* Wait output line */
       HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-      __DSB();
-#endif /* STM32H7P5xx */
+      HSP_DATA_SYNCHRONIZATION();
 
       /* Send event through CDEG */
       HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
@@ -3569,9 +3630,7 @@ hsp_core_status_t HSP_ACC_CnnConvDepthwise3_s8(hsp_engine_context_t *hmw,
     }
     /* Wait output line */
     HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-    __DSB();
-#endif /* STM32H7P5xx */
+    HSP_DATA_SYNCHRONIZATION();
 
     HSP_MEMCPY((int8_t *)p_output_data, (int8_t *)pDstCur, outLineSize8);
     p_output_data += outLineSize8;
@@ -3727,17 +3786,13 @@ hsp_core_status_t HSP_ACC_CnnFullyConnected0_s8(hsp_engine_context_t *hmw, uint3
   /* Clear sem before send event */
   HSP_HW_IF_ReleaseSemaphore(hmw->hdriver);
 
-#ifdef STM32H7P5xx
-  __DSB();
-#endif /* STM32H7P5xx */
+  HSP_DATA_SYNCHRONIZATION();
 
   /* Send event through CDEG */
   HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
   /* Wait direct command done */
   HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-  __DSB();
-#endif  /* STM32H7P5xx */
+  HSP_DATA_SYNCHRONIZATION();
   /* Copy result in external memory */
   HSP_MEMCPY((int8_t *)p_output_data, (int8_t *)pDst, (ou_c));
 
@@ -3889,9 +3944,8 @@ hsp_core_status_t HSP_ACC_CnnFullyConnected1_s8(hsp_engine_context_t *hmw, uint3
   uint8_t *pKerCur = (uint8_t *)(p_filter_data + (in_c));
   uint8_t *pSrcbCur = pSrcB + (in_c + nbPadK0);
   uint8_t *pSrcbEnd = pSrcB + ((in_c + nbPadK0) * 2U);
-#ifdef STM32H7P5xx
-  __DSB();
-#endif /* STM32H7P5xx */
+
+  HSP_DATA_SYNCHRONIZATION();
 
   /* Send event through CDEG */
   HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
@@ -3923,9 +3977,7 @@ hsp_core_status_t HSP_ACC_CnnFullyConnected1_s8(hsp_engine_context_t *hmw, uint3
     }
     /* Wait output line */
     HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-    __DSB();
-#endif /* STM32H7P5xx */
+    HSP_DATA_SYNCHRONIZATION();
 
     /* Send event through CDEG */
     HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
@@ -3933,9 +3985,7 @@ hsp_core_status_t HSP_ACC_CnnFullyConnected1_s8(hsp_engine_context_t *hmw, uint3
   HSP_HW_IF_BRAM_SetBandwidthArbitration(hmw->hdriver, HSP_HW_IF_BRAM_ARBITRATION_LATENCY_16_CYCLES);
   /* Wait last output line */
   HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-  __DSB();
-#endif  /* STM32H7P5xx */
+  HSP_DATA_SYNCHRONIZATION();
 
   /* Copy result in external memory */
   HSP_MEMCPY((int8_t *)p_output_data, (int8_t *)pDst, (ou_c));
@@ -3992,9 +4042,9 @@ hsp_core_status_t HSP_ACC_CnnPool0_s8(hsp_engine_context_t *hmw,
   /* First of all, wakeup HSP with Direct command */
   HSP_HW_IF_CNN_Begin(hmw->hdriver, (uint32_t) HSP_DIRECT_CMD_CNN_POOL_I8);
 
-  uint32_t circiLines = (k_h + stridey); /* For circular mode */
+  uint32_t circiLines = in_h;
   uint32_t nbLinePerBlocks = ou_h;
-  circiLines = in_h;
+
   /* Put input image in MEMA */
   if ((pSrcA = (uint8_mema_t *)alloc_in_memA(&(hmw->hbram), in_w * in_h * in_c)) == NULL)
   {
@@ -4044,17 +4094,13 @@ hsp_core_status_t HSP_ACC_CnnPool0_s8(hsp_engine_context_t *hmw,
   /* Clear sem before send event */
   HSP_HW_IF_ReleaseSemaphore(hmw->hdriver);
 
-#ifdef STM32H7P5xx
-  __DSB();
-#endif /* STM32H7P5xx */
+  HSP_DATA_SYNCHRONIZATION();
 
   /* Send event through CDEG */
   HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
   /* Wait direct command done */
   HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-  __DSB();
-#endif  /* STM32H7P5xx */
+  HSP_DATA_SYNCHRONIZATION();
 
   /* Copy result in external memory */
   HSP_MEMCPY((int8_t *)p_output_data, (int8_t *)pDst, (ou_c * ou_h * ou_w));
@@ -4269,9 +4315,7 @@ hsp_core_status_t HSP_ACC_CnnPool1_s8(hsp_engine_context_t *hmw,
     }
     /* Wait output line */
     HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
-#ifdef STM32H7P5xx
-    __DSB();
-#endif /* STM32H7P5xx */
+    HSP_DATA_SYNCHRONIZATION();
 
     /* Send event through CDEG */
     HSP_HW_IF_CNN_StartOfProcess(hmw->hdriver, HSP_CNN_CDEG_EVT);
@@ -4284,14 +4328,10 @@ hsp_core_status_t HSP_ACC_CnnPool1_s8(hsp_engine_context_t *hmw,
     }
   }
   /* Wait last output line */
-  HSP_HW_IF_WaitSemaphore(hmw->hdriver);
+  HSP_HW_IF_CNN_WaitEndOfProcess(hmw->hdriver);
   HSP_MEMCPY((int8_t *)p_output_data, (int8_t *)pDstCur, outLineSize8);
-  /* Clear sem */
-  HSP_HW_IF_ReleaseSemaphore(hmw->hdriver);
 
-#ifdef STM32H7P5xx
-  __DSB();
-#endif  /* STM32H7P5xx */
+  HSP_DATA_SYNCHRONIZATION();
 
   HSP_HW_IF_CNN_End(hmw->hdriver);
 
@@ -4493,9 +4533,6 @@ static void free_all_ai(hsp_bram_handle_t *hhsp_bram)
   hhsp_bram->maxSizeToAllocateA = HSP_BRAM_AI_SIZE;
   hhsp_bram->maxSizeToAllocateB = HSP_BRAM_AI_SIZE;
 }
-/**
-  * @}
-  */
 
 /**
   * @}
@@ -4508,3 +4545,11 @@ static void free_all_ai(hsp_bram_handle_t *hhsp_bram)
 /**
   * @}
   */
+
+/**
+  * @}
+  */
+
+#ifdef __cplusplus
+}
+#endif /* __cplusplus */

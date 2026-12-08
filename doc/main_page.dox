@@ -41,7 +41,8 @@
   *  \subsubsection hsp_init Middleware Initialization
   *    1. Declare a HSP HAL handle and initialize it following the procedure described in the \b HSP \b HAL driver documentation. <br>
   *    2. Declare a \ref hsp_engine_context_t structure (context of the HSP Engine middleware) in your application to manage the HSP Engine Middleware.
-  *    3. Call HSP_CORE_Init() by passing this context and the pointer to the HSP HAL handle.
+  *    3. Declare a \ref hsp_engine_hw_context_t structure to set the resources required the HSP Engine Middleware (such as Handle to HSP HAL driver).
+  *    4. Call HSP_CORE_Init() by passing this context and the pointer to the hsp_engine_hw_context_t structure.
   *
   *  \subsubsection hsp_callback Middleware Callback registration
   *    The Application must register its own callbacks (see Register functions in the table below).

@@ -33,6 +33,11 @@ extern "C" {
 #include "hsp_proclist.h"
 #endif /* USE_HSP_MODULES_PROCLIST_xxx == 1 */
 #include "hsp_modules_def.h"
+
+#if defined(USE_HSP_ENGINE_LEGACY) && (USE_HSP_ENGINE_LEGACY == 1)
+#include "legacy/hsp_engine_legacy.h"  /* Aliases file for old names compatibility */
+#endif /* USE_HSP_ENGINE_LEGACY */
+
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */

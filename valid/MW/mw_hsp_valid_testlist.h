@@ -32,7 +32,7 @@
 /* Exported macro ------------------------------------------------------------*/
 
 /* Exported types ------------------------------------------------------------*/
-// Structure pour chaque test/scénario
+// Structure pour chaque test/scenario
 typedef struct {
   uint8_t is_group_header;
   char name[MAX_NAME_LEN];

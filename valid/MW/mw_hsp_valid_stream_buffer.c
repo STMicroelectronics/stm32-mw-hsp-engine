@@ -84,7 +84,7 @@ static uint32_t MW_HSP_VALID_Record_PL_StreamTX(hsp_engine_context_t *hmw);
 
 void stream_write_cplt_cb(void *p_mw_ctx, uint32_t value);
 void stream_read_cplt_cb(void *p_mw_ctx, uint32_t value);
-#if defined(STM32U3C5xx) || defined(STM32U3B5xx)
+#if defined(STM32U3C5xx) || defined(STM32U3B5xx) || defined(STM32U3A6xx) || defined(STM32U396xx)
 void hsp_error_cb(void *p_mw_ctx, uint32_t value1, uint32_t value2);
 #else
 void hsp_error_cb(void *p_mw_ctx, uint32_t error_status, uint32_t value1, uint32_t value2);
@@ -499,7 +499,7 @@ void stream_read_cplt_cb(void *p_mw_ctx, uint32_t value)
   stream_buffer_cplt = value;
 }
 
-#if defined(STM32U3C5xx) || defined(STM32U3B5xx)
+#if defined(STM32U3C5xx) || defined(STM32U3B5xx) || defined(STM32U3A6xx) || defined(STM32U396xx)
 void hsp_error_cb(void *p_mw_ctx, uint32_t value1, uint32_t value2)
 {
   stream_buffer_cplt = 0xBAD00BAD;

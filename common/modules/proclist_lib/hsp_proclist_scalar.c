@@ -2,7 +2,7 @@
   ******************************************************************************
   * @file    hsp_proclist_scalar.c
   * @brief   This file implements the HSP SCALAR Processing functions used to
-  *          record a processing list
+  *          record a processing list.
   ******************************************************************************
   * @attention
   *
@@ -51,8 +51,8 @@
   * @{
   */
 /**
-  * @brief Add a function to the current processing list to compute the sine of a real scalar input
-  * @param hmw        HSP middleware context
+  * @brief Add a function to the current processing list to compute the sine of a real scalar input.
+  * @param hmw        HSP middleware context.
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
   * @param ioType     User iotype information
@@ -84,8 +84,8 @@ hsp_core_status_t HSP_SEQ_ScaSin_f32(hsp_engine_context_t *hmw, float32_t *inBuf
 }
 
 /**
-  * @brief Add a function to the current processing list to compute the cosine of a real scalar input
-  * @param hmw        HSP middleware context
+  * @brief Add a function to the current processing list to compute the cosine of a real scalar input.
+  * @param hmw        HSP middleware context.
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
   * @param ioType     User iotype information
@@ -117,8 +117,8 @@ hsp_core_status_t HSP_SEQ_ScaCos_f32(hsp_engine_context_t *hmw, float32_t *inBuf
 }
 
 /**
-  * @brief Add a function to the current processing list to compute the sine and cosine of a real scalar input
-  * @param hmw        HSP middleware context
+  * @brief Add a function to the current processing list to compute the sine and cosine of a real scalar input.
+  * @param hmw        HSP middleware context.
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address (outBuff[0]=cosine, outBuff[1]=sine)
   * @param ioType     User iotype information
@@ -151,8 +151,8 @@ hsp_core_status_t HSP_SEQ_ScaSinCos_f32(hsp_engine_context_t *hmw, float32_t *in
 
 /**
   * @brief Add a function to the current processing list to calculate the arctangent2 of
-  *        a real scalar X coordinate and a real scalar Y coordinate
-  * @param hmw        HSP middleware context
+  *        a real scalar X coordinate and a real scalar Y coordinate.
+  * @param hmw        HSP middleware context.
   * @param inABuff    Input A Buffer
   * @param inBBuff    Input B Buffer
   * @param outBuff    Output Buffer address
@@ -189,8 +189,8 @@ hsp_core_status_t HSP_SEQ_ScaAtan2_f32(hsp_engine_context_t *hmw, float32_t *inA
 
 /**
   * @brief Add a function to the current processing list to perform the fast computation of the sine
-  *        of a real scalar input
-  * @param hmw        HSP middleware context
+  *        of a real scalar input.
+  * @param hmw        HSP middleware context.
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
   * @param ioType     User iotype information
@@ -223,8 +223,8 @@ hsp_core_status_t HSP_SEQ_ScaFSin_f32(hsp_engine_context_t *hmw, float32_t *inBu
 
 /**
   * @brief Add a function to the current processing list to perform the fast computation of the cosine
-  *       of a real scalar input
-  * @param hmw        HSP middleware context
+  *       of a real scalar input.
+  * @param hmw        HSP middleware context.
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
   * @param ioType     User iotype information
@@ -258,8 +258,8 @@ hsp_core_status_t HSP_SEQ_ScaFCos_f32(hsp_engine_context_t *hmw, float32_t *inBu
 
 /**
   * @brief Add a function to the current processing list to perform the fast calculation of arctangent2
-  *        of a real scalar X coordinate and a real scalar Y coordinate
-  * @param hmw        HSP middleware context
+  *        of a real scalar X coordinate and a real scalar Y coordinate.
+  * @param hmw        HSP middleware context.
   * @param inABuff    Input A Buffer
   * @param inBBuff    Input B Buffer
   * @param outBuff    Output Buffer address
@@ -296,8 +296,8 @@ hsp_core_status_t HSP_SEQ_ScaFAtan2_f32(hsp_engine_context_t *hmw, float32_t *in
 
 #if defined(__HSP_DMA__)
 /**
-  * @brief Add a function to the current processing list to compute the sine and cosine from an index as input
-  * @param hmw        HSP middleware context
+  * @brief Add a function to the current processing list to compute the sine and cosine from an index as input.
+  * @param hmw        HSP middleware context.
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
   * @param ioType     User iotype information
@@ -338,8 +338,8 @@ hsp_core_status_t HSP_SEQ_ScaIdxSinCos_f32(hsp_engine_context_t *hmw, uint32_t *
   * @{
   */
 /**
-  * @brief Add a function to the current processing list to compute a Clarke transform
-  * @param hmw        HSP middleware context
+  * @brief Add a function to the current processing list to compute a Clarke transform.
+  * @param hmw        HSP middleware context.
   * @param inBuff     Input three-phase coordinate Buffer address [Ia, Ib]
   * @param outBuff    Points to output two-phase orthogonal vector axis Buffer address [pIalpha, pIbeta]
   * @param ioType     User iotype information
@@ -371,8 +371,8 @@ hsp_core_status_t HSP_SEQ_ScaClarke_f32(hsp_engine_context_t *hmw, hsp_i_a_b_t *
 }
 
 /**
-  * @brief Add a function to the current processing list to compute a Floating-point Inverse Clarke transform
-  * @param hmw        HSP middleware context
+  * @brief Add a function to the current processing list to compute a Floating-point Inverse Clarke transform.
+  * @param hmw        HSP middleware context.
   * @param inBuff     Input two-phase orthogonal vector Buffer address [pIalpha, pIbeta]
   * @param outBuff    Points to output three-phase coordinate Buffer address [Ia, Ib]
   * @param ioType     User iotype information
@@ -408,7 +408,7 @@ hsp_core_status_t HSP_SEQ_ScaIClarke_f32(hsp_engine_context_t *hmw, hsp_i_alpha_
   *        frame (properly oriented), so as q and d.
   *                   d = alpha *sin(theta) + beta *cos(Theta)
   *                   q = alpha *cos(Theta) - beta *sin(Theta)
-  * @param hmw        HSP middleware context
+  * @param hmw        HSP middleware context.
   * @param thetaBuff  Input angle rotating frame angular position is in float Buffer
   * @param abBuff     Input stator values alpha and beta [alpha, beta] in float Buffer  [alpha, beta]
   * @param outBuff    Output Stator values q and d [q, d] in float format Buffer
@@ -449,7 +449,7 @@ hsp_core_status_t HSP_SEQ_ScaPark_f32(hsp_engine_context_t *hmw, float32_t *thet
   *        so as to obtain qValpha and qVbeta:
   *        Valfa = Vq*Cos(theta) + Vd*Sin(theta)
   *        Vbeta =-Vq*Sin(theta) + Vd*Cos(theta)
-  * @param hmw        HSP middleware context
+  * @param hmw        HSP middleware context.
   * @param thetaBuff  Input rotating frame angular position in float Buffer
   * @param qdBuff     stator voltage Vq and Vd in float format [q, d] Buffer
   * @param outBuff    Output Stator voltage Valpha and Vbeta [alpha, beta] in float Buffer
@@ -484,8 +484,8 @@ hsp_core_status_t HSP_SEQ_ScaIPark_f32(hsp_engine_context_t *hmw, float32_t *the
 }
 
 /**
-  * @brief Add a function to the current processing list to compute pid
-  * @param hmw         HSP middleware context
+  * @brief Add a function to the current processing list to compute pid.
+  * @param hmw         HSP middleware context.
   * @param inABuff     Measured value Buffer
   * @param inBBuff     Set point value Buffer
   * @param cfgBuff     PID config Buffer
@@ -540,8 +540,8 @@ hsp_core_status_t HSP_SEQ_ScaPid_f32(hsp_engine_context_t *hmw, float32_t *inABu
   */
 /**
   * @brief Add a function to the current processing list to perform the addition of a real scalar with an
-  *        immediate real value
-  * @param hmw        HSP middleware context
+  *        immediate real value.
+  * @param hmw        HSP middleware context.
   * @param inBuff     Input Buffer
   * @param valueToAdd Immediate value to add
   * @param outBuff    Output Buffer address
@@ -580,8 +580,8 @@ hsp_core_status_t HSP_SEQ_ScaIAdd_f32(hsp_engine_context_t *hmw, float32_t *inBu
 
 /**
   * @brief Add a function to the current processing list to perform the subtraction of a real scalar with
-  *       an immediate real value
-  * @param hmw        HSP middleware context
+  *       an immediate real value.
+  * @param hmw        HSP middleware context.
   * @param inBuff     Input Buffer
   * @param valueToSub Immediate value to sub
   * @param outBuff    Output Buffer address
@@ -619,8 +619,8 @@ hsp_core_status_t HSP_SEQ_ScaISub_f32(hsp_engine_context_t *hmw, float32_t *inBu
 
 /**
   * @brief Add a function to the current processing list to perform the multiplication of a real scalar with
-  *        an immediate real value
-  * @param hmw         HSP middleware context
+  *        an immediate real value.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer
   * @param valueToMult Immediate value to multiply
   * @param outBuff     Output Buffer address
@@ -659,8 +659,8 @@ hsp_core_status_t HSP_SEQ_ScaIMul_f32(hsp_engine_context_t *hmw, float32_t *inBu
 
 /**
   * @brief Add a function to the current processing list to perform the subtraction of a integer scalar with
-  *        an immediate integer value
-  * @param hmw         HSP middleware context
+  *        an immediate integer value.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param imm         Input Buffer value to subtract
   * @param outBuff     Output Buffer address
@@ -694,8 +694,8 @@ hsp_core_status_t HSP_SEQ_ScaISub_i32(hsp_engine_context_t *hmw, int32_t *inBuff
 }
 
 /**
-  * @brief Add a function to the current processing list to perform the subtraction of two integer scalar inputs
-  * @param hmw         HSP middleware context
+  * @brief Add a function to the current processing list to perform the subtraction of two integer scalar inputs.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param inBuffSub   Input Value Buffer address
   * @param outBuff     Output Buffer address
@@ -731,8 +731,8 @@ hsp_core_status_t HSP_SEQ_ScaSub_i32(hsp_engine_context_t *hmw, int32_t *inBuff,
 
 /**
   * @brief Add a function to the current processing list to perform the multiplication of a integer scalar with
-  *        an immediate integer value
-  * @param hmw         HSP middleware context
+  *        an immediate integer value.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param imm         Input Buffer value to multiply
   * @param outBuff     Output Buffer address
@@ -766,8 +766,8 @@ hsp_core_status_t HSP_SEQ_ScaIMul_i32(hsp_engine_context_t *hmw, int32_t *inBuff
 }
 
 /**
-  * @brief Add a function to the current processing list to perform the multiplication of two integer scalar inputs
-  * @param hmw         HSP middleware context
+  * @brief Add a function to the current processing list to perform the multiplication of two integer scalar inputs.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param inBuffMul   Input Value Buffer address
   * @param outBuff     Output Buffer address
@@ -803,8 +803,8 @@ hsp_core_status_t HSP_SEQ_ScaMul_i32(hsp_engine_context_t *hmw, int32_t *inBuff,
 
 /**
   * @brief Add a function to the current processing list to perform the addition of a integer scalar with
-  *        an immediate integer value
-  * @param hmw         HSP middleware context
+  *        an immediate integer value.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param imm         Input Buffer value to add
   * @param outBuff     Output Buffer address
@@ -838,8 +838,8 @@ hsp_core_status_t HSP_SEQ_ScaIAdd_i32(hsp_engine_context_t *hmw, int32_t *inBuff
 }
 
 /**
-  * @brief Add a function to the current processing list to perform the addition of two integer scalar inputs
-  * @param hmw         HSP middleware context
+  * @brief Add a function to the current processing list to perform the addition of two integer scalar inputs.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param inBuffAdd   Input Value Buffer address
   * @param outBuff     Output Buffer address
@@ -874,8 +874,8 @@ hsp_core_status_t HSP_SEQ_ScaAdd_i32(hsp_engine_context_t *hmw, int32_t *inBuff,
 }
 
 /**
-  * @brief Add a function to the current processing list to perform the subtraction of two real scalar inputs
-  * @param hmw         HSP middleware context
+  * @brief Add a function to the current processing list to perform the subtraction of two real scalar inputs.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param inBuffSub   Input Value Buffer address
   * @param outBuff     Output Buffer address
@@ -911,8 +911,8 @@ hsp_core_status_t HSP_SEQ_ScaSub_f32(hsp_engine_context_t *hmw, float32_t *inBuf
 }
 
 /**
-  * @brief Add a function to the current processing list to perform the square-root of a real scalar input
-  * @param hmw        HSP middleware context
+  * @brief Add a function to the current processing list to perform the square-root of a real scalar input.
+  * @param hmw        HSP middleware context.
   * @param inBuff     Input Buffer value
   * @param outBuff    Output Buffer address
   * @param ioType     User iotype information
@@ -943,8 +943,8 @@ hsp_core_status_t HSP_SEQ_ScaSqrt_f32(hsp_engine_context_t *hmw, float32_t *inBu
 }
 
 /**
-  * @brief Add a function to the current processing list to perform the multiplication of two real scalar inputs
-  * @param hmw         HSP middleware context
+  * @brief Add a function to the current processing list to perform the multiplication of two real scalar inputs.
+  * @param hmw         HSP middleware context.
   * @param inABuff     Input A Buffer address
   * @param inBBuff     Input B Buffer address
   * @param outBuff     Output Buffer address
@@ -980,8 +980,8 @@ hsp_core_status_t HSP_SEQ_ScaMul_f32(hsp_engine_context_t *hmw, float32_t *inABu
 }
 
 /**
-  * @brief Add a function to the current processing list to perform the division of two real scalar inputs
-  * @param hmw         HSP middleware context
+  * @brief Add a function to the current processing list to perform the division of two real scalar inputs.
+  * @param hmw         HSP middleware context.
   * @param inABuff     Input A Buffer address
   * @param inBBuff     Input B Buffer address
   * @param outBuff     Output Buffer address
@@ -1017,8 +1017,8 @@ hsp_core_status_t HSP_SEQ_ScaDiv_f32(hsp_engine_context_t *hmw, float32_t *inABu
 }
 
 /**
-  * @brief Add a function to the current processing list to perform the addition of two real scalar inputs
-  * @param hmw         HSP middleware context
+  * @brief Add a function to the current processing list to perform the addition of two real scalar inputs.
+  * @param hmw         HSP middleware context.
   * @param inABuff     Input A Buffer address
   * @param inBBuff     Input B Buffer address
   * @param outBuff     Output Buffer address
@@ -1054,8 +1054,8 @@ hsp_core_status_t HSP_SEQ_ScaAdd_f32(hsp_engine_context_t *hmw, float32_t *inABu
 }
 
 /**
-  * @brief Add a function to the current processing list to perform the absolute value of a real scalar input
-  * @param hmw        HSP middleware context
+  * @brief Add a function to the current processing list to perform the absolute value of a real scalar input.
+  * @param hmw        HSP middleware context.
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
   * @param ioType     User iotype information
@@ -1089,7 +1089,7 @@ hsp_core_status_t HSP_SEQ_ScaAbs_f32(hsp_engine_context_t *hmw, float32_t *inBuf
 /**
   * @brief Add a function to the current processing list to perform a saturation of an input real value
   *        using two programmable thresholds.
-  * @param hmw         HSP middleware context
+  * @param hmw         HSP middleware context.
   * @param pSrc        Input buffer address
   * @param pSat        Pointer on saturation limit [loTh, hiTh]
   * @param pDst        Output buffer address
@@ -1124,8 +1124,8 @@ hsp_core_status_t HSP_SEQ_ScaSat_f32(hsp_engine_context_t *hmw, float32_t *pSrc,
 
 
 /**
-  * @brief Add a function to the current processing list to perform the negation of a scalar float value
-  * @param hmw         HSP middleware context
+  * @brief Add a function to the current processing list to perform the negation of a scalar float value.
+  * @param hmw         HSP middleware context.
   * @param pSrc        Input Scalar address
   * @param pDst        Output Scalar address
   * @param ioType      User iotype information
@@ -1231,8 +1231,8 @@ hsp_core_status_t HSP_SEQ_ScaNeg_f32(hsp_engine_context_t *hmw, float32_t *pSrc,
 }
 
 /**
-  * @brief Add a function to the current processing list to perform the unsigned increment of a scalar by 1
-  * @param hmw         HSP middleware context
+  * @brief Add a function to the current processing list to perform the unsigned increment of a scalar by 1.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Scalar address
   * @param outBuff     Output Scalar address
   * @param ioType      User iotype information
@@ -1265,7 +1265,7 @@ hsp_core_status_t HSP_SEQ_ScaInc_u32(hsp_engine_context_t *hmw, uint32_t *inBuff
 /**
   * @brief Add a function to the current processing list to perform the (MAC) multiplication-accumulation
   *        of 3 scalars: outBuff = inABuff * inBBuff + outBuff
-  * @param hmw         HSP middleware context
+  * @param hmw         HSP middleware context.
   * @param inABuff     Input A Buffer address
   * @param inBBuff     Input B Buffer address
   * @param outBuff     Output Buffer address
@@ -1308,8 +1308,8 @@ hsp_core_status_t HSP_SEQ_ScaMac_f32(hsp_engine_context_t *hmw, float32_t *inABu
   * @{
   */
 /**
-  * @brief Add a function to the current processing list to perform the 10th power of a real scalar input
-  * @param hmw         HSP middleware context
+  * @brief Add a function to the current processing list to perform the 10th power of a real scalar input.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param outBuff     Output Buffer address
   * @param ioType      User iotype information
@@ -1356,8 +1356,8 @@ hsp_core_status_t HSP_SEQ_ScaExp10_f32(hsp_engine_context_t *hmw, float32_t *inB
 }
 
 /**
-  * @brief Add a function to the current processing list to calculate the exponential of a real scalar input
-  * @param hmw         HSP middleware context
+  * @brief Add a function to the current processing list to calculate the exponential of a real scalar input.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param outBuff     Output Buffer address
   * @param ioType      User iotype information
@@ -1403,8 +1403,8 @@ hsp_core_status_t HSP_SEQ_ScaExp_f32(hsp_engine_context_t *hmw, float32_t *inBuf
 
 /**
   * @brief Add a function to the current processing list to calculate the decimal (base-10) logarithm
-  *        of a real scalar input
-  * @param hmw         HSP middleware context
+  *        of a real scalar input.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param outBuff     Output Buffer address
   * @param ioType      User iotype information
@@ -1455,8 +1455,8 @@ hsp_core_status_t HSP_SEQ_ScaLog10_f32(hsp_engine_context_t *hmw, float32_t *inB
 }
 
 /**
-  * @brief Add a function to the current processing list to calculate the natural logarithm of a real scalar input
-  * @param hmw         HSP middleware context
+  * @brief Add a function to the current processing list to calculate the natural logarithm of a real scalar input.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param outBuff     Output Buffer address
   * @param ioType      User iotype information
@@ -1507,8 +1507,8 @@ hsp_core_status_t HSP_SEQ_ScaLn_f32(hsp_engine_context_t *hmw, float32_t *inBuff
 
 /**
   * @brief Add a function to the current processing list to perform the fast calculation of exponential
-  *        of a real scalar input
-  * @param hmw         HSP middleware context
+  *        of a real scalar input.
+  * @param hmw         HSP middleware context.
   * @param pSrc        Input Buffer address
   * @param pDst        Output Buffer address
   * @param ioType      User iotype information
@@ -1517,7 +1517,8 @@ hsp_core_status_t HSP_SEQ_ScaLn_f32(hsp_engine_context_t *hmw, float32_t *inBuff
 hsp_core_status_t HSP_SEQ_ScaFastExpe_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pDst, uint32_t ioType)
 {
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
   hsp_u32_f32_t fexpe_val_a;
   hsp_u32_f32_t fexpe_val_b;
   hsp_u32_f32_t fexpe_val_c;
@@ -1557,8 +1558,8 @@ hsp_core_status_t HSP_SEQ_ScaFastExpe_f32(hsp_engine_context_t *hmw, float32_t *
 
 /**
   * @brief Add a function to the current processing list to perform the fast calculation of base-2 exponential
-  *        of a real scalar input
-  * @param hmw         HSP middleware context
+  *        of a real scalar input.
+  * @param hmw         HSP middleware context.
   * @param pSrc        Input Buffer address
   * @param pDst        Output Buffer address
   * @param ioType      User iotype information
@@ -1567,7 +1568,8 @@ hsp_core_status_t HSP_SEQ_ScaFastExpe_f32(hsp_engine_context_t *hmw, float32_t *
 hsp_core_status_t HSP_SEQ_ScaFastExp2_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pDst, uint32_t ioType)
 {
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
   hsp_u32_f32_t fexp2_val_a;
   hsp_u32_f32_t fexp2_val_b;
   hsp_u32_f32_t fexp2_val_c;
@@ -1607,8 +1609,8 @@ hsp_core_status_t HSP_SEQ_ScaFastExp2_f32(hsp_engine_context_t *hmw, float32_t *
 
 /**
   * @brief Add a function to the current processing list to perform the fast calculation of base-10 exponential
-  *        of a real scalar input
-  * @param hmw         HSP middleware context
+  *        of a real scalar input.
+  * @param hmw         HSP middleware context.
   * @param pSrc        Input Buffer address
   * @param pDst        Output Buffer address
   * @param ioType      User iotype information
@@ -1617,7 +1619,8 @@ hsp_core_status_t HSP_SEQ_ScaFastExp2_f32(hsp_engine_context_t *hmw, float32_t *
 hsp_core_status_t HSP_SEQ_ScaFastExp10_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pDst, uint32_t ioType)
 {
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
   hsp_u32_f32_t fexp10_val_a;
   hsp_u32_f32_t fexp10_val_b;
   hsp_u32_f32_t fexp10_val_c;
@@ -1657,8 +1660,8 @@ hsp_core_status_t HSP_SEQ_ScaFastExp10_f32(hsp_engine_context_t *hmw, float32_t 
 
 /**
   * @brief Add a function to the current processing list to perform the fast calculation of base-dB exponential
-  *        of a real scalar input
-  * @param hmw         HSP middleware context
+  *        of a real scalar input.
+  * @param hmw         HSP middleware context.
   * @param pSrc        Input Buffer address
   * @param pDst        Output Buffer address
   * @param ioType      User iotype information
@@ -1668,7 +1671,8 @@ hsp_core_status_t HSP_SEQ_ScaFastExpdB_f32(hsp_engine_context_t *hmw, float32_t 
                                            uint32_t ioType)
 {
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
   hsp_u32_f32_t fexpdb_val_a;
   hsp_u32_f32_t fexpdb_val_b;
   hsp_u32_f32_t fexpdb_val_c;
@@ -1708,8 +1712,8 @@ hsp_core_status_t HSP_SEQ_ScaFastExpdB_f32(hsp_engine_context_t *hmw, float32_t 
 
 /**
   * @brief Add a function to the current processing list to perform the fast calculation of natural logarithm
-  *        of a real scalar input
-  * @param hmw        HSP middleware context
+  *        of a real scalar input.
+  * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pDst       Output Buffer address
   * @param ioType     User iotype information
@@ -1718,7 +1722,8 @@ hsp_core_status_t HSP_SEQ_ScaFastExpdB_f32(hsp_engine_context_t *hmw, float32_t 
 hsp_core_status_t HSP_SEQ_ScaFastLn_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pDst, uint32_t ioType)
 {
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
   hsp_u32_f32_t fln_val_a;
   hsp_u32_f32_t fln_val_b;
   hsp_u32_f32_t fln_val_c;
@@ -1758,8 +1763,8 @@ hsp_core_status_t HSP_SEQ_ScaFastLn_f32(hsp_engine_context_t *hmw, float32_t *pS
 
 /**
   * @brief Add a function to the current processing list to perform the fast calculation of decimal (base-10) logarithm
-  *       of a real scalar input
-  * @param hmw        HSP middleware context
+  *       of a real scalar input.
+  * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pDst       Output Buffer address
   * @param ioType     User iotype information
@@ -1768,7 +1773,8 @@ hsp_core_status_t HSP_SEQ_ScaFastLn_f32(hsp_engine_context_t *hmw, float32_t *pS
 hsp_core_status_t HSP_SEQ_ScaFastLog10_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pDst, uint32_t ioType)
 {
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
   hsp_u32_f32_t flog10_val_a;
   hsp_u32_f32_t flog10_val_b;
   hsp_u32_f32_t flog10_val_c;
@@ -1808,8 +1814,8 @@ hsp_core_status_t HSP_SEQ_ScaFastLog10_f32(hsp_engine_context_t *hmw, float32_t 
 
 /**
   * @brief Add a function to the current processing list to perform the fast calculation of base-2 logarithm
-  *        of a real scalar input
-  * @param hmw        HSP middleware context
+  *        of a real scalar input.
+  * @param hmw        HSP middleware context.
   * @param pSrc       Input Buffer address
   * @param pDst       Output Buffer address
   * @param ioType     User iotype information
@@ -1818,7 +1824,8 @@ hsp_core_status_t HSP_SEQ_ScaFastLog10_f32(hsp_engine_context_t *hmw, float32_t 
 hsp_core_status_t HSP_SEQ_ScaFastLog2_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pDst, uint32_t ioType)
 {
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
   hsp_u32_f32_t flog2_val_a;
   hsp_u32_f32_t flog2_val_b;
   hsp_u32_f32_t flog2_val_c;
@@ -1859,7 +1866,7 @@ hsp_core_status_t HSP_SEQ_ScaFastLog2_f32(hsp_engine_context_t *hmw, float32_t *
 /**
   * @brief Add a function to the current processing list to perform the fast calculation of dB (decibel)
   *        based logarithm of a real scalar input.
-  * @param hmw     HSP middleware context
+  * @param hmw     HSP middleware context.
   * @param pSrc    Input Buffer address
   * @param pDst    Output Buffer address
   * @param ioType  User iotype information
@@ -1869,7 +1876,8 @@ hsp_core_status_t HSP_SEQ_ScaFastLogdB_f32(hsp_engine_context_t *hmw, float32_t 
                                            uint32_t ioType)
 {
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
   hsp_u32_f32_t flogdb_val_a;
   hsp_u32_f32_t flogdb_val_b;
   hsp_u32_f32_t flogdb_val_c;
@@ -1916,8 +1924,8 @@ hsp_core_status_t HSP_SEQ_ScaFastLogdB_f32(hsp_engine_context_t *hmw, float32_t 
   */
 /**
   * @brief Add a function to the current processing list to perform the conversion of Q31 integers to float32
-  *        of a real scalar input
-  * @param hmw         HSP middleware context
+  *        of a real scalar input.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param outBuff     Output Buffer address
   * @param ioType      User iotype information
@@ -1949,8 +1957,8 @@ hsp_core_status_t HSP_SEQ_ScaQ312F(hsp_engine_context_t *hmw, int32_t *inBuff, f
 
 /**
   * @brief Add a function to the current processing list to perform the conversion of float32 integers to Q31
-  *        of a real scalar input
-  * @param hmw         HSP middleware context
+  *        of a real scalar input.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param outBuff     Output Buffer address
   * @param ioType      User iotype information
@@ -1982,8 +1990,8 @@ hsp_core_status_t HSP_SEQ_ScaF2Q31(hsp_engine_context_t *hmw, float32_t *inBuff,
 
 /**
   * @brief Add a function to the current processing list to perform the conversion of 24-bit signed integer
-  *        to float32 of a scalar input
-  * @param hmw         HSP middleware context
+  *        to float32 of a scalar input.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param outBuff     Output Buffer address
   * @param ioType      User iotype information
@@ -2014,8 +2022,8 @@ hsp_core_status_t HSP_SEQ_Sca24S2F(hsp_engine_context_t *hmw, int32_t *inBuff, f
 
 /**
   * @brief Add a function to the current processing list to perform the conversion of 32-bit unsigned integer
-  *        into float32 of a scalar input
-  * @param hmw         HSP middleware context
+  *        into float32 of a scalar input.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param outBuff     Output Buffer address
   * @param ioType      User iotype information
@@ -2047,8 +2055,8 @@ hsp_core_status_t HSP_SEQ_ScaU2F(hsp_engine_context_t *hmw, uint32_t *inBuff, fl
 
 /**
   * @brief Add a function to the current processing list to perform the conversion of float32 into unsigned 32-bit
-  *        of a scalar input
-  * @param hmw         HSP middleware context
+  *        of a scalar input.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param outBuff     Output Buffer address
   * @param ioType      User iotype information
@@ -2080,8 +2088,8 @@ hsp_core_status_t HSP_SEQ_ScaF2U(hsp_engine_context_t *hmw, float32_t *inBuff, u
 
 /**
   * @brief Add a function to the current processing list to perform the conversion of signed 32-bit integer
-  *         into float32 of a scalar input
-  * @param hmw         HSP middleware context
+  *         into float32 of a scalar input.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param outBuff     Output Buffer address
   * @param ioType      User iotype information
@@ -2113,8 +2121,8 @@ hsp_core_status_t HSP_SEQ_ScaI2F(hsp_engine_context_t *hmw, int32_t *inBuff, flo
 
 /**
   * @brief Add a function to the current processing list to perform the conversion of float32 into signed 32-bit integer
-  *        of a scalar input
-  * @param hmw         HSP middleware context
+  *        of a scalar input.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param outBuff     Output Buffer address
   * @param ioType      User iotype information
@@ -2147,7 +2155,7 @@ hsp_core_status_t HSP_SEQ_ScaF2I(hsp_engine_context_t *hmw, float32_t *inBuff, i
 #if defined(HSP_CMD_SCA_F2U8Q)
 /**
   * @brief Add a function to the current processing list to perform the conversion of float32
-  *       into quantified unsigned 8-bit
+  *       into quantified unsigned 8-bit.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pCfg         Config Buffer address [scale, offset]
@@ -2159,7 +2167,9 @@ hsp_core_status_t HSP_SEQ_ScaF2U8Q(hsp_engine_context_t *hmw, float32_t *pSrc, f
                                    uint32_t ioType)
 {
   uint32_t encoded = 0;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -2183,7 +2193,7 @@ hsp_core_status_t HSP_SEQ_ScaF2U8Q(hsp_engine_context_t *hmw, float32_t *pSrc, f
 #if defined(HSP_CMD_SCA_F2I8Q)
 /**
   * @brief Add a function to the current processing list to perform the conversion of float32
-  *        into quantified signed 8-bit
+  *        into quantified signed 8-bit.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pCfg         Config Buffer address [scale, offset]
@@ -2195,7 +2205,9 @@ hsp_core_status_t HSP_SEQ_ScaF2I8Q(hsp_engine_context_t *hmw, float32_t *pSrc, f
                                    uint32_t ioType)
 {
   uint32_t encoded = 0;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
 
   /* First check and translate if necessary parameter */
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
@@ -2219,8 +2231,8 @@ hsp_core_status_t HSP_SEQ_ScaF2I8Q(hsp_engine_context_t *hmw, float32_t *pSrc, f
 
 
 /**
-  * @brief Add a function to the current processing list to set a scalar with an unsigned 32-bit value
-  * @param hmw        HSP middleware context
+  * @brief Add a function to the current processing list to set a scalar with an unsigned 32-bit value.
+  * @param hmw        HSP middleware context.
   * @param inBuff     Input Buffer value
   * @param outBuff    Output Buffer address
   * @param ioType     User iotype information
@@ -2251,8 +2263,8 @@ hsp_core_status_t HSP_SEQ_ScaSet_u32(hsp_engine_context_t *hmw, uint32_t *inBuff
 }
 
 /**
-  * @brief Add a function to the current processing list to perform the set value for a scalar input
-  * @param hmw        HSP middleware context
+  * @brief Add a function to the current processing list to perform the set value for a scalar input.
+  * @param hmw        HSP middleware context.
   * @param inBuff     Input Buffer value
   * @param outBuff    Output Buffer address
   * @param ioType     User iotype information
@@ -2284,8 +2296,8 @@ hsp_core_status_t HSP_SEQ_ScaSet_f32(hsp_engine_context_t *hmw, float32_t *inBuf
 
 /**
   * @brief Add a function to the current processing list to perform the set value for a scalar input
-  *        with a real immediate value
-  * @param hmw        HSP middleware context
+  *        with a real immediate value.
+  * @param hmw        HSP middleware context.
   * @param valueToSet Immediate value to set
   * @param outBuff    Output Buffer address
   * @param ioType     User iotype information
@@ -2319,8 +2331,8 @@ hsp_core_status_t HSP_SEQ_ScaISet_f32(hsp_engine_context_t *hmw, float32_t value
 
 /**
   * @brief Add a function to the current processing list to perform the set value for a scalar input
-  *        with an immediate unsigned 32-bit value
-  * @param hmw        HSP middleware context
+  *        with an immediate unsigned 32-bit value.
+  * @param hmw        HSP middleware context.
   * @param valueToSet Immediate value to set
   * @param outBuff    Output Buffer address
   * @param ioType     User iotype information
@@ -2350,8 +2362,8 @@ hsp_core_status_t HSP_SEQ_ScaISet_u32(hsp_engine_context_t *hmw, uint32_t valueT
 }
 
 /**
-  * @brief Add a function to the current processing list to write a scalar value into a vector to build up a vector
-  * @param hmw         HSP middleware context
+  * @brief Add a function to the current processing list to write a scalar value into a vector to build up a vector.
+  * @param hmw         HSP middleware context.
   * @param pSrc        Input scalar Buffer address
   * @param pIdx        Current index to start writing
   * @param pDst        Output vector Buffer address
@@ -2390,6 +2402,82 @@ hsp_core_status_t HSP_SEQ_Sca2Vect_f32(hsp_engine_context_t *hmw, float32_t *pSr
   }
   return HSP_CORE_OK;
 }
+
+#if defined(HSP_CMD_SCA_POW_F32)
+/**
+  * @brief Add a function to the current processing list to perform the power function of a scalar input.
+  * @param hmw        HSP middleware context.
+  * @param pBase      Input Buffer address
+  * @param pExponent  Exponent value address
+  * @param pDst       Output Buffer address
+  * @param ioType     User iotype information
+  * @retval           Core status
+  */
+hsp_core_status_t HSP_SEQ_ScaPower_f32(hsp_engine_context_t *hmw, float32_t *pBase, float32_t *pExponent,
+                                       float32_t *pDst, uint32_t ioType)
+{
+  uint32_t encoded = 0U;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
+
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pBase, &ouAddr1,
+                               (uint32_t) pExponent, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, ouAddr3);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM3, 1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, HSP_CMD_SCA_POW_F32) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_SCA_POW_F32 */
+
+#if defined(HSP_CMD_SCA_FPOW_F32)
+/**
+  * @brief Add a function to the current processing list to perform the fast power function of a scalar input.
+  * @param hmw        HSP middleware context.
+  * @param pBase      Input Buffer address
+  * @param pExponent  Exponent value address
+  * @param pDst       Output Buffer address
+  * @param ioType     User iotype information
+  * @retval           Core status
+  */
+hsp_core_status_t HSP_SEQ_ScaFastPower_f32(hsp_engine_context_t *hmw, float32_t *pBase, float32_t *pExponent,
+                                           float32_t *pDst, uint32_t ioType)
+{
+  uint32_t encoded = 0U;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
+
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pBase, &ouAddr1,
+                               (uint32_t) pExponent, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, ouAddr3);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM3, 1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, HSP_CMD_SCA_FPOW_F32) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_SCA_FPOW_F32 */
 /**
   * @}
   */
@@ -2402,7 +2490,7 @@ hsp_core_status_t HSP_SEQ_Sca2Vect_f32(hsp_engine_context_t *hmw, float32_t *pSr
   *        of an integer.
   *        If iShift is positive, then the integer is shifted to the left.
   *        If iShift is negative then the integer is shifted to the right.
-  * @param hmw         HSP middleware context
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param iShift      Immediate value of shift
   * @param outBuff     Output Buffer address
@@ -2439,7 +2527,7 @@ hsp_core_status_t HSP_SEQ_ScaIShift_i32(hsp_engine_context_t *hmw, int32_t *inBu
   * @brief Add a function to the current processing list to perform the shift of an integer with an scalar value.
   *        If pShift is positive, then the integer is shifted to the left.
   *        If pShift is negative then the integer is shifted to the right.
-  * @param hmw         HSP middleware context
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param pShift      Input Value Buffer address
   * @param outBuff     Output Buffer address
@@ -2475,8 +2563,8 @@ hsp_core_status_t HSP_SEQ_ScaShift_i32(hsp_engine_context_t *hmw, int32_t *inBuf
 
 /**
   * @brief Add a function to the current processing list to perform the logical bitwise AND between
-  *        an 32-bit unsigned integer and an immediate 32-bit unsigned value
-  * @param hmw         HSP middleware context
+  *        an 32-bit unsigned integer and an immediate 32-bit unsigned value.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param imm         Immediate value to and
   * @param outBuff     Output Buffer address
@@ -2510,8 +2598,8 @@ hsp_core_status_t HSP_SEQ_ScaIAnd_u32(hsp_engine_context_t *hmw, uint32_t *inBuf
 
 /**
   * @brief Add a function to the current processing list to perform the logical bitwise AND between
-  *        two 32-bit unsigned integers
-  * @param hmw        HSP middleware context
+  *        two 32-bit unsigned integers.
+  * @param hmw        HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param inBuffAnd   Input Buffer value to and
   * @param outBuff     Output Buffer address
@@ -2548,8 +2636,8 @@ hsp_core_status_t HSP_SEQ_ScaAnd_u32(hsp_engine_context_t *hmw, uint32_t *inBuff
 
 /**
   * @brief Add a function to the current processing list to perform the logical bitwise OR between
-  *        an 32-bit unsigned integer and an immediate 32-bit unsigned value
-  * @param hmw        HSP middleware context
+  *        an 32-bit unsigned integer and an immediate 32-bit unsigned value.
+  * @param hmw        HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param imm         Immediate value to or
   * @param outBuff     Output Buffer address
@@ -2584,8 +2672,8 @@ hsp_core_status_t HSP_SEQ_ScaIOr_u32(hsp_engine_context_t *hmw, uint32_t *inBuff
 
 /**
   * @brief Add a function to the current processing list to perform the logical bitwise OR between
-  *        two 32-bit unsigned integers
-  * @param hmw         HSP middleware context
+  *        two 32-bit unsigned integers.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param inBuffOr    Input Buffer value to or
   * @param outBuff     Output Buffer address
@@ -2621,8 +2709,8 @@ hsp_core_status_t HSP_SEQ_ScaOr_u32(hsp_engine_context_t *hmw, uint32_t *inBuff,
 
 /**
   * @brief Add a function to the current processing list to perform the logical bitwise XOR between
-  *        an 32-bit unsigned integer and an immediate 32-bit unsigned value
-  * @param hmw         HSP middleware context
+  *        an 32-bit unsigned integer and an immediate 32-bit unsigned value.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param imm         Immediate value to or
   * @param outBuff     Output Buffer address
@@ -2656,8 +2744,8 @@ hsp_core_status_t HSP_SEQ_ScaIXor_u32(hsp_engine_context_t *hmw, uint32_t *inBuf
 
 /**
   * @brief Add a function to the current processing list to perform the logical bitwise OR between
-  *        two 32-bit unsigned integers
-  * @param hmw         HSP middleware context
+  *        two 32-bit unsigned integers.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param inBuffXor   Input Buffer value to xor
   * @param outBuff     Output Buffer address
@@ -2692,8 +2780,8 @@ hsp_core_status_t HSP_SEQ_ScaXor_u32(hsp_engine_context_t *hmw, uint32_t *inBuff
 }
 
 /**
-  * @brief Add a function to the current processing list to perform the logical bitwise NOT of 32-bit unsigned integer
-  * @param hmw         HSP middleware context
+  * @brief Add a function to the current processing list to perform the logical bitwise NOT of 32-bit unsigned integer.
+  * @param hmw         HSP middleware context.
   * @param inBuff      Input Buffer address
   * @param outBuff     Output Buffer address
   * @param ioType      User iotype information
@@ -2732,8 +2820,8 @@ hsp_core_status_t HSP_SEQ_ScaNot_u32(hsp_engine_context_t *hmw, uint32_t *inBuff
   * @{
   */
 /**
-  * @brief Add a function to the current processing list to get HSP saturation flag
-  * @param hmw         HSP middleware context
+  * @brief Add a function to the current processing list to get HSP saturation flag.
+  * @param hmw         HSP middleware context.
   * @param pDst        Result flag (uint32_t) address (0x40 for saturation)
   * @param ioType      User iotype information
   * @retval            Core status.
@@ -2759,8 +2847,8 @@ hsp_core_status_t HSP_SEQ_GetSatFlag(hsp_engine_context_t *hmw, uint32_t *pDst, 
 }
 
 /**
-  * @brief Add a function to the current processing list to clear HSP saturation flag
-  * @param hmw         HSP middleware context
+  * @brief Add a function to the current processing list to clear HSP saturation flag.
+  * @param hmw         HSP middleware context.
   * @retval            Core status.
   */
 hsp_core_status_t HSP_SEQ_ClrSatFlag(hsp_engine_context_t *hmw)
@@ -2776,8 +2864,8 @@ hsp_core_status_t HSP_SEQ_ClrSatFlag(hsp_engine_context_t *hmw)
 }
 
 /**
-  * @brief Add a function to the current processing list to add an immediate value to a global counter
-  * @param hmw         HSP middleware context
+  * @brief Add a function to the current processing list to add an immediate value to a global counter.
+  * @param hmw         HSP middleware context.
   * @param cntIdx      Counter index [0,15]
   * @param val         Value to add to counter
   * @retval            Core status.
@@ -2802,8 +2890,8 @@ hsp_core_status_t HSP_SEQ_CounterAdd(hsp_engine_context_t *hmw, uint8_t cntIdx, 
 }
 
 /**
-  * @brief Add a function to the current processing list to set an immediate value to a global counter
-  * @param hmw         HSP middleware context
+  * @brief Add a function to the current processing list to set an immediate value to a global counter.
+  * @param hmw         HSP middleware context.
   * @param cntIdx      Counter index [0,15]
   * @param val         Value to set to counter
   * @retval            Core status.
@@ -2828,8 +2916,8 @@ hsp_core_status_t HSP_SEQ_CounterSet(hsp_engine_context_t *hmw, uint8_t cntIdx, 
 }
 
 /**
-  * @brief Add a function to the current processing list to send an event to trig a processing list
-  * @param hmw           HSP middleware context
+  * @brief Add a function to the current processing list to send an event to trig a processing list.
+  * @param hmw           HSP middleware context.
   * @param listNumber    Processing list number
   * @param itf           Event generated by HDEG (0) or HSEG (1) interface
   * @retval              Core status.
@@ -2848,8 +2936,8 @@ hsp_core_status_t HSP_SEQ_SendEvt(hsp_engine_context_t *hmw, uint32_t listNumber
 }
 
 /**
-  * @brief Add a function to the current processing list to set a flag in processing list
-  * @param hmw          HSP middleware context
+  * @brief Add a function to the current processing list to set a flag in processing list.
+  * @param hmw          HSP middleware context.
   * @param flag         Flag index
   * @retval             Core status.
   */
@@ -2871,9 +2959,8 @@ hsp_core_status_t HSP_SEQ_SetFlag(hsp_engine_context_t *hmw, uint32_t flag)
 
 /**
   * @brief Add a function to the current processing list to generate a trigger pulse on one of
-  *        the hsp_trg_out[3:0] signals by simply
-  * writing into the HSP_HYP_TRGOR register
-  * @param hmw          HSP middleware context
+  *        the hsp_trg_out[3:0] signals by simply writing into the HSP_HYP_TRGOR register.
+  * @param hmw          HSP middleware context.
   * @param val          Integer value to set (must be in [1,15])
   * @retval             Core status.
   */
@@ -2894,8 +2981,8 @@ hsp_core_status_t HSP_SEQ_SetTrgo(hsp_engine_context_t *hmw, uint32_t val)
 }
 
 /**
-  * @brief Add a function to the current processing list to control the level of signal of a GPO
-  * @param hmw          HSP middleware context
+  * @brief Add a function to the current processing list to control the level of signal of a GPO.
+  * @param hmw          HSP middleware context.
   * @param fieldMask    Mask indicating which bits must be checked
   * @param fieldVal     Field value
   * @retval             Core status.
@@ -2917,8 +3004,8 @@ hsp_core_status_t HSP_SEQ_SetGpo(hsp_engine_context_t *hmw, uint32_t fieldMask, 
 
 /**
   * @brief Add a function to the current processing list to check the content of a bitfield to a reference value
-  *        and waits until the condition is false or true. A timeout value forces the function to exit the loop
-  * @param hmw          HSP middleware context
+  *        and waits until the condition is false or true. A timeout value forces the function to exit the loop.
+  * @param hmw          HSP middleware context.
   * @param regBuff      Register Buffer address
   * @param fieldMask    Mask indicating which bits must be checked
   * @param fieldVal     Field value
@@ -2956,8 +3043,8 @@ hsp_core_status_t HSP_SEQ_WaitCond(hsp_engine_context_t *hmw, uint32_t *regBuff,
 
 #if defined(__HSP_DMA__)
 /**
-  * @brief Add a function to the current processing list to select the ADC source and ADC channel filter
-  * @param hmw          HSP middleware context
+  * @brief Add a function to the current processing list to select the ADC source and ADC channel filter.
+  * @param hmw          HSP middleware context.
   * @param pAdcBufNb    Pointer on ADC data buffer number
   * @param pAdcSrc      Pointer on ADC source number
   * @param pAdcFlt      Pointer on ADC channel filter
@@ -2992,7 +3079,7 @@ hsp_core_status_t HSP_SEQ_SetAdcSrc(hsp_engine_context_t *hmw, uint32_t *pAdcBuf
 /**
   * @brief Add a function to the current processing list to perform the CRC32 computation of CROM and
   *        DROM.
-  * @param hmw            HSP middleware context
+  * @param hmw            HSP middleware context.
   * @param pState         Pointer of memory where pState[0] = CRC pState[1] = offset
   * @param pCRC           Pointer on crc computed
   * @param blockSize      Size of block
@@ -3007,7 +3094,8 @@ hsp_core_status_t HSP_SEQ_Crc32(hsp_engine_context_t *hmw, uint32_t *pState,  ui
                                 uint32_t posFEOR, uint32_t posFEOB, hsp_crc_mem_type_cmd_t memType, uint32_t ioType)
 {
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pState, &ouAddr1,
                                (uint32_t) pCRC, &ouAddr2, 0U, NULL, 2U) == HSP_IF_ERROR)
@@ -3031,8 +3119,9 @@ hsp_core_status_t HSP_SEQ_Crc32(hsp_engine_context_t *hmw, uint32_t *pState,  ui
 #endif /* __HSP_DMA__ */
 
 /**
-  * @brief Add a function to the current processing list to set the specified bitfield of a scalar to the specified value
-  * @param hmw          HSP middleware context
+  * @brief Add a function to the current processing list to set the specified bitfield of a scalar
+  *        to the specified value.
+  * @param hmw          HSP middleware context.
   * @param regBuff      Register Buffer address
   * @param fieldMask    Mask indicating which bits must be checked
   * @param fieldVal     Field value
@@ -3066,7 +3155,7 @@ hsp_core_status_t HSP_SEQ_SetBits(hsp_engine_context_t *hmw, uint32_t *regBuff, 
 /**
   * @brief Add a function to the current processing list to perform the addition of an immediate value to content
   *        of address with modulus.
-  * @param hmw         HSP middleware context
+  * @param hmw         HSP middleware context.
   * @param addr        Input Buffer address (uint32_t)
   * @param imm         Immediate value to add (uint32_t)
   * @param base        Base used for modulo (uint32_t)
@@ -3110,10 +3199,10 @@ hsp_core_status_t HSP_SEQ_ScaIModAdd_u32(hsp_engine_context_t *hmw, uint32_t *ad
 /**
   * @brief Add a function to the current processing list to perform a comparison of an input number
   *        to two thresholds (LoLim, HiLim).
-  *        If a number of consecutive elements (given by MaxCntHi) are greater than HiLim, pDst is set to +1
-  *        If a number of consecutive elements (given by MaxCntLo) are less than LoLim, pDst is set to -1
-  *        If none of the previous conditions are met, pDst is set to 0
-  * @param hmw          HSP middleware context
+  *        If a number of consecutive elements (given by MaxCntHi) are greater than HiLim, pDst is set to +1.
+  *        If a number of consecutive elements (given by MaxCntLo) are less than LoLim, pDst is set to -1.
+  *        If none of the previous conditions are met, pDst is set to 0.
+  * @param hmw          HSP middleware context.
   * @param pSrc         Input value address (float)
   * @param pDst         Res value address (int32_t)
   * @param pLim         Pointer on comparison limit [LoLim, HiLim] (float)
@@ -3127,8 +3216,11 @@ hsp_core_status_t HSP_SEQ_ScaCmpCnt_f32(hsp_engine_context_t *hmw, float32_t *pS
                                         hsp_cmp_cnt_cnt_t *pCnt, uint32_t ioType)
 {
   uint32_t encoded = 0U;
-  uint32_t ouAddr1, ouAddr2, ouAddr3;
-  uint32_t ouAddr4, ouAddr5;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
+  uint32_t ouAddr4;
+  uint32_t ouAddr5;
 
   if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
                                (uint32_t) pDst, &ouAddr2, (uint32_t) pLim, &ouAddr3, 3U) == HSP_IF_ERROR)
@@ -3157,6 +3249,221 @@ hsp_core_status_t HSP_SEQ_ScaCmpCnt_f32(hsp_engine_context_t *hmw, float32_t *pS
   }
   return HSP_CORE_OK;
 }
+
+#if defined(__HSP_DMA__)
+#if defined(HSP_CMD_SCA_OMOD_F32)
+/**
+  * @brief Add a function to the current processing list to perform an offset modulo value,
+  * in the [offset, offset + modulo] interval, which includes the left limit (offset)
+  * and excludes the right limit (offset + modulo).
+  * @param hmw         HSP middleware context.
+  * @param pSrc        Input Buffer address
+  * @param pDst        Output Buffer address
+  * @param modulo      Modulo immediate value (periodicity)
+  * @param offset      Modulo interval offset (use 0.0 to reproduce the standard Matlab modulo operator)
+  * @param ioType      User iotype information
+  * @retval            Core status
+  */
+hsp_core_status_t HSP_SEQ_ScaOffsetMod_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pDst,
+                                           float32_t modulo, float32_t offset, uint32_t ioType)
+{
+  HSP_ASSERT_DBG_PARAM(modulo > 0U);
+
+  uint32_t encoded = 0U;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
+                               (uint32_t) pDst, &ouAddr2, 0U, NULL, 2U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, (uint32_t) * ((uint32_t *) &modulo));
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM3, (uint32_t) * ((uint32_t *) &offset));
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, HSP_CMD_SCA_OMOD_F32) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_SCA_OMOD_F32 */
+
+#if defined(HSP_CMD_SCA_OMODA_F32)
+/**
+  * @brief Add a function to the current processing list to perform an offset modulo add,
+  * result nominally in the [offset, offset + modulo] interval, which includes
+  * the left limit (offset) and excludes the right limit (offset + modulo).
+  * @param hmw        HSP middleware context.
+  * @param pSrc       Input Buffer address
+  * @param pInc       Increment to be applied to the input value
+  * @param pDst       Output Buffer address
+  * @param modulo     Modulo immediate value (periodicity)
+  * @param offset     Modulo interval offset (use 0.0 to reproduce the standard Matlab modulo operator)
+  * @param ioType     User iotype information
+  * @retval           Core status
+  */
+hsp_core_status_t HSP_SEQ_ScaOffsetModAdd_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pInc,
+                                              float32_t *pDst, float32_t modulo, float32_t offset, uint32_t ioType)
+{
+  HSP_ASSERT_DBG_PARAM(modulo > 0U);
+
+  uint32_t encoded = 0U;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
+
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
+                               (uint32_t) pInc, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, ouAddr3);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM3, (uint32_t) * ((uint32_t *) &modulo));
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM4, (uint32_t) * ((uint32_t *) &offset));
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, HSP_CMD_SCA_OMODA_F32) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_SCA_OMODA_F32 */
+
+#if defined(HSP_CMD_SCA_MOD_F32)
+/**
+  * @brief Add a function to the current processing list to perform an modulo value,
+  * result in the in the [0.0, modulo] interval, which includes the left limit (0.0) and
+  * excludes the right limit (modulo).
+  * @param hmw        HSP middleware context.
+  * @param pSrc       Input Buffer address
+  * @param pDst       Output Buffer address
+  * @param modulo     Modulo immediate value (periodicity)
+  * @param ioType     User iotype information
+  * @retval           Core status
+  */
+hsp_core_status_t HSP_SEQ_ScaMod_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pDst, float32_t modulo,
+                                     uint32_t ioType)
+{
+  /* Check command size */
+  HSP_ASSERT_DBG_PARAM(modulo > 0U);
+
+  uint32_t encoded = 0U;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
+                               (uint32_t) pDst, &ouAddr2, 0U, NULL, 2U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, (uint32_t) * ((uint32_t *) &modulo));
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, HSP_CMD_SCA_MOD_F32) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_SCA_MOD_F32 */
+
+#if defined(HSP_CMD_SCA_MODA_F32)
+/**
+  * @brief Add a function to the current processing list to perform a modulo add,
+  * result in the [0.0, modulo] interval, which includes the left limit (0.0) and
+  * excludes the right limit (modulo).
+  * @param hmw        HSP middleware context.
+  * @param pSrc       Input Buffer address
+  * @param pInc       Increment to be applied to the input value
+  * @param pDst       Output Buffer address
+  * @param modulo     Modulo immediate value (periodicity)
+  * @param ioType     User iotype information
+  * @retval           Core status
+  */
+hsp_core_status_t HSP_SEQ_ScaModAdd_f32(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pInc,
+                                        float32_t *pDst, float32_t modulo, uint32_t ioType)
+{
+  HSP_ASSERT_DBG_PARAM(modulo > 0U);
+
+  uint32_t encoded = 0U;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
+
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pSrc, &ouAddr1,
+                               (uint32_t) pInc, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, ouAddr3);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM3, (uint32_t) * ((uint32_t *) &modulo));
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, HSP_CMD_SCA_MODA_F32) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_SCA_MODA_F32 */
+
+#if defined(HSP_CMD_ECC_CHECK)
+/**
+  * @brief Add a function to the current processing list to perform ECC check.
+  * @param hmw     HSP middleware context.
+  * @param pOp     ECC operation
+  * @param pCfg    Parameters struct [memAdd, nbData, refData, faultData]
+  * @param pDst    Output Buffer address
+  * @param flgpos  Flag position set by the processing function when a refresh or error injection is performed.
+  * @param ioType  User iotype information
+  * @retval        Core status
+  */
+hsp_core_status_t HSP_SEQ_EccCheck_f32(hsp_engine_context_t *hmw, uint32_t *pOp, uint32_t *pCfg,
+                                       uint32_t *pDst, uint32_t flgpos, uint32_t ioType)
+{
+  uint32_t encoded = 0U;
+  uint32_t ouAddr1;
+  uint32_t ouAddr2;
+  uint32_t ouAddr3;
+
+  if (HSP_UTILITIES_BuildParam(hmw, ioType, &encoded, (uint32_t) pOp, &ouAddr1,
+                               (uint32_t) pCfg, &ouAddr2, (uint32_t) pDst, &ouAddr3, 3U) == HSP_IF_ERROR)
+  {
+    return HSP_CORE_ERROR;
+  }
+
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM0, ouAddr1);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM1, ouAddr2);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM2, ouAddr3);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM3, flgpos);
+  HSP_HW_IF_WriteParameter(hmw->hdriver, HSP_HW_IF_PARAM15, encoded);
+
+  if (HSP_HW_IF_SendCommand(hmw->hdriver, HSP_CMD_ECC_CHECK) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
+  return HSP_CORE_OK;
+}
+#endif /* HSP_CMD_ECC_CHECK */
+#endif /* __HSP_DMA__ */
 
 /**
   * @}

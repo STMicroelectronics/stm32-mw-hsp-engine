@@ -22,24 +22,6 @@
 #include "mw_hsp_valid.h"
 #include "mw_hsp_valid_it.h"
 
-//extern hal_dma_handle_t  hgpdma1_ch7;
-//extern hal_dma_handle_t  hgpdma1_ch6;
-//extern hal_dma_handle_t  hgpdma1_ch5;
-//extern hal_dma_handle_t  hgpdma1_ch4;
-//extern hal_dma_handle_t  hgpdma1_ch1;
-//
-//extern hal_dma_handle_t  hgpdma2_ch7;
-//extern hal_dma_handle_t  hgpdma2_ch6;
-//extern hal_dma_handle_t  hgpdma2_ch5;
-//extern hal_dma_handle_t  hgpdma2_ch4;
-//extern hal_dma_handle_t  hgpdma2_ch1;
-//
-//extern hal_dma_handle_t  hgpdma3_ch7;
-//extern hal_dma_handle_t  hgpdma3_ch6;
-//extern hal_dma_handle_t  hgpdma3_ch5;
-//extern hal_dma_handle_t  hgpdma3_ch4;
-//extern hal_dma_handle_t  hgpdma3_ch1;
-
 /**
   * @brief   This function handles NMI exception.
   * @param  None

@@ -71,6 +71,12 @@ extern "C" {
   */
 #define USE_HSP_ENGINE_STREAM_BUFFER  0U
 
+/**
+  * @brief Enable the Proclist Notification IT
+  *        (0U to disable, 1U to enable)
+  */
+#define USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT  0U
+
 /* HSP Performance Monitor ---------------------------------------------------*/
 /**
   * @brief Enable the HSP Performance Monitor at boot step
@@ -98,13 +104,26 @@ extern "C" {
 /** @defgroup HSP_CONF_Exported_Macros HSP Configuration Macros
   * @{
   */
-#if !defined(UNUSED)
-#define UNUSED(X) ((void)X)      /* To avoid gcc/g++ warnings */
-#endif /* UNUSED */
-
-#if !defined(COUNTOF)
-#define COUNTOF(a)  (sizeof(a) / sizeof(*(a)))
-#endif /* COUNTOF */
+/* HSP DATA SYNCHRONIZATION --------------------------------------------------*/
+/**
+  * @brief Macro to synchronize data (uses Data Synchronization Barrier) in BRAM
+  * This macro is customizable by the user application.
+  * 3 examples of implementation are given below:
+  *   1- no synchronization (default)
+  *      #define HSP_DATA_SYNCHRONIZATION()  __NOP()
+  *   2- Synchronization using with Data Synchronization Barrier
+  *       #define HSP_DATA_SYNCHRONIZATION()  \
+  *         do {                              \
+  *           __DSB();                        \
+  *         } while (0);
+  *   3- User implementation
+  *       #define HSP_DATA_SYNCHRONIZATION()    \
+  *         do {                                \
+  *           ... User synchronization code ... \
+  *           ...                               \
+  *         } while (0);
+  */
+#define HSP_DATA_SYNCHRONIZATION()  __NOP()
 
 /**
   * @brief Enable the load of Plugin (0U to disable, 1U to enable)

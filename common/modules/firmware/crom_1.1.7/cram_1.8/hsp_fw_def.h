@@ -2,7 +2,7 @@
   ******************************************************************************************
   * @file hsp_fw_def.h
   * @brief HSP FW header file for hsp_fw_def.h
-  * Generated file for HSP users FW version 1.1.10  -- 2026-03-20 15:44:19 --
+  * Generated file for HSP users FW version 1.1.7  -- 2026-09-02 14:12:02 --
   *
   ******************************************************************************************
   * \attention
@@ -28,10 +28,12 @@
 /*
  * HSP FW version defines
  */
+#define HSP_FW_VERSION      0x01107108U /*!< HSP FW version (HWl.RomMaj.RomMin.RamMaj.RamMin) */
+#define HSP_FW_VERSION_CRAM 0x00000108U /*!< HSP FW CRAM version (RamMaj.RamMin) */
+#define HSP_FW_VERSION_CROM 0x01107000U /*!< HSP FW CROM version (HWl.RomMaj.RomMin) */
 
-#define HSP_FW_VERSION      0x0110a107U /*!< HSP FW version (HWl.RomMaj.RomMin.RamMaj.RamMin) */
-#define HSP_FW_VERSION_CRAM 0x00000107U /*!< HSP FW CRAM version (RamMaj.RamMin) */
-#define HSP_FW_VERSION_CROM 0x0110a000U /*!< HSP FW CROM version (HWl.RomMaj.RomMin) */
+
+
 
 
 /** @addtogroup HSP
@@ -82,6 +84,7 @@ enum HSP_KernelNameDef
   HSP_KER_CONV_F32, /*!< Convolution */
   HSP_KER_CORR_F32, /*!< Correlation */
   HSP_KER_WINSYM_F32, /*!< Window symmetric kernel */
+  HSP_KER_WINPER_F32, /*!< Window permetric kernel */
   /* Vector related functions */
   HSP_KER_VEC_ADD_F32, /*!< Element-wise summation of a vector */
   HSP_KER_VEC_SUB_F32, /*!< Element-wise subtraction of a vector */
@@ -345,6 +348,8 @@ enum HSP_KernelNameDef
 #define HSP_CMD_CORR_F32        (HSP_KER_CORR_F32 | HSP_KER_IIOSS_INIT | HSP_KER_STIA_MSK)
 /** Window symmetric kernel */
 #define HSP_CMD_WINSYM_F32      (HSP_KER_WINSYM_F32 | HSP_KER_IIOSS_INIT | HSP_KER_STIA_MSK)
+/** Window periodic kernel */
+#define HSP_CMD_WINPER_F32      (HSP_KER_WINPER_F32 | HSP_KER_IIOSS_INIT | HSP_KER_STIA_MSK)
 /** FLTBANK filter */
 #define HSP_CMD_FLTBANK_F32     (HSP_KER_FLTBANK_F32 | HSP_KER_FLT_INIT | HSP_KER_STIN_MSK)
 
@@ -676,6 +681,8 @@ enum HSP_KernelNameDef
 #define HSP_DIRECT_CMD_CORR_F32                ((HSP_DC_START + ((HSP_KER_CORR_F32) * 2U)) * 4U)
 /** Window symmetric kernel */
 #define HSP_DIRECT_CMD_WINSYM_F32              ((HSP_DC_START + ((HSP_KER_WINSYM_F32) * 2U)) * 4U)
+/** Window periodic kernel */
+#define HSP_DIRECT_CMD_WINPER_F32              ((HSP_DC_START + ((HSP_KER_WINPER_F32) * 2U)) * 4U)
 /** FLTBANK filter */
 #define HSP_DIRECT_CMD_FLTBANK_F32             ((HSP_DC_START + ((HSP_KER_FLTBANK_F32) * 2U)) * 4U)
 /** FLTBANK filter with external coeffs */
@@ -917,6 +924,7 @@ enum HSP_KernelNameDef
 
 /* IOTYPE for scalar immediate value */
 #define HSP_IOTYPE_IMM  0x1000U /*!< Scalar parameter is an immediate */
+
 
 
 /* BUFFx registers offset addresses */

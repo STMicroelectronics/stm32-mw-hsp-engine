@@ -60,7 +60,7 @@ typedef enum
   {                                                               \
     if (AssertFailedCounter != AssertFailedCounterExpected)       \
     {                                                             \
-      VALIDATION_CHECK_FAIL(__LINE__); goto __goto_end;           \
+      VALIDATION_CHECK_FAIL_GOTO(__LINE__, __goto_end);           \
     }                                                             \
     assert_failed_counter_previous = AssertFailedCounterExpected; \
   }

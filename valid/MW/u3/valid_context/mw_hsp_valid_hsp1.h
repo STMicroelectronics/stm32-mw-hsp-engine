@@ -13,6 +13,7 @@
   *
   ******************************************************************************
   */
+
 /* Define to prevent recursive inclusion -------------------------------------*/
 #ifndef MW_HSP_VAID_HSP1_H
 #define MW_HSP_VAID_HSP1_H
@@ -22,19 +23,21 @@ extern "C" {
 #endif /* __cplusplus */
 
 /* Includes ------------------------------------------------------------------*/
-#include "stm32u3xx_hal.h"
-#define hal_hsp_handle_t  HSP_HandleTypeDef
+#include "mw_hsp_valid_conf.h"
 
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-/* Private define ------------------------------------------------------------*/
+/* DMA functions aliases */
+#define hsp_proclist_trgin_dma_init    mx_gpdma1_ch1_init
+#define hsp_proclist_trgin_dma_start   mx_gpdma1_ch1_start
+#define hsp_proclist_trgin_dma_deinit  mx_gpdma1_ch1_deinit
 
+#define hsp_tsc_init_dma    mx_gpdma1_ch1_init
+#define hsp_tsc_start_dma   mx_gpdma1_ch1_start
+#define hsp_tsc_deinit_dma  mx_gpdma1_ch1_deinit
 
-/**
-  * @brief System Clock Configuration
-  * @retval None
-  */
-void SystemClock_Config(void);
+/* Exported variables --------------------------------------------------------*/
+/* Exported functions --------------------------------------------------------*/
 
 /**
   * @brief mx_hsp1_hal init function
@@ -54,14 +57,13 @@ void mw_hsp_valid_hsp1_hal_deinit(void);
   */
 hal_hsp_handle_t *mw_hsp_valid_hsp1_hal_gethandle(void);
 
+
+
+
 /******************************************************************************/
 /*                     HSP global non-secure interrupt                        */
 /******************************************************************************/
 void HSP1_IRQHandler(void);
-void HSP1_ERR_IRQHandler(void);
-void HSP1_EVT_IRQHandler(void);
-void HSP1_FWEVT_IRQHandler(void);
-
 
 #ifdef __cplusplus
 }

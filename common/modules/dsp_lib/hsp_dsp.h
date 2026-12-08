@@ -142,10 +142,10 @@ typedef struct
   */
 typedef struct
 {
-  uint16_t numStages;                  /*!<  number of stages in the filter. */
-  float32_t *pState;                   /*!<  points to the state variable array. The array is of length 1. */
-  float32_t *pkCoeffs;                 /*!<  points to the reflection coefficient array. The array is of length numStages. */
-  float32_t *pvCoeffs;                 /*!<  points to the ladder coefficient array. The array is of length numStages+1. */
+  uint16_t numStages;      /*!<  number of stages in the filter. */
+  float32_t *pState;       /*!<  points to the state variable array. The array is of length 1. */
+  float32_t *pkCoeffs;     /*!<  points to the reflection coefficient array. The array is of length numStages. */
+  float32_t *pvCoeffs;     /*!<  points to the ladder coefficient array. The array is of length numStages+1. */
 } stm32_hsp_iir_lattice_instance_f32;
 
 /**
@@ -250,12 +250,12 @@ __STATIC_FORCEINLINE void stm32_hsp_fir_f32(stm32_hsp_fir_instance_f32 *fir_inst
   * @param  pDst          points to the block of output data
   * @param  blockSize     number of samples to process
   */
-__STATIC_FORCEINLINE void stm32_hsp_fir_decimate_f32(stm32_hsp_fir_decimate_instance_f32 *fir_instance, float32_t *pSrc,
-                                                     float32_t *pDst, uint32_t blockSize)
+__STATIC_FORCEINLINE void stm32_hsp_fir_decimate_f32(stm32_hsp_fir_decimate_instance_f32 *fir_instance,
+                                                     float32_t *pSrc, float32_t *pDst, uint32_t blockSize)
 {
   HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle,
                           (uint32_t)((hsp_hw_if_fir_decimate_filter_state_t *)((uint32_t) * ((uint32_t *)(&
-                                                                               (fir_instance)->pState[0]))))->dirCmd);
+                          (fir_instance)->pState[0]))))->dirCmd);
   HSP_ACC_FirDecimate_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)((fir_instance)->pCoeffs),
                                  ((hsp_filter_state_identifier_t) * ((uint32_t *)(&(fir_instance)->pState[0]))),
                                  (uint32_t)pDst, blockSize, (uint32_t)((fir_instance)->M));
@@ -344,8 +344,8 @@ __STATIC_FORCEINLINE void stm32_hsp_lms_f32(stm32_hsp_lms_instance_f32 *lms_inst
 {
   HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_LMS_F32);
   HSP_ACC_Lms_WriteParam(stm32_cmsis_handle, (uint32_t)pSrc, (uint32_t)((lms_instance)->pCoeffs),
-                         ((hsp_filter_state_identifier_t) * ((uint32_t *)(&(lms_instance)->pState[0]))), (uint32_t)pOut,
-                         (uint32_t)pRef, (uint32_t)pErr, blockSize, ((lms_instance)->mu));
+                         ((hsp_filter_state_identifier_t) * ((uint32_t *)(&(lms_instance)->pState[0]))),
+                         (uint32_t)pOut, (uint32_t)pRef, (uint32_t)pErr, blockSize, ((lms_instance)->mu));
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
 }
 
@@ -451,8 +451,8 @@ __STATIC_FORCEINLINE void stm32_hsp_cmplx_mult_cmplx_f32(float32_t *pSrcA, float
   * @param  pCmplxDst    points to the complex output vector
   * @param  numSamples   number of samples in each vector
   */
-__STATIC_FORCEINLINE void stm32_hsp_cmplx_mult_real_f32(float32_t *pSrcCmplx, float32_t *pSrcReal, float32_t *pCmplxDst,
-                                                        uint32_t numSamples)
+__STATIC_FORCEINLINE void stm32_hsp_cmplx_mult_real_f32(float32_t *pSrcCmplx, float32_t *pSrcReal,
+                                                        float32_t *pCmplxDst, uint32_t numSamples)
 {
   HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_CMPLX_RMUL_F32);
   HSP_ACC_VectIIOS_WriteParam(stm32_cmsis_handle, (uint32_t)pSrcCmplx, (uint32_t)pSrcReal, (uint32_t)pCmplxDst,
@@ -838,8 +838,8 @@ __STATIC_FORCEINLINE stm32_hsp_status stm32_hsp_mat_inverse_f32(stm32_hsp_matrix
     return STM32_HSP_MATH_SIZE_MISMATCH;
   }
   HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_MAT_INV_F32);
-  HSP_ACC_MatInv_WriteParam(stm32_cmsis_handle, (uint32_t)((pSrc)->pData), (uint32_t)((pDst)->pData), ((pDst)->numCols),
-                            ((pDst)->numRows));
+  HSP_ACC_MatInv_WriteParam(stm32_cmsis_handle, (uint32_t)((pSrc)->pData), (uint32_t)((pDst)->pData),
+                            ((pDst)->numCols), ((pDst)->numRows));
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
   if (HSP_HW_IF_READ_PARAMR0() != 0)
   {
@@ -852,8 +852,8 @@ __STATIC_FORCEINLINE stm32_hsp_status stm32_hsp_mat_inverse_f32(stm32_hsp_matrix
                                                                 stm32_hsp_matrix_instance_f32 *pDst)
 {
   HSP_HW_IF_WRITE_DCMDIDR(stm32_cmsis_handle, HSP_DIRECT_CMD_MAT_INV_F32);
-  HSP_ACC_MatInv_WriteParam(stm32_cmsis_handle, (uint32_t)((pSrc)->pData), (uint32_t)((pDst)->pData), ((pDst)->numCols),
-                            ((pDst)->numRows));
+  HSP_ACC_MatInv_WriteParam(stm32_cmsis_handle, (uint32_t)((pSrc)->pData), (uint32_t)((pDst)->pData),
+                            ((pDst)->numCols), ((pDst)->numRows));
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(stm32_cmsis_handle);
   if (HSP_HW_IF_ReadParameter(&(stm32_cmsis_handle->hw_if_ctx), 0U) != 0)
   {

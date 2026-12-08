@@ -84,8 +84,14 @@ hsp_core_status_t HSP_SEQ_Iir2p2z_f32(hsp_engine_context_t *hmw, float32_t *inBu
                                       hsp_filter_state_identifier_t staBuff, float32_t *outBuff, uint32_t ioType);
 hsp_core_status_t HSP_SEQ_WinSym_f32(hsp_engine_context_t *hmw, float32_t *inABuff, float32_t *inBBuff,
                                      float32_t *outBuff, uint32_t sizeW, uint32_t sizeD0, uint32_t ioType);
+#if defined(HSP_CMD_WINPER_F32)
+hsp_core_status_t HSP_SEQ_WinPer_f32(hsp_engine_context_t *hmw, float32_t *inABuff, float32_t *inBBuff,
+                                     float32_t *outBuff, uint32_t sizeW, uint32_t sizeD0, uint32_t ioType);
+#endif /* HSP_CMD_WINPER_F32 */
 #if defined(__HSP_DMA__)
 hsp_core_status_t HSP_SEQ_Iir4p4z_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *coefBuff,
+                                      hsp_filter_state_identifier_t staBuff, float32_t *outBuff, uint32_t ioType);
+hsp_core_status_t HSP_SEQ_Iir5p5z_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *coefBuff,
                                       hsp_filter_state_identifier_t staBuff, float32_t *outBuff, uint32_t ioType);
 hsp_core_status_t HSP_SEQ_FltBankExtC_f32(hsp_engine_context_t *hmw, float32_t *spectrCol, uint32_t *startIdx,
                                           uint32_t *idxSize, float32_t *coef, float32_t *fltbankCol,

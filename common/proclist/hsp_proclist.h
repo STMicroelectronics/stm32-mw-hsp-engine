@@ -49,10 +49,10 @@ extern "C" {
 #define HSP_SEQ_TASK_COMPARATOR_2  2U
 #define HSP_SEQ_TASK_COMPARATOR_3  3U
 
-#define HSP_TRGO_0  (0x01UL << 0U)
-#define HSP_TRGO_1  (0x01UL << 1U)
-#define HSP_TRGO_2  (0x01UL << 2U)
-#define HSP_TRGO_3  (0x01UL << 3U)
+#define HSP_SEQ_TRGO_0  (0x01UL << 0U)
+#define HSP_SEQ_TRGO_1  (0x01UL << 1U)
+#define HSP_SEQ_TRGO_2  (0x01UL << 2U)
+#define HSP_SEQ_TRGO_3  (0x01UL << 3U)
 
 /** @defgroup HSP_Processing_Function_Event_Interrupts_Constants HSP Processing Function Event Interrupts Constants
   * @{
@@ -104,7 +104,7 @@ extern "C" {
   * @{
   */
 /**
-  * @brief   Convert an event id number to a bit mask value
+  * @brief   Convert an event id number to a bit mask value.
   * @param   evt_id  value in range [0..31]
   * @return  bitmask value
   */
@@ -119,15 +119,15 @@ extern "C" {
   */
 typedef enum
 {
-  HSP_SEQ_EVENT_1 = 1U,
-  HSP_SEQ_EVENT_2 = 2U,
-  HSP_SEQ_EVENT_3 = 3U,
-  HSP_SEQ_EVENT_4 = 4U,
-  HSP_SEQ_EVENT_5 = 5U,
-  HSP_SEQ_EVENT_6 = 6U,
-  HSP_SEQ_EVENT_7 = 7U,
-  HSP_SEQ_EVENT_8 = 8U,
-  HSP_SEQ_EVENT_9 = 9U,
+  HSP_SEQ_EVENT_1  = 1U,
+  HSP_SEQ_EVENT_2  = 2U,
+  HSP_SEQ_EVENT_3  = 3U,
+  HSP_SEQ_EVENT_4  = 4U,
+  HSP_SEQ_EVENT_5  = 5U,
+  HSP_SEQ_EVENT_6  = 6U,
+  HSP_SEQ_EVENT_7  = 7U,
+  HSP_SEQ_EVENT_8  = 8U,
+  HSP_SEQ_EVENT_9  = 9U,
   HSP_SEQ_EVENT_10 = 10U,
   HSP_SEQ_EVENT_11 = 11U,
   HSP_SEQ_EVENT_12 = 12U,
@@ -214,7 +214,7 @@ hsp_core_status_t HSP_SEQ_EVENT_SetConfig_StreamBuffer(hsp_engine_context_t *hmw
                                                        const hsp_seq_event_stream_buffer_config_t *p_config);
 
 volatile uint32_t *HSP_SEQ_STREAM_GetBufferAddress(hsp_engine_context_t *hmw, uint32_t stream_buffer_id);
-
+volatile uint32_t *HSP_SEQ_STREAM_GetBufferAddressFromPLID(hsp_engine_context_t *hmw, uint32_t pl_id);
 hsp_core_status_t HSP_SEQ_STREAM_Buffer_Start(hsp_engine_context_t *hmw, uint32_t stream_buffer_id,
                                               const int32_t *p_buffer, uint32_t buffer_size);
 
@@ -247,13 +247,13 @@ uint32_t HSP_SEQ_RecordPLHook(hsp_engine_context_t *hmw);
   * @}
   */
 
-/** @defgroup HSP_PROCLIST_Exported_Functions_Group3 HSP Processing List Notificiation Management
+/** @defgroup HSP_PROCLIST_Exported_Functions_Group3 HSP Processing List Notification Management
   * @{
   */
-#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION == 1U)
+#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT == 1U)
 hsp_core_status_t HSP_SEQ_EnableProclistNotificationIT(const hsp_engine_context_t *hmw, uint32_t interrupts);
 hsp_core_status_t HSP_SEQ_DisableProclistNotificationIT(const hsp_engine_context_t *hmw, uint32_t interrupts);
-#endif /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION */
+#endif /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT */
 hsp_core_status_t HSP_SEQ_PollForProclistNotification(const hsp_engine_context_t *hmw,
                                                       uint32_t interrupts, uint32_t timeout_ms);
 
@@ -264,10 +264,10 @@ hsp_core_status_t HSP_SEQ_PollForProclistNotification(const hsp_engine_context_t
 /** @defgroup HSP_PROCLIST_Exported_Functions_Group4 HSP Processing List Callback
   * @{
   */
-#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION == 1U)
+#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT == 1U)
 hsp_core_status_t HSP_SEQ_RegisterProcListEventsCallback(hsp_engine_context_t *hmw,
                                                          p_hsp_engine_one_param_cb_t p_callback);
-#endif /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION */
+#endif /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT */
 
 #if defined(USE_HSP_ENGINE_STREAM_BUFFER) && (USE_HSP_ENGINE_STREAM_BUFFER == 1U)
 hsp_core_status_t HSP_SEQ_RegisterStreamBufferWriteCpltCallback(hsp_engine_context_t *hmw,
@@ -275,6 +275,7 @@ hsp_core_status_t HSP_SEQ_RegisterStreamBufferWriteCpltCallback(hsp_engine_conte
 hsp_core_status_t HSP_SEQ_RegisterStreamBufferReadCpltCallback(hsp_engine_context_t *hmw,
                                                                p_hsp_engine_one_param_cb_t p_callback);
 #endif /* USE_HSP_ENGINE_STREAM_BUFFER */
+
 /**
   * @}
   */

@@ -27,7 +27,11 @@
 /* Exported constants --------------------------------------------------------*/
 /* Exported macro ------------------------------------------------------------*/
 /* Exported functions ------------------------------------------------------- */
-uint32_t MW_HSP_E_Test_AssertDbgParam(void);
+uint32_t MW_HSP_E_Test_AssertDbgParam_core(void);
+uint32_t MW_HSP_E_Test_AssertDbgParam_bram(void);
+uint32_t MW_HSP_E_Test_AssertDbgParam_seq(void);
+uint32_t MW_HSP_E_Test_AssertDbgParam_monitor(void);
+
 uint32_t MW_HSP_E_Test_AssertDbgParam_interfaces(void);
 
 #endif /* MW_HSP_VALID_E_ASSERT_H */

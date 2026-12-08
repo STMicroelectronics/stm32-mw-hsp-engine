@@ -140,8 +140,8 @@ hsp_core_status_t HSP_SEQ_EVENT_SetConfig_StreamBuffer(hsp_engine_context_t *hmw
   HSP_ASSERT_DBG_STATE(hmw->global_state, (uint32_t)HSP_CORE_STATE_IDLE);
 
   if (HSP_HW_IF_SEQ_EVENT_SetConfig_StreamBuffer(hmw->hdriver, (uint32_t)evt_id,
-                                                 p_config->instance, (uint32_t)p_config->direction, p_config->sync,
-                                                 p_config->evt_sync) != HSP_IF_OK)
+                                                 p_config->instance, (uint32_t)p_config->direction, (uint32_t)p_config->sync,
+                                                 (uint32_t)p_config->evt_sync) != HSP_IF_OK)
   {
     return HSP_CORE_ERROR;
   }
@@ -163,6 +163,19 @@ volatile uint32_t *HSP_SEQ_STREAM_GetBufferAddress(hsp_engine_context_t *hmw, ui
 }
 
 /**
+  * @brief Retrieve the Stream Buffer Address from the processing list identifier.
+  * @param  hmw    Pointer to a @ref hsp_engine_context_t.
+  * @param  pl_id  Processing List identifier.
+  * @return Stream Buffer Address or NULL if incorrect processing list identifier.
+  */
+volatile uint32_t *HSP_SEQ_STREAM_GetBufferAddressFromPLID(hsp_engine_context_t *hmw, uint32_t pl_id)
+{
+  HSP_ASSERT_DBG_PARAM((hmw != NULL));
+
+  return HSP_HW_IF_SEQ_STREAM_GetBufferAddressFromPLID(hmw->hdriver, pl_id);
+}
+
+/**
   * @brief Transmit the Application RX/TX buffer to the MW to link to a STREAM Buffer.
   * @param  hmw               Pointer to a @ref hsp_engine_context_t.
   * @param  stream_buffer_id  Stream Buffer ID.
@@ -179,7 +192,10 @@ hsp_core_status_t HSP_SEQ_STREAM_Buffer_Start(hsp_engine_context_t *hmw, uint32_
 
   HSP_ASSERT_DBG_STATE(hmw->global_state, (uint32_t)HSP_CORE_STATE_IDLE);
 
-  HSP_HW_IF_SEQ_STREAM_Buffer_Start(&(hmw->hw_if_ctx), stream_buffer_id, p_buffer, buffer_size);
+  if (HSP_HW_IF_SEQ_STREAM_Buffer_Start(&(hmw->hw_if_ctx), stream_buffer_id, p_buffer, buffer_size) != HSP_IF_OK)
+  {
+    return HSP_CORE_ERROR;
+  }
 
   return HSP_CORE_OK;
 }
@@ -263,6 +279,7 @@ hsp_core_status_t HSP_SEQ_STREAM_Disable(hsp_engine_context_t *hmw)
 
   return HSP_CORE_OK;
 }
+
 #endif /* USE_HSP_ENGINE_STREAM_BUFFER */
 
 /**
@@ -282,7 +299,7 @@ hsp_core_status_t HSP_SEQ_EVENT_SetConfig_Trigger(hsp_engine_context_t *hmw, hsp
   HSP_ASSERT_DBG_STATE(hmw->global_state, (uint32_t)HSP_CORE_STATE_IDLE);
 
   if (HSP_HW_IF_SEQ_EVENT_SetConfig_Trigger(&(hmw->hw_if_ctx), (uint32_t)evt_id, p_config->source,
-                                            p_config->polarity, p_config->evt_sync) != HSP_IF_OK)
+                                            (uint32_t)p_config->polarity, (uint32_t)p_config->evt_sync) != HSP_IF_OK)
   {
     return HSP_CORE_ERROR;
   }
@@ -454,7 +471,7 @@ __weak uint32_t HSP_SEQ_RecordPLHook(hsp_engine_context_t *hmw)
 /** @addtogroup HSP_PROCLIST_Exported_Functions_Group3
   * @{
   */
-#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION == 1U)
+#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT == 1U)
 /**
   * @brief  Enable Processing Function Event Interrupts.
   * @param  hmw         Pointer to a @ref hsp_engine_context_t.
@@ -562,6 +579,7 @@ hsp_core_status_t HSP_SEQ_DisableProclistNotificationIT(const hsp_engine_context
 
   return HSP_CORE_OK;
 }
+#endif /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT */
 
 /**
   * @brief  Poll until selected Processing Function Event Flags are triggered.
@@ -619,7 +637,6 @@ hsp_core_status_t HSP_SEQ_PollForProclistNotification(const hsp_engine_context_t
 
   return HSP_CORE_OK;
 }
-#endif /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION */
 
 /**
   * @}
@@ -629,7 +646,7 @@ hsp_core_status_t HSP_SEQ_PollForProclistNotification(const hsp_engine_context_t
 /** @addtogroup HSP_PROCLIST_Exported_Functions_Group4
   * @{
   */
-#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION == 1U)
+#if defined(USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT) && (USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT == 1U)
 /**
   * @brief  Register a User HSP callback for Processing List Notification by interrupt.
   * @param  hmw  Pointer to a @ref hsp_engine_context_t.
@@ -649,7 +666,7 @@ hsp_core_status_t HSP_SEQ_RegisterProcListEventsCallback(hsp_engine_context_t *h
 
   return HSP_CORE_OK;
 }
-#endif /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION */
+#endif /* USE_HSP_ENGINE_PROCLIST_NOTIFICATION_IT */
 
 #if defined(USE_HSP_ENGINE_STREAM_BUFFER) && (USE_HSP_ENGINE_STREAM_BUFFER == 1U)
 /**
@@ -691,6 +708,7 @@ hsp_core_status_t HSP_SEQ_RegisterStreamBufferReadCpltCallback(hsp_engine_contex
 
   return HSP_CORE_OK;
 }
+
 #endif /* USE_HSP_ENGINE_STREAM_BUFFER */
 
 /**

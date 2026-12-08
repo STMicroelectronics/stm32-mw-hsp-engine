@@ -1,7 +1,7 @@
 /**
   ******************************************************************************
   * @file    hsp_direct_command.h
-  * @brief   Header file for hsp_direct_command.c
+  * @brief   Header file for hsp_direct_command.c.
   ******************************************************************************
   * @attention
   *
@@ -31,7 +31,6 @@ extern "C" {
 #include "hsp_bram_if.h"
 #include "hsp_fw_def.h"
 #include "hsp_private_def.h"
-
 
 /** @addtogroup HSP_ENGINE
   * @{
@@ -139,7 +138,7 @@ void HSP_ACC_Counter_WriteParam(hsp_engine_context_t *hmw, uint32_t cntIdx, uint
   * @{
   */
 /**
-  * @brief Direct function to perform an in-place FFT transform of a real vector
+  * @brief Direct function to perform an in-place FFT transform of a real vector.
   * @param hmw        HSP middleware context
   * @param buff       Input and output Buffer
   * @param log2Nbp    log2(number of FFT point)
@@ -151,13 +150,13 @@ __STATIC_FORCEINLINE void HSP_ACC_Rfft_f32(hsp_engine_context_t *hmw, float32_t 
                                            uint8_t ifftFlag, uint8_t bitrev, hsp_type_rfft_cmd_t fftVariant)
 {
   HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_RFFT_F32);
-  HSP_ACC_Rfft_WriteParam(hmw, buff, (uint32_t)log2Nbp, ifftFlag, bitrev, (uint32_t)fftVariant);
+  HSP_ACC_Rfft_WriteParam(hmw, buff, (uint32_t)log2Nbp, ifftFlag, bitrev, (uint8_t)fftVariant);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
 }
 
 
 /**
-  * @brief Direct function to perform an in-place FFT transform of a complex vector
+  * @brief Direct function to perform an in-place FFT transform of a complex vector.
   * @param hmw        HSP middleware context
   * @param buff       Input and output Buffer
   * @param log2Nbp    log2(number of FFT complex point)
@@ -173,7 +172,7 @@ __STATIC_FORCEINLINE void HSP_ACC_Fft_f32(hsp_engine_context_t *hmw, float32_t *
 }
 
 /**
-  * @brief Direct function to perform an in-place DCT transform of a real vector
+  * @brief Direct function to perform an in-place DCT transform of a real vector.
   * @param hmw      HSP middleware context
   * @param buff     Input and output Buffer
   * @param log2Nbp  log2(number of FFT point)
@@ -186,7 +185,7 @@ __STATIC_FORCEINLINE void HSP_ACC_Dct_f32(hsp_engine_context_t *hmw, float32_t *
 }
 
 /**
-  * @brief Direct function to perform an in-place inverse DCT transform of a real vector
+  * @brief Direct function to perform an in-place inverse DCT transform of a real vector.
   * @param hmw      HSP middleware context
   * @param buff     Input and output Buffer
   * @param log2Nbp  log2(number of FFT point)
@@ -207,11 +206,11 @@ __STATIC_FORCEINLINE void HSP_ACC_IDct_f32(hsp_engine_context_t *hmw, float32_t 
   * @{
   */
 /**
-  * @brief Direct function to perform element-wise absolute value of a real vector
+  * @brief Direct function to perform element-wise absolute value of a real vector.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectAbs_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
                                               uint32_t nbSamples)
@@ -222,12 +221,12 @@ __STATIC_FORCEINLINE void HSP_ACC_VectAbs_f32(hsp_engine_context_t *hmw, float32
 }
 
 /**
-  * @brief Direct function to perform the addition of two real vectors
+  * @brief Direct function to perform the addition of two real vectors.
   * @param hmw        HSP middleware context
   * @param inABuff    Input A Buffer address
   * @param inBBuff    Input B Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectAdd_f32(hsp_engine_context_t *hmw, float32_t *inABuff, float32_t *inBBuff,
                                               float32_t *outBuff, uint32_t nbSamples)
@@ -238,11 +237,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectAdd_f32(hsp_engine_context_t *hmw, float32
 }
 
 /**
-  * @brief Direct function to compute average value of a real vector
+  * @brief Direct function to compute average value of a real vector.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectAvg_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
                                               uint32_t nbSamples)
@@ -253,11 +252,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectAvg_f32(hsp_engine_context_t *hmw, float32
 }
 
 /**
-  * @brief Direct function to perform copy of a real vector
+  * @brief Direct function to perform copy of a real vector.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectCopy_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
                                                uint32_t nbSamples)
@@ -268,11 +267,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectCopy_f32(hsp_engine_context_t *hmw, float3
 }
 
 /**
-  * @brief Direct function to perform copy of a 32-bit int vector
+  * @brief Direct function to perform copy of a 32-bit int vector.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectCopy_u32(hsp_engine_context_t *hmw, uint32_t *inBuff, uint32_t *outBuff,
                                                uint32_t nbSamples)
@@ -283,11 +282,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectCopy_u32(hsp_engine_context_t *hmw, uint32
 }
 
 /**
-  * @brief Direct function to compute the element-wise cosine of a real vector
+  * @brief Direct function to compute the element-wise cosine of a real vector.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectCos_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
                                               uint32_t nbSamples)
@@ -298,12 +297,12 @@ __STATIC_FORCEINLINE void HSP_ACC_VectCos_f32(hsp_engine_context_t *hmw, float32
 }
 
 /**
-  * @brief Direct function to perform element-wise division of a real vector
+  * @brief Direct function to perform element-wise division of a real vector.
   * @param hmw        HSP middleware context
   * @param inABuff    Input A Buffer address
   * @param inBBuff    Input B Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectDiv_f32(hsp_engine_context_t *hmw, float32_t *inABuff, float32_t *inBBuff,
                                               float32_t *outBuff, uint32_t nbSamples)
@@ -314,12 +313,12 @@ __STATIC_FORCEINLINE void HSP_ACC_VectDiv_f32(hsp_engine_context_t *hmw, float32
 }
 
 /**
-  * @brief Direct function to perform the dot product of two real vectors
+  * @brief Direct function to perform the dot product of two real vectors.
   * @param hmw        HSP middleware context
   * @param inABuff    Input A Buffer address
   * @param inBBuff    Input B Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectDotProd_f32(hsp_engine_context_t *hmw, float32_t *inABuff,
                                                   float32_t *inBBuff, float32_t *outBuff, uint32_t nbSamples)
@@ -330,12 +329,12 @@ __STATIC_FORCEINLINE void HSP_ACC_VectDotProd_f32(hsp_engine_context_t *hmw, flo
 }
 
 /**
-  * @brief Direct function to find value and position of the absolute biggest element of a real vector
+  * @brief Direct function to find value and position of the absolute biggest element of a real vector.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outVal     Output max_value address
   * @param outIdx     Output max_pos address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectAbsMax_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outVal,
                                                  uint32_t *outIdx, uint32_t nbSamples)
@@ -346,12 +345,12 @@ __STATIC_FORCEINLINE void HSP_ACC_VectAbsMax_f32(hsp_engine_context_t *hmw, floa
 }
 
 /**
-  * @brief Direct function to find value and position of the biggest element of a real vector
+  * @brief Direct function to find value and position of the biggest element of a real vector.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outVal     Output max_value address
   * @param outIdx     Output max_pos address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectMax_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outVal,
                                               uint32_t *outIdx, uint32_t nbSamples)
@@ -362,12 +361,12 @@ __STATIC_FORCEINLINE void HSP_ACC_VectMax_f32(hsp_engine_context_t *hmw, float32
 }
 
 /**
-  * @brief Direct function to find value and position of the smallest element of a real vector
+  * @brief Direct function to find value and position of the smallest element of a real vector.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outVal     Output min_value address
   * @param outIdx     Output min_pos address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectMin_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outVal,
                                               uint32_t *outIdx, uint32_t nbSamples)
@@ -378,12 +377,12 @@ __STATIC_FORCEINLINE void HSP_ACC_VectMin_f32(hsp_engine_context_t *hmw, float32
 }
 
 /**
-  * @brief Direct function to perform element-wise multiplication of two real vectors
+  * @brief Direct function to perform element-wise multiplication of two real vectors.
   * @param hmw        HSP middleware context
   * @param inABuff    Input A Buffer address
   * @param inBBuff    Input B Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectMul_f32(hsp_engine_context_t *hmw, float32_t *inABuff, float32_t *inBBuff,
                                               float32_t *outBuff, uint32_t nbSamples)
@@ -394,12 +393,12 @@ __STATIC_FORCEINLINE void HSP_ACC_VectMul_f32(hsp_engine_context_t *hmw, float32
 }
 
 /**
-  * @brief Direct function to add an offset real value to each element of a real vector
+  * @brief Direct function to add an offset real value to each element of a real vector.
   * @param hmw        HSP middleware context
   * @param inABuff    Input A Buffer address
   * @param inBBuff    Offset to add Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectOffset_f32(hsp_engine_context_t *hmw, float32_t *inABuff, float32_t *inBBuff,
                                                  float32_t *outBuff, uint32_t nbSamples)
@@ -410,11 +409,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectOffset_f32(hsp_engine_context_t *hmw, floa
 }
 
 /**
-  * @brief Direct function to compute the RMS (Root Mean Square) value of a real vector
+  * @brief Direct function to compute the RMS (Root Mean Square) value of a real vector.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectRms_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
                                               uint32_t nbSamples)
@@ -425,27 +424,27 @@ __STATIC_FORCEINLINE void HSP_ACC_VectRms_f32(hsp_engine_context_t *hmw, float32
 }
 
 /**
-  * @brief Direct function to multiply each element of a real vector by a real scale value
-  * @param hmw        HSP middleware context
-  * @param inABuff    Input A Buffer
-  * @param inBBuff    Scale Buffer
-  * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @brief Direct function to multiply each element of a real vector by a real scale value.
+  * @param hmw           HSP middleware context
+  * @param inABuff       Input A Buffer
+  * @param pScaleFactor  Pointer to the scale factor
+  * @param outBuff       Output Buffer address
+  * @param nbSamples     Number of float elements to process
   */
-__STATIC_FORCEINLINE void HSP_ACC_VectScale_f32(hsp_engine_context_t *hmw, float32_t *inABuff, float32_t *inBBuff,
+__STATIC_FORCEINLINE void HSP_ACC_VectScale_f32(hsp_engine_context_t *hmw, float32_t *inABuff, float32_t *pScaleFactor,
                                                 float32_t *outBuff, uint32_t nbSamples)
 {
   HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_SCALE_F32);
-  HSP_ACC_VectIIOS_WriteParam(hmw, (uint32_t)inABuff, (uint32_t)inBBuff, (uint32_t)outBuff, nbSamples);
+  HSP_ACC_VectIIOS_WriteParam(hmw, (uint32_t)inABuff, (uint32_t)pScaleFactor, (uint32_t)outBuff, nbSamples);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
 }
 
 /**
-  * @brief Direct function to set each element of a real vector to a value
+  * @brief Direct function to set each element of a real vector to a value.
   * @param hmw        HSP middleware context
   * @param inBuff     Set Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectSet_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
                                               uint32_t nbSamples)
@@ -456,11 +455,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectSet_f32(hsp_engine_context_t *hmw, float32
 }
 
 /**
-  * @brief Direct function to compute the square root of each element in a real vector
+  * @brief Direct function to compute the square root of each element in a real vector.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectSqrt_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
                                                uint32_t nbSamples)
@@ -471,11 +470,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectSqrt_f32(hsp_engine_context_t *hmw, float3
 }
 
 /**
-  * @brief Direct function to compute the element-wise sine of a real vector
+  * @brief Direct function to compute the element-wise sine of a real vector.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectSin_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
                                               uint32_t nbSamples)
@@ -486,12 +485,12 @@ __STATIC_FORCEINLINE void HSP_ACC_VectSin_f32(hsp_engine_context_t *hmw, float32
 }
 
 /**
-  * @brief Direct function to perform element-wise subtraction of a real vector
+  * @brief Direct function to perform element-wise subtraction of a real vector.
   * @param hmw        HSP middleware context
   * @param inABuff    Input A Buffer address
   * @param inBBuff    Input B Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectSub_f32(hsp_engine_context_t *hmw, float32_t *inABuff, float32_t *inBBuff,
                                               float32_t *outBuff, uint32_t nbSamples)
@@ -502,11 +501,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectSub_f32(hsp_engine_context_t *hmw, float32
 }
 
 /**
-  * @brief Direct function to perform sine and cosine of each element of a real vector
+  * @brief Direct function to perform sine and cosine of each element of a real vector.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectSinCos_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
                                                  uint32_t nbSamples)
@@ -517,11 +516,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectSinCos_f32(hsp_engine_context_t *hmw, floa
 }
 
 /**
-  * @brief Direct function to convert each element of a vector from float32 to signed 32-bit integer
+  * @brief Direct function to convert each element of a vector from float32 to signed 32-bit integer.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectF2I(hsp_engine_context_t *hmw, float32_t *inBuff, int32_t *outBuff,
                                           uint32_t nbSamples)
@@ -532,11 +531,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectF2I(hsp_engine_context_t *hmw, float32_t *
 }
 
 /**
-  * @brief Direct function to convert each element of a vector from signed 32-bit integer to float32
+  * @brief Direct function to convert each element of a vector from signed 32-bit integer to float32.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectI2F(hsp_engine_context_t *hmw, int32_t *inBuff, float32_t *outBuff,
                                           uint32_t nbSamples)
@@ -547,11 +546,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectI2F(hsp_engine_context_t *hmw, int32_t *in
 }
 
 /**
-  * @brief Direct function to convert each element of a vector from float32 to unsigned integer 32bits
+  * @brief Direct function to convert each element of a vector from float32 to unsigned integer 32bits.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectF2U(hsp_engine_context_t *hmw, float32_t *inBuff, uint32_t *outBuff,
                                           uint32_t nbSamples)
@@ -562,11 +561,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectF2U(hsp_engine_context_t *hmw, float32_t *
 }
 
 /**
-  * @brief Direct function to convert each element of a vector from unsigned integer 32bits to float32
+  * @brief Direct function to convert each element of a vector from unsigned integer 32bits to float32.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectU2F(hsp_engine_context_t *hmw, uint32_t *inBuff, float32_t *outBuff,
                                           uint32_t nbSamples)
@@ -577,11 +576,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectU2F(hsp_engine_context_t *hmw, uint32_t *i
 }
 
 /**
-  * @brief Direct function to convert each element of a vector from signed integer 24bits to float32
+  * @brief Direct function to convert each element of a vector from signed integer 24bits to float32.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_Vect24S2F(hsp_engine_context_t *hmw, int32_t *inBuff, float32_t *outBuff,
                                             uint32_t nbSamples)
@@ -593,11 +592,11 @@ __STATIC_FORCEINLINE void HSP_ACC_Vect24S2F(hsp_engine_context_t *hmw, int32_t *
 
 #if defined(HSP_DIRECT_CMD_VEC_F2U8)
 /**
-  * @brief Direct function to convert each element of a vector from float32 into unsigned 8-bit
+  * @brief Direct function to convert each element of a vector from float32 into unsigned 8-bit.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectF2U8(hsp_engine_context_t *hmw, float32_t *pSrc, uint8_t *pDst,
                                            uint32_t nbSamples)
@@ -610,11 +609,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectF2U8(hsp_engine_context_t *hmw, float32_t 
 
 #if defined(HSP_DIRECT_CMD_VEC_F2I8)
 /**
-  * @brief Direct function to convert each element of a vector from float32 into signed 8-bit
+  * @brief Direct function to convert each element of a vector from float32 into signed 8-bit.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectF2I8(hsp_engine_context_t *hmw, float32_t *pSrc, int8_t *pDst,
                                            uint32_t nbSamples)
@@ -627,12 +626,12 @@ __STATIC_FORCEINLINE void HSP_ACC_VectF2I8(hsp_engine_context_t *hmw, float32_t 
 
 #if defined(HSP_DIRECT_CMD_VEC_F2U8Q)
 /**
-  * @brief Direct function to convert each element of a vector from float32 into quantified unsigned 8-bit
+  * @brief Direct function to convert each element of a vector from float32 into quantified unsigned 8-bit.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pCfg         Config Buffer address [scale, offset]
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectF2U8Q(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pCfg, uint8_t *pDst,
                                             uint32_t nbSamples)
@@ -645,12 +644,12 @@ __STATIC_FORCEINLINE void HSP_ACC_VectF2U8Q(hsp_engine_context_t *hmw, float32_t
 
 #if defined(HSP_DIRECT_CMD_VEC_F2I8Q)
 /**
-  * @brief Direct function to convert each element of a vector from float32 into quantified signed 8-bit
+  * @brief Direct function to convert each element of a vector from float32 into quantified signed 8-bit.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pCfg         Config Buffer address [scale, offset]
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectF2I8Q(hsp_engine_context_t *hmw, float32_t *pSrc, float32_t *pCfg, int8_t *pDst,
                                             uint32_t nbSamples)
@@ -663,11 +662,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectF2I8Q(hsp_engine_context_t *hmw, float32_t
 
 #if defined(HSP_DIRECT_CMD_VEC_U82F)
 /**
-  * @brief Direct function to convert each element of a vector from unsigned 8-bit integer into float32
+  * @brief Direct function to convert each element of a vector from unsigned 8-bit integer into float32.
   * @param hmw          HSP handle.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectU82F(hsp_engine_context_t *hmw, uint8_t *pSrc, float32_t *pDst,
                                            uint32_t nbSamples)
@@ -680,11 +679,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectU82F(hsp_engine_context_t *hmw, uint8_t *p
 
 #if defined(HSP_DIRECT_CMD_VEC_I82F)
 /**
-  * @brief Direct function to convert each element of a vector from signed 8-bit integer into float32
+  * @brief Direct function to convert each element of a vector from signed 8-bit integer into float32.
   * @param hmw          HSP handle.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectI82F(hsp_engine_context_t *hmw, int8_t *pSrc, float32_t *pDst,
                                            uint32_t nbSamples)
@@ -697,11 +696,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectI82F(hsp_engine_context_t *hmw, int8_t *pS
 
 #if defined(HSP_DIRECT_CMD_VEC_F2U16)
 /**
-  * @brief Direct function to convert each element of a vector from float32 into unsigned 16-bit
+  * @brief Direct function to convert each element of a vector from float32 into unsigned 16-bit.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed (restriction nbSamples must be even)
+  * @param nbSamples    Number of float elements to process (restriction nbSamples must be even)
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectF2U16(hsp_engine_context_t *hmw, float32_t *pSrc, uint16_t *pDst,
                                             uint32_t nbSamples)
@@ -714,11 +713,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectF2U16(hsp_engine_context_t *hmw, float32_t
 
 #if defined(HSP_DIRECT_CMD_VEC_F2I16)
 /**
-  * @brief Direct function to convert each element of a vector from float32 into signed 16-bit
+  * @brief Direct function to convert each element of a vector from float32 into signed 16-bit.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed (restriction nbSamples must be even)
+  * @param nbSamples    Number of float elements to process (restriction nbSamples must be even)
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectF2I16(hsp_engine_context_t *hmw, float32_t *pSrc, int16_t *pDst,
                                             uint32_t nbSamples)
@@ -731,11 +730,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectF2I16(hsp_engine_context_t *hmw, float32_t
 
 #if defined(HSP_DIRECT_CMD_VEC_U162F)
 /**
-  * @brief Direct function to convert each element of a vector from unsigned 16-bit to float32
+  * @brief Direct function to convert each element of a vector from unsigned 16-bit to float32.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed (restriction nbSamples must be even)
+  * @param nbSamples    Number of float elements to process (restriction nbSamples must be even)
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectU162F(hsp_engine_context_t *hmw, uint16_t *pSrc, float32_t *pDst,
                                             uint32_t nbSamples)
@@ -748,11 +747,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectU162F(hsp_engine_context_t *hmw, uint16_t 
 
 #if defined(HSP_DIRECT_CMD_VEC_I162F)
 /**
-  * @brief Direct function to convert each element of a vector from signed 16-bit to float32
+  * @brief Direct function to convert each element of a vector from signed 16-bit to float32.
   * @param hmw          HSP middleware context.
   * @param pSrc         Input Buffer address
   * @param pDst         Output Buffer address
-  * @param nbSamples    Number of float elements to proceed (restriction nbSamples must be even)
+  * @param nbSamples    Number of float elements to process (restriction nbSamples must be even)
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectI162F(hsp_engine_context_t *hmw, int16_t *pSrc, float32_t *pDst,
                                             uint32_t nbSamples)
@@ -764,7 +763,7 @@ __STATIC_FORCEINLINE void HSP_ACC_VectI162F(hsp_engine_context_t *hmw, int16_t *
 #endif /* HSP_DIRECT_CMD_VEC_I162F */
 
 /**
-  * @brief Direct function to perform the decimation of a real vector
+  * @brief Direct function to perform the decimation of a real vector.
   * @param hmw      HSP middleware context
   * @param inBuff   Input Buffer address
   * @param decim    Decimator factor
@@ -780,7 +779,7 @@ __STATIC_FORCEINLINE void HSP_ACC_VectDecim_f32(hsp_engine_context_t *hmw, float
 }
 
 /**
-  * @brief Direct function to perform zero insertion of a real vector
+  * @brief Direct function to perform zero insertion of a real vector.
   * @param hmw      HSP middleware context
   * @param inBuff   Input Buffer address
   * @param interp   Interpolation factor
@@ -796,13 +795,13 @@ __STATIC_FORCEINLINE void HSP_ACC_VectZins_f32(hsp_engine_context_t *hmw, float3
 }
 
 /**
-  * @brief Direct function to calculate the arctangent2 of a real vector containing the X coordinates
+  * @brief Direct function to calculate the arctangent2 of a real vector containing the X coordinates.
   *        and an real vector containing the Y coordinates
   * @param hmw        HSP middleware context
   * @param inABuff    Input A Buffer address
   * @param inBBuff    Input B Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectAtan2_f32(hsp_engine_context_t *hmw, float32_t *inABuff, float32_t *inBBuff,
                                                 float32_t *outBuff, uint32_t nbSamples)
@@ -813,11 +812,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectAtan2_f32(hsp_engine_context_t *hmw, float
 }
 
 /**
-  * @brief Direct function to perform natural logarithm of each element of a real vector
+  * @brief Direct function to perform natural logarithm of each element of a real vector.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectLn_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
                                              uint32_t nbSamples)
@@ -836,11 +835,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectLn_f32(hsp_engine_context_t *hmw, float32_
 }
 
 /**
-  * @brief Direct function to calculate the decimal (base-10) logarithm of each element of a real vector
+  * @brief Direct function to calculate the decimal (base-10) logarithm of each element of a real vector.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectLog10_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
                                                 uint32_t nbSamples)
@@ -859,11 +858,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectLog10_f32(hsp_engine_context_t *hmw, float
 }
 
 /**
-  * @brief Direct function to calculate the exponential of each element of a real vector
+  * @brief Direct function to calculate the exponential of each element of a real vector.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectExp_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
                                               uint32_t nbSamples)
@@ -882,11 +881,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectExp_f32(hsp_engine_context_t *hmw, float32
 }
 
 /**
-  * @brief Direct function to perform the 10th power of each element of a real vector
+  * @brief Direct function to perform the 10th power of each element of a real vector.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectExp10_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
                                                 uint32_t nbSamples)
@@ -904,48 +903,159 @@ __STATIC_FORCEINLINE void HSP_ACC_VectExp10_f32(hsp_engine_context_t *hmw, float
 #endif /* __HSP_DMA__ */
 }
 
+#if defined(HSP_DIRECT_CMD_VEC_FSQRT_F32)
 /**
-  * @brief Direct function to perform the product of each element of a real vector and a cosine signal
-  * @param hmw        HSP middleware context
-  * @param inBuff     Input Buffer address
-  * @param startBuff  Start buffer address (I/O: input is start index and output is nextIdx)
-  * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
-  * @param step       Step value between 2 cos number in ROM
+  * @brief Direct function to perform the element-wise fast square-root of a vector.
+  * Reciprocal square root relative approximation error in [1.17549e-38, 7.9349e+37] input range:
+  * rms 0.06% (-64.59dB), max 0.09% (-60.91dB), maximum amplitude ratio inaccuracy: 0.01dB.
+  * @param hmw        HSP handle.
+  * @param pSrc       Input Buffer address
+  * @param pDst       Output Buffer address
+  * @param nbSamples  Number of float elements to process
   */
-__STATIC_FORCEINLINE void HSP_ACC_VectMulCos_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *startBuff,
-                                                 float32_t *outBuff, uint32_t nbSamples, uint32_t step)
+__STATIC_FORCEINLINE void HSP_ACC_VectFastSqrt_f32(hsp_engine_context_t *hmw, float32_t *pSrc,
+                                                   float32_t *pDst, uint32_t nbSamples)
+{
+  HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_FSQRT_F32);
+  HSP_ACC_VectIOS_WriteParam(hmw, (uint32_t)pSrc, (uint32_t)pDst, nbSamples);
+  HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
+}
+#endif /* HSP_DIRECT_CMD_VEC_FSQRT_F32 */
+
+
+#if defined(HSP_DIRECT_CMD_VEC_FRSQRT_F32)
+/**
+  * @brief Direct function to perform Element-wise fast reciprocal square-root of a vector.
+  * Reciprocal square root relative approximation error in [1.17549e-38, 7.9349e+37] input range:
+  * rms 0.06% (-64.59dB), max 0.09% (-60.91dB), maximum amplitude ratio inaccuracy: 0.01dB.
+  * @param hmw        HSP handle.
+  * @param pSrc       Input Buffer address
+  * @param pDst       Output Buffer address
+  * @param nbSamples  Number of float elements to process
+  */
+__STATIC_FORCEINLINE void HSP_ACC_VectFastRsqrt_f32(hsp_engine_context_t *hmw, float32_t *pSrc,
+                                                    float32_t *pDst, uint32_t nbSamples)
+{
+  HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_FRSQRT_F32);
+  HSP_ACC_VectIOS_WriteParam(hmw, (uint32_t)pSrc, (uint32_t)pDst, nbSamples);
+  HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
+}
+#endif /* HSP_DIRECT_CMD_VEC_FRSQRT_F32 */
+
+#if defined(HSP_DIRECT_CMD_VEC_REC_F32)
+/**
+  * @brief Direct function to perform Element-wise reciprocal of a vector.
+  * @param hmw        HSP handle.
+  * @param pSrc       Input Buffer address
+  * @param pDst       Output Buffer address
+  * @param nbSamples  Number of float elements to process
+  */
+__STATIC_FORCEINLINE void HSP_ACC_VectRec_f32(hsp_engine_context_t *hmw, float32_t *pSrc,
+                                              float32_t *pDst, uint32_t nbSamples)
+{
+  HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_REC_F32);
+  HSP_ACC_VectIOS_WriteParam(hmw, (uint32_t)pSrc, (uint32_t)pDst, nbSamples);
+  HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
+}
+#endif /* HSP_DIRECT_CMD_VEC_REC_F32 */
+
+#if defined(HSP_DIRECT_CMD_VEC_FRECP_F32)
+/**
+  * @brief Direct function to perform Element-wise fast reciprocal of a vector.
+  * @param hmw        HSP handle.
+  * @param pSrc       Input Buffer address
+  * @param pDst       Output Buffer address
+  * @param nbSamples  Number of float elements to process
+  */
+__STATIC_FORCEINLINE void HSP_ACC_VectFastRecPos_f32(hsp_engine_context_t *hmw, float32_t *pSrc,
+                                                     float32_t *pDst, uint32_t nbSamples)
+{
+  HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_FRECP_F32);
+  HSP_ACC_VectIOS_WriteParam(hmw, (uint32_t)pSrc, (uint32_t)pDst, nbSamples);
+  HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
+}
+#endif /* HSP_DIRECT_CMD_VEC_FRECP_F32 */
+
+#if defined(HSP_DIRECT_CMD_VEC_POW_F32)
+/**
+  * @brief Direct function to perform Power function of a vector.
+  * @param hmw        HSP middleware context.
+  * @param pBase      Input Buffer address
+  * @param pExponent  Exponent value address
+  * @param pDst       Output Buffer address
+  * @param nbSamples  Number of float elements to process
+  */
+__STATIC_FORCEINLINE void HSP_ACC_VectPower_f32(hsp_engine_context_t *hmw, float32_t *pBase,
+                                                float32_t *pExponent, float32_t *pDst,
+                                                uint32_t nbSamples)
+{
+  HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_POW_F32);
+  HSP_ACC_VectIIOS_WriteParam(hmw, (uint32_t)pBase, (uint32_t)pExponent, (uint32_t)pDst, nbSamples);
+  HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
+}
+#endif /* HSP_DIRECT_CMD_VEC_POW_F32 */
+
+#if defined(HSP_DIRECT_CMD_VEC_FPOW_F32)
+/**
+  * @brief Direct function to perform Fast power function of a vector.
+  * @param hmw        HSP middleware context.
+  * @param pBase      Input Buffer address
+  * @param pExponent  Exponent value address
+  * @param pDst       Output Buffer address
+  * @param nbSamples  Number of float elements to process
+  */
+__STATIC_FORCEINLINE void HSP_ACC_VectFastPower_f32(hsp_engine_context_t *hmw, float32_t *pBase,
+                                                    float32_t *pExponent, float32_t *pDst, uint32_t nbSamples)
+{
+  HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_FPOW_F32);
+  HSP_ACC_VectIIOS_WriteParam(hmw, (uint32_t)pBase, (uint32_t)pExponent, (uint32_t)pDst, nbSamples);
+  HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
+}
+#endif /* HSP_DIRECT_CMD_VEC_FPOW_F32 */
+
+/**
+  * @brief Direct function to perform the product of each element of a real vector and a cosine signal.
+  * @param hmw             HSP middleware context
+  * @param inBuff          Input Buffer address
+  * @param pVarStartIndex  Pointer to the start index variable (I/O: input is start index and output is nextIdx)
+  * @param outBuff         Output Buffer address
+  * @param nbSamples       Number of float elements to process
+  * @param step            Step value between 2 cos number in ROM
+  */
+__STATIC_FORCEINLINE void HSP_ACC_VectMulCos_f32(hsp_engine_context_t *hmw, float32_t *inBuff,
+                                                 uint32_t *pVarStartIndex, float32_t *outBuff, uint32_t nbSamples,
+                                                 uint32_t step)
 {
   HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_MUL_COS_F32);
-  HSP_ACC_VectIIOSS_WriteParam(hmw, (uint32_t)inBuff, (uint32_t)startBuff, (uint32_t)outBuff, nbSamples, step);
+  HSP_ACC_VectIIOSS_WriteParam(hmw, (uint32_t)inBuff, (uint32_t)pVarStartIndex, (uint32_t)outBuff, nbSamples, step);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
 }
 
 /**
-  * @brief Direct function to perform the product of each element of a real vector and a sine signal
-  * @param hmw        HSP middleware context
-  * @param inBuff     Input Buffer address
-  * @param startBuff  Start buffer address (I/O: input is start index and output is nextIdx)
-  * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
-  * @param step       Step value between 2 sin number in ROM
+  * @brief Direct function to perform the product of each element of a real vector and a sine signal.
+  * @param hmw             HSP middleware context
+  * @param inBuff          Input Buffer address
+  * @param pVarStartIndex  Pointer to the start index variable (I/O: input is start index and output is nextIdx)
+  * @param outBuff         Output Buffer address
+  * @param nbSamples       Number of float elements to process
+  * @param step            Step value between 2 sin number in ROM
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectMulSin_f32(hsp_engine_context_t *hmw, float32_t *inBuff,
-                                                 float32_t *startBuff, float32_t *outBuff, uint32_t nbSamples,
+                                                 uint32_t *pVarStartIndex, float32_t *outBuff, uint32_t nbSamples,
                                                  uint32_t step)
 {
   HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_VEC_MUL_SIN_F32);
-  HSP_ACC_VectIIOSS_WriteParam(hmw, (uint32_t)inBuff, (uint32_t)startBuff, (uint32_t)outBuff, nbSamples, step);
+  HSP_ACC_VectIIOSS_WriteParam(hmw, (uint32_t)inBuff, (uint32_t)pVarStartIndex, (uint32_t)outBuff, nbSamples, step);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
 }
 
 /**
-  * @brief Direct function to add to each element of vector by an immediate scalar real value
+  * @brief Direct function to add to each element of vector by an immediate scalar real value.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param offset     Immediate value offset to add Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectIOffset_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t offset,
                                                   float32_t *outBuff, uint32_t nbSamples)
@@ -956,12 +1066,12 @@ __STATIC_FORCEINLINE void HSP_ACC_VectIOffset_f32(hsp_engine_context_t *hmw, flo
 }
 
 /**
-  * @brief Direct function to multiply each element of a vector by an immediate scalar real value
+  * @brief Direct function to multiply each element of a vector by an immediate scalar real value.
   * @param hmw        HSP middleware context
   * @param inBuff     Input A Buffer address
   * @param scale      Scale immediate scalar value
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectIScale_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t scale,
                                                  float32_t *outBuff, uint32_t nbSamples)
@@ -972,11 +1082,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectIScale_f32(hsp_engine_context_t *hmw, floa
 }
 
 /**
-  * @brief Direct function to convert each element of a vector from Q31 to float32
+  * @brief Direct function to convert each element of a vector from Q31 to float32.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectQ312F(hsp_engine_context_t *hmw, int32_t *inBuff, float32_t *outBuff,
                                             uint32_t nbSamples)
@@ -987,11 +1097,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectQ312F(hsp_engine_context_t *hmw, int32_t *
 }
 
 /**
-  * @brief Direct function to convert each element of a vector from float32 to Q31
+  * @brief Direct function to convert each element of a vector from float32 to Q31.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectF2Q31(hsp_engine_context_t *hmw, float32_t *inBuff, int32_t *outBuff,
                                             uint32_t nbSamples)
@@ -1003,11 +1113,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectF2Q31(hsp_engine_context_t *hmw, float32_t
 
 /**
   * @brief Direct function to convert a vector containing elements packed as two Q15 numbers in the same
-  *        32-bit location into two contiguous float32 numbers
+  *        32-bit location into two contiguous float32 numbers.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of Q15 elements to process (restriction nbSamples must be even)
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectQ152F(hsp_engine_context_t *hmw, int32_t *inBuff, float32_t *outBuff,
                                             uint32_t nbSamples)
@@ -1019,11 +1129,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectQ152F(hsp_engine_context_t *hmw, int32_t *
 
 /**
   * @brief Direct function to convert a vector, where each element consists of two contiguous float32 numbers
-  *         into two Q15 numbers packed into the same 32-bit location
+  *         into two Q15 numbers packed into the same 32-bit location.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process (restriction nbSamples must be even and greater than three)
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectF2Q15(hsp_engine_context_t *hmw, float32_t *inBuff, int32_t *outBuff,
                                             uint32_t nbSamples)
@@ -1036,12 +1146,12 @@ __STATIC_FORCEINLINE void HSP_ACC_VectF2Q15(hsp_engine_context_t *hmw, float32_t
 /**
   * @brief Direct function to perform a saturation of a real vector or scalar using two programmable thresholds.
   *        When a saturation is performed the flag FPUSATF of HSP_EVT_ISR register is set to 1,
-  *        and a variable (isSat) is updated
+  *        and a variable (isSat) is updated.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param inSat      Pointer on saturation limit [low Threshold, high Threshold]
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param isSat      1 if saturation occurred
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectSat_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *inSat,
@@ -1054,11 +1164,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectSat_f32(hsp_engine_context_t *hmw, float32
 
 /**
   * @brief Direct function to perform copy of a vector from MEMB to MEMA.
-  *        The copy operation is independent of the type of buffer being copied
+  *        The copy operation is independent of the type of buffer being copied.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param outBuff    Output Buffer address
-  * @param nbSamples  Number of 32-bits elements to proceed
+  * @param nbSamples  Number of 32-bits elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_VectMemB2A(hsp_engine_context_t *hmw, uint32_t *inBuff, uint32_t *outBuff,
                                              uint32_t nbSamples)
@@ -1077,11 +1187,11 @@ __STATIC_FORCEINLINE void HSP_ACC_VectMemB2A(hsp_engine_context_t *hmw, uint32_t
   */
 /**
   * @brief Direct function to compute the conjugate of each vector element.
-  *        Each vector element is a complex number stored in interleaved format: (real, imag)
+  *        Each vector element is a complex number stored in interleaved format: (real, imag).
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer
   * @param outBuff    Output Buffer
-  * @param nbSamples  Number of complex elements to proceed
+  * @param nbSamples  Number of complex elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_CmplxConj_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
                                                 uint32_t nbSamples)
@@ -1092,13 +1202,13 @@ __STATIC_FORCEINLINE void HSP_ACC_CmplxConj_f32(hsp_engine_context_t *hmw, float
 }
 
 /**
-  * @brief Direct function to compute the dot product of two complex vectors
-  *        Each vector element is a complex number stored in interleaved format: (real, imag)
+  * @brief Direct function to compute the dot product of two complex vectors.
+  *        Each vector element is a complex number stored in interleaved format: (real, imag).
   * @param hmw        HSP middleware context
   * @param inABuff    Input A Buffer
   * @param inBBuff    Input B Buffer
   * @param outBuff    Output Buffer
-  * @param nbSamples  Number of complex elements to proceed
+  * @param nbSamples  Number of complex elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_CmplxDotProd_f32(hsp_engine_context_t *hmw, float32_t *inABuff, float32_t *inBBuff,
                                                    float32_t *outBuff, uint32_t nbSamples)
@@ -1110,12 +1220,12 @@ __STATIC_FORCEINLINE void HSP_ACC_CmplxDotProd_f32(hsp_engine_context_t *hmw, fl
 
 /**
   * @brief Direct function to compute compute the magnitude of a complex vector.
-  *        Each input vector element is a complex number stored in interleaved format: (real, imag)
-  *        Each output vector element is a real number
+  *        Each input vector element is a complex number stored in interleaved format: (real, imag).
+  *        Each output vector element is a real number.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer
   * @param outBuff    Output Buffer
-  * @param nbSamples  Number of complex elements to proceed
+  * @param nbSamples  Number of complex elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_CmplxMag_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
                                                uint32_t nbSamples)
@@ -1127,12 +1237,12 @@ __STATIC_FORCEINLINE void HSP_ACC_CmplxMag_f32(hsp_engine_context_t *hmw, float3
 
 /**
   * @brief Direct function to compute the fast magnitude of a complex vector.
-  *        Each input vector element is a complex number stored in interleaved format: (real, imag)
-  *        Each output vector element is a real number
+  *        Each input vector element is a complex number stored in interleaved format: (real, imag).
+  *        Each output vector element is a real number.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer
   * @param outBuff    Output Buffer
-  * @param nbSamples  Number of complex elements to proceed
+  * @param nbSamples  Number of complex elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_CmplxFastMag_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *outBuff,
                                                    uint32_t nbSamples)
@@ -1144,12 +1254,12 @@ __STATIC_FORCEINLINE void HSP_ACC_CmplxFastMag_f32(hsp_engine_context_t *hmw, fl
 
 /**
   * @brief Direct function to compute magnitude squared of a complex vector.
-  *        Each input vector element is a complex number stored in interleaved format: (real, imag)
-  *        Each output vector element is a real number
+  *        Each input vector element is a complex number stored in interleaved format: (real, imag).
+  *        Each output vector element is a real number.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer
   * @param outBuff    Output Buffer
-  * @param nbSamples  Number of complex elements to proceed
+  * @param nbSamples  Number of complex elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_CmplxMagSquared_f32(hsp_engine_context_t *hmw, float32_t *inBuff,
                                                       float32_t *outBuff, uint32_t nbSamples)
@@ -1161,12 +1271,12 @@ __STATIC_FORCEINLINE void HSP_ACC_CmplxMagSquared_f32(hsp_engine_context_t *hmw,
 
 /**
   * @brief Direct function to compute the complex multiplication of 2 complex vector element.
-  *        Each vector element is a complex number stored in interleaved format: (real, imag)
+  *        Each vector element is a complex number stored in interleaved format: (real, imag).
   * @param hmw        HSP middleware context
   * @param inABuff    Input A Buffer
   * @param inBBuff    Input B Buffer
   * @param outBuff    Output Buffer
-  * @param nbSamples  Number of complex elements to proceed
+  * @param nbSamples  Number of complex elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_CmplxMul_f32(hsp_engine_context_t *hmw, float32_t *inABuff, float32_t *inBBuff,
                                                float32_t *outBuff, uint32_t nbSamples)
@@ -1184,7 +1294,7 @@ __STATIC_FORCEINLINE void HSP_ACC_CmplxMul_f32(hsp_engine_context_t *hmw, float3
   * @param inABuff    Input A Buffer
   * @param inBBuff    Input B Buffer
   * @param outBuff    Output Buffer
-  * @param nbSamples  Number of complex elements to proceed
+  * @param nbSamples  Number of complex elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_CmplxRMul_f32(hsp_engine_context_t *hmw, float32_t *inABuff, float32_t *inBBuff,
                                                 float32_t *outBuff, uint32_t nbSamples)
@@ -1195,15 +1305,15 @@ __STATIC_FORCEINLINE void HSP_ACC_CmplxRMul_f32(hsp_engine_context_t *hmw, float
 }
 
 /**
-  * @brief Direct function to compute complex multiplication of one complex vector element and
+  * @brief Direct function to compute complex multiplication of one complex vector element and.
   *        an exponential complex signal. This function takes advantage of the exponential function already
   *        implemented in the DROM.
-  *        Each vector element is a complex number stored in interleaved format: (real, imag)
+  *        Each vector element is a complex number stored in interleaved format: (real, imag).
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer
   * @param startBuff  Start buffer (I/O: input is start index and output is nextIdx)
   * @param outBuff    Output Buffer
-  * @param nbSamples  Number of complex elements to proceed
+  * @param nbSamples  Number of complex elements to process
   * @param step       Step value between 2 exponential number in ROM
   */
 __STATIC_FORCEINLINE void HSP_ACC_CmplxMulExp_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *startBuff,
@@ -1222,7 +1332,7 @@ __STATIC_FORCEINLINE void HSP_ACC_CmplxMulExp_f32(hsp_engine_context_t *hmw, flo
   * @{
   */
 /**
-  * @brief Direct function to compute the absolute value of each element of a matrix
+  * @brief Direct function to compute the absolute value of each element of a matrix.
   * @param hmw      HSP middleware context
   * @param inBuff   Input Buffer address
   * @param outBuff  Output Buffer address
@@ -1238,7 +1348,7 @@ __STATIC_FORCEINLINE void HSP_ACC_MatAbs_f32(hsp_engine_context_t *hmw, float32_
 }
 
 /**
-  * @brief Direct function to compute the addition of two matrices
+  * @brief Direct function to compute the addition of two matrices.
   * @param hmw      HSP middleware context
   * @param inABuff  Input A Buffer address
   * @param inBBuff  Input B Buffer address
@@ -1255,7 +1365,7 @@ __STATIC_FORCEINLINE void HSP_ACC_MatAdd_f32(hsp_engine_context_t *hmw, float32_
 }
 
 /**
-  * @brief Direct function to add a scalar real value to each element of a matrix
+  * @brief Direct function to add a scalar real value to each element of a matrix.
   * @param hmw      HSP middleware context
   * @param inABuff  Input A Buffer address
   * @param inBBuff  Buffer address of offset to add
@@ -1272,7 +1382,7 @@ __STATIC_FORCEINLINE void HSP_ACC_MatOffset_f32(hsp_engine_context_t *hmw, float
 }
 
 /**
-  * @brief Direct function to multiply each element of a matrix by a scalar real value
+  * @brief Direct function to multiply each element of a matrix by a scalar real value.
   * @param hmw      HSP middleware context
   * @param inABuff  Input A Buffer address
   * @param inBBuff  Buffer address of scale factor
@@ -1289,7 +1399,7 @@ __STATIC_FORCEINLINE void HSP_ACC_MatScale_f32(hsp_engine_context_t *hmw, float3
 }
 
 /**
-  * @brief Direct function to compute the subtraction of two matrices
+  * @brief Direct function to compute the subtraction of two matrices.
   * @param hmw      HSP middleware context
   * @param inABuff  Input A Buffer address
   * @param inBBuff  Input B Buffer address
@@ -1306,7 +1416,7 @@ __STATIC_FORCEINLINE void HSP_ACC_MatSub_f32(hsp_engine_context_t *hmw, float32_
 }
 
 /**
-  * @brief Direct function to compute matrix inverse
+  * @brief Direct function to compute matrix inverse.
   * @param hmw      HSP middleware context
   * @param inBuff   Input Buffer address
   * @param outBuff  Output Buffer address
@@ -1322,7 +1432,7 @@ __STATIC_FORCEINLINE void HSP_ACC_MatInv_f32(hsp_engine_context_t *hmw, float32_
 }
 
 /**
-  * @brief Direct function to compute the multiplication of two matrices
+  * @brief Direct function to compute the multiplication of two matrices.
   * @param hmw      HSP middleware context
   * @param inABuff  Input A Buffer address
   * @param inBBuff  Input B Buffer address
@@ -1343,7 +1453,7 @@ __STATIC_FORCEINLINE void HSP_ACC_MatMult_f32(hsp_engine_context_t *hmw, float32
 }
 
 /**
-  * @brief Direct function to compute matrix transpose
+  * @brief Direct function to compute matrix transpose.
   * @param hmw      HSP middleware context
   * @param inBuff   Input Buffer address
   * @param outBuff  Output Buffer address
@@ -1366,7 +1476,7 @@ __STATIC_FORCEINLINE void HSP_ACC_MatTrans_f32(hsp_engine_context_t *hmw, float3
   * @{
   */
 /**
-  * @brief Direct function to perform an optimal signal filtering using finite impulse response (FIR) filter structure
+  * @brief Direct function to perform an optimal signal filtering using finite impulse response (FIR) filter structure.
   * @code
   * y[n] = b0 * x[n] + b1 * x[n-1] + ... + bk * x[n-k]
   * @endcode
@@ -1375,7 +1485,7 @@ __STATIC_FORCEINLINE void HSP_ACC_MatTrans_f32(hsp_engine_context_t *hmw, float3
   * @param coefBuff   Coefficients Buffer address
   * @param stateId    State Buffer
   * @param outBuff    Output Buffer
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_Fir_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *coefBuff,
                                           hsp_filter_state_identifier_t stateId, float32_t *outBuff,
@@ -1388,13 +1498,13 @@ __STATIC_FORCEINLINE void HSP_ACC_Fir_f32(hsp_engine_context_t *hmw, float32_t *
 
 /**
   * @brief Direct function to perform filtering based on a FIR filter, followed by decimation, in an optimal way.
-  *        To be efficient, this function computes only the output samples from the decimation
+  *        To be efficient, this function computes only the output samples from the decimation.
   * @param hmw          HSP middleware context
   * @param inBuff       Input Buffer address
   * @param coefBuff     Coefficients Buffer address
   * @param stateId      State Buffer
   * @param outBuff      Output Buffer
-  * @param nbSamples    Number of float elements to proceed
+  * @param nbSamples    Number of float elements to process
   * @param decimFactor  Decimation factor
   */
 __STATIC_FORCEINLINE void HSP_ACC_FirDecimate_f32(hsp_engine_context_t *hmw, float32_t *inBuff,
@@ -1417,7 +1527,7 @@ __STATIC_FORCEINLINE void HSP_ACC_FirDecimate_f32(hsp_engine_context_t *hmw, flo
   * @param coefBuff   Coefficients Buffer address
   * @param stateId    State Buffer
   * @param outBuff    Output Buffer
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void  HSP_ACC_BiquadCascadeDf1_f32(hsp_engine_context_t *hmw, float32_t *inBuff,
                                                         float32_t *coefBuff,
@@ -1438,7 +1548,7 @@ __STATIC_FORCEINLINE void  HSP_ACC_BiquadCascadeDf1_f32(hsp_engine_context_t *hm
   * @param coefBuff   Coefficients Buffer address
   * @param stateId    State Buffer
   * @param outBuff    Output Buffer
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_BiquadCascadeDf2T_f32(hsp_engine_context_t *hmw, float32_t *inBuff,
                                                         float32_t *coefBuff,
@@ -1451,7 +1561,7 @@ __STATIC_FORCEINLINE void HSP_ACC_BiquadCascadeDf2T_f32(hsp_engine_context_t *hm
 }
 
 /**
-  * @brief Direct function to perform the convolution between two vectors
+  * @brief Direct function to perform the convolution between two vectors.
   * @code
   * y[n] = a[n] * b[n]
   * @endcode
@@ -1471,7 +1581,7 @@ __STATIC_FORCEINLINE void HSP_ACC_Conv_f32(hsp_engine_context_t *hmw, float32_t 
 }
 
 /**
-  * @brief Direct function to perform correlation between two vectors
+  * @brief Direct function to perform correlation between two vectors.
   * @code
   * y[n] = a[n] * b[-n]
   * @endcode
@@ -1494,7 +1604,7 @@ __STATIC_FORCEINLINE void HSP_ACC_Correlate_f32(hsp_engine_context_t *hmw, float
 /**
   * @brief Direct function to perform the sum of products of a bank of filters with the power spectrum
   *        of the input signal. Coefficient buffer is external and internal DMA is used to get external
-  *        coefficient buffer
+  *        coefficient buffer.
   * @param hmw         HSP middleware context
   * @param spectrCol   Input spectrogram slice of length FFTLen / 2 Buffer
   * @param startIdx    FLTBANK filter pCoefficients start indexes Buffer
@@ -1515,8 +1625,9 @@ __STATIC_FORCEINLINE void HSP_ACC_FltBank_f32(hsp_engine_context_t *hmw, float32
 
 #if defined(__HSP_DMA__)
 /**
-  * @brief Direct function to perform the sum of product of a bank of filter with the power spectrum of the input signal.
-  *        Coefficient buffer is external and internal DMA is used to get external coefficient buffer
+  * @brief Direct function to perform the sum of product of a bank of filter with the power spectrum of the
+  *        input signal.
+  *        Coefficient buffer is external and internal DMA is used to get external coefficient buffer.
   * @param hmw         HSP middleware context
   * @param spectrCol   Input spectrogram slice of length FFTLen / 2 Buffer
   * @param startIdx    FLTBANK filter pCoefficients start indexes Buffer
@@ -1541,7 +1652,7 @@ __STATIC_FORCEINLINE void HSP_ACC_FltBankExtC_f32(hsp_engine_context_t *hmw, flo
 #endif /* __HSP_DMA__ */
 
 /**
-  * @brief Direct function to perform LMS (least mean square) filtering
+  * @brief Direct function to perform LMS (least mean square) filtering.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param coefBuff   Coefficients Buffer address
@@ -1549,7 +1660,7 @@ __STATIC_FORCEINLINE void HSP_ACC_FltBankExtC_f32(hsp_engine_context_t *hmw, flo
   * @param outBuff    Output Buffer
   * @param refBuff    Reference Buffer
   * @param errBuff    Error Buffer
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   * @param mu         Adaptative factor
   */
 __STATIC_FORCEINLINE void HSP_ACC_Lms_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *coefBuff,
@@ -1564,14 +1675,14 @@ __STATIC_FORCEINLINE void HSP_ACC_Lms_f32(hsp_engine_context_t *hmw, float32_t *
 }
 
 /**
-  * @brief Direct function to perform IIR filtering using the Lattice structure
+  * @brief Direct function to perform IIR filtering using the Lattice structure.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param coeffsk    Coefficients Buffer
   * @param coeffsv    Coefficients Buffer
   * @param stateId    State Buffer
   * @param outBuff    Output Buffer
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_IirLattice_f32(hsp_engine_context_t *hmw, float32_t *inBuff,
                                                  float32_t *coeffsk, float32_t *coeffsv,
@@ -1585,7 +1696,7 @@ __STATIC_FORCEINLINE void HSP_ACC_IirLattice_f32(hsp_engine_context_t *hmw, floa
 }
 
 /**
-  * @brief Direct function to perform an optimal IIR filtering using the Direct Form 1
+  * @brief Direct function to perform an optimal IIR filtering using the Direct Form 1.
   * @code
   * IIR coeffs are stored interleaved and in reversed order if K nb stages:
   * B[k-1] A[k-1] B[k-2] A[k-2] ... B[1] A[1] B[0]
@@ -1595,7 +1706,7 @@ __STATIC_FORCEINLINE void HSP_ACC_IirLattice_f32(hsp_engine_context_t *hmw, floa
   * @param coefBuff   Coefficients Buffer address
   * @param stateId    State Buffer
   * @param outBuff    Output Buffer identifier
-  * @param nbSamples  Number of float elements to proceed
+  * @param nbSamples  Number of float elements to process
   */
 __STATIC_FORCEINLINE void HSP_ACC_IirDf1_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *coefBuff,
                                              hsp_filter_state_identifier_t stateId, float32_t *outBuff,
@@ -1607,7 +1718,7 @@ __STATIC_FORCEINLINE void HSP_ACC_IirDf1_f32(hsp_engine_context_t *hmw, float32_
 }
 
 /**
-  * @brief Direct function to perform element-wise product between a data vector and a periodic window template
+  * @brief Direct function to perform element-wise product between a data vector and a periodic window template.
   * @param hmw        HSP middleware context
   * @param inBuff     Input Buffer address
   * @param inWin      Input window Buffer address
@@ -1623,6 +1734,25 @@ __STATIC_FORCEINLINE void HSP_ACC_WinSym_f32(hsp_engine_context_t *hmw, float32_
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
 }
 
+#if defined(HSP_DIRECT_CMD_WINPER_F32)
+/**
+  * @brief Direct function to perform element-wise product between a data vector and a periodic window template
+  * @param hmw        HSP middleware context
+  * @param inBuff     Input Buffer address
+  * @param inWin      Input window Buffer address
+  * @param outBuff    Output Buffer address
+  * @param sizeWin    Number of float elements in buffer input (Window size)
+  * @param sizePad0   Number of extra destination value pad to 0
+  */
+__STATIC_FORCEINLINE void HSP_ACC_WinPer_f32(hsp_engine_context_t *hmw, float32_t *inBuff, float32_t *inWin,
+                                             float32_t *outBuff, uint32_t sizeWin, uint32_t sizePad0)
+{
+  HSP_HW_IF_WRITE_DCMDIDR(hmw, HSP_DIRECT_CMD_WINPER_F32);
+  HSP_ACC_VectIIOSS_WriteParam(hmw, (uint32_t)inBuff, (uint32_t)inWin, (uint32_t)outBuff, sizeWin, sizePad0);
+  HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
+}
+#endif /* HSP_DIRECT_CMD_WINPER_F32 */
+
 /**
   * @}
   */
@@ -1632,7 +1762,7 @@ __STATIC_FORCEINLINE void HSP_ACC_WinSym_f32(hsp_engine_context_t *hmw, float32_
   * @{
   */
 /**
-  * @brief Direct function to reset FIR filter state
+  * @brief Direct function to reset FIR filter state.
   * @param hmw        HSP middleware context
   * @param stateId    Identifier of the filter state to reset (set to 0)
   */
@@ -1645,7 +1775,7 @@ __STATIC_FORCEINLINE void HSP_ACC_FirResetStateBuffer(hsp_engine_context_t *hmw,
 }
 
 /**
-  * @brief Direct function to reset FIR Decimate filter state
+  * @brief Direct function to reset FIR Decimate filter state.
   * @param hmw         HSP middleware context
   * @param stateId     Identifier of the filter state to reset (set to 0)
   */
@@ -1658,7 +1788,7 @@ __STATIC_FORCEINLINE void HSP_ACC_FirDecimateResetStateBuffer(hsp_engine_context
 }
 
 /**
-  * @brief Direct function to reset BiquadCascadedf1 filter state
+  * @brief Direct function to reset BiquadCascadedf1 filter state.
   * @param hmw         HSP middleware context
   * @param stateId     Identifier of the filter state to reset (set to 0)
   */
@@ -1671,7 +1801,7 @@ __STATIC_FORCEINLINE void HSP_ACC_BiquadCascadeDf1ResetStateBuffer(hsp_engine_co
 }
 
 /**
-  * @brief Direct function to reset BiquadCascadeDf2t filter state
+  * @brief Direct function to reset BiquadCascadeDf2t filter state.
   * @param hmw         HSP middleware context
   * @param stateId     Identifier of the filter state to reset (set to 0)
   */
@@ -1684,7 +1814,7 @@ __STATIC_FORCEINLINE void HSP_ACC_BiquadCascadeDf2TResetStateBuffer(hsp_engine_c
 }
 
 /**
-  * @brief Direct function to reset LMS filter state
+  * @brief Direct function to reset LMS filter state.
   * @param hmw         HSP middleware context
   * @param stateId     Identifier of the filter state to reset (set to 0)
   */
@@ -1696,7 +1826,7 @@ __STATIC_FORCEINLINE void HSP_ACC_LmsResetStateBuffer(hsp_engine_context_t *hmw,
 }
 
 /**
-  * @brief Direct function to reset IIR Lattice filter state
+  * @brief Direct function to reset IIR Lattice filter state.
   * @param hmw        HSP middleware context
   * @param stateId    Identifier of the filter state to reset (set to 0)
   */
@@ -1709,7 +1839,7 @@ __STATIC_FORCEINLINE void HSP_ACC_IirLatticeResetStateBuffer(hsp_engine_context_
 }
 
 /**
-  * @brief Direct function to reset IIR Df1 filter state
+  * @brief Direct function to reset IIR Df1 filter state.
   * @param hmw        HSP middleware context
   * @param stateId    Identifier of the filter state to reset (set to 0)
   */
@@ -1722,7 +1852,7 @@ __STATIC_FORCEINLINE void HSP_ACC_IirDf1ResetStateBuffer(hsp_engine_context_t *h
 }
 
 /**
-  * @brief Direct function to reset IIR 3p3z filter state
+  * @brief Direct function to reset IIR 3p3z filter state.
   * @param hmw        HSP middleware context
   * @param stateId    Identifier of the filter state to reset (set to 0)
  */
@@ -1735,7 +1865,7 @@ __STATIC_FORCEINLINE void HSP_ACC_Iir3P3ZResetStateBuffer(hsp_engine_context_t *
 }
 
 /**
-  * @brief Direct function to reset IIR 2p2z filter state
+  * @brief Direct function to reset IIR 2p2z filter state.
   * @param hmw        HSP middleware context
   * @param stateId    Identifier of the filter state to reset (set to 0)
   */
@@ -1748,7 +1878,7 @@ __STATIC_FORCEINLINE void HSP_ACC_Iir2P2ZResetStateBuffer(hsp_engine_context_t *
 }
 
 /**
-  * @brief Direct function to set FIR filter state
+  * @brief Direct function to set FIR filter state.
   * @param hmw          HSP middleware context
   * @param stateId      Identifier of the filter state to set
   * @param inBuffer     Float buffer containing value of state  buffer to set.
@@ -1764,7 +1894,7 @@ __STATIC_FORCEINLINE void HSP_ACC_FirSetStateBuffer(hsp_engine_context_t *hmw,
 }
 
 /**
-  * @brief Direct function to set FIR Decimate filter state
+  * @brief Direct function to set FIR Decimate filter state.
   * @param hmw          HSP middleware context
   * @param stateId      Identifier of the filter state to set
   * @param inBuffer     Float buffer containing value of state  buffer to set.
@@ -1780,7 +1910,7 @@ __STATIC_FORCEINLINE void HSP_ACC_FirDecimateSetStateBuffer(hsp_engine_context_t
 }
 
 /**
-  * @brief Direct function to set BiquadCascadedf1 filter state
+  * @brief Direct function to set BiquadCascadedf1 filter state.
   * @param hmw          HSP middleware context
   * @param stateId      Identifier of the filter state to set
   * @param inBuffer     Float buffer containing value of state  buffer to set.
@@ -1796,7 +1926,7 @@ __STATIC_FORCEINLINE void HSP_ACC_BiquadCascadeDf1SetStateBuffer(hsp_engine_cont
 }
 
 /**
-  * @brief Direct function to set BiquadCascadeDf2t filter state
+  * @brief Direct function to set BiquadCascadeDf2t filter state.
   * @param hmw          HSP middleware context
   * @param stateId      Identifier of the filter state to set
   * @param inBuffer     Float buffer containing value of state  buffer to set.
@@ -1812,7 +1942,7 @@ __STATIC_FORCEINLINE void HSP_ACC_BiquadCascadeDf2TSetStateBuffer(hsp_engine_con
 }
 
 /**
-  * @brief Direct function to set LMS filter state
+  * @brief Direct function to set LMS filter state.
   * @param hmw          HSP middleware context
   * @param stateId      Identifier of the filter state to set
   * @param inBuffer     Float buffer containing value of state  buffer to set.
@@ -1828,7 +1958,7 @@ __STATIC_FORCEINLINE void HSP_ACC_LmsSetStateBuffer(hsp_engine_context_t *hmw,
 }
 
 /**
-  * @brief Direct function to set IIR Lattice filter state
+  * @brief Direct function to set IIR Lattice filter state.
   * @param hmw          HSP middleware context
   * @param stateId      Identifier of the filter state to set
   * @param inBuffer     Float buffer containing value of state  buffer to set.
@@ -1844,7 +1974,7 @@ __STATIC_FORCEINLINE void HSP_ACC_IirLatticeSetStateBuffer(hsp_engine_context_t 
 }
 
 /**
-  * @brief Direct function to set IIR Df1 filter state
+  * @brief Direct function to set IIR Df1 filter state.
   * @param hmw          HSP middleware context
   * @param stateId      Identifier of the filter state to set
   * @param inBuffer     Float buffer containing value of state  buffer to set.
@@ -1860,7 +1990,7 @@ __STATIC_FORCEINLINE void HSP_ACC_IirDf1SetStateBuffer(hsp_engine_context_t *hmw
 }
 
 /**
-  * @brief Direct function to set IIR 3p3z filter state
+  * @brief Direct function to set IIR 3p3z filter state.
   * @param hmw          HSP middleware context
   * @param stateId      Identifier of the filter state to set
   * @param inBuffer     Float buffer containing value of state  buffer to set.
@@ -1876,7 +2006,7 @@ __STATIC_FORCEINLINE void HSP_ACC_Iir3P3ZSetStateBuffer(hsp_engine_context_t *hm
 }
 
 /**
-  * @brief Direct function to set IIR 2p2z filter state
+  * @brief Direct function to set IIR 2p2z filter state.
   * @param hmw          HSP middleware context
   * @param stateId      Identifier of the filter state to set
   * @param inBuffer     Float buffer containing value of state  buffer to set.
@@ -1892,7 +2022,7 @@ __STATIC_FORCEINLINE void HSP_ACC_Iir2P2ZSetStateBuffer(hsp_engine_context_t *hm
 }
 
 /**
-  * @brief Direct function to get FIR filter state
+  * @brief Direct function to get FIR filter state.
   * @param hmw          HSP middleware context
   * @param stateId      Identifier of the filter state to get
   * @param outBuffer    Float buffer containing value of state  buffer
@@ -1907,7 +2037,7 @@ __STATIC_FORCEINLINE void HSP_ACC_FirGetStateBuffer(hsp_engine_context_t *hmw,
 }
 
 /**
-  * @brief Direct function to get FIR Decimate filter state
+  * @brief Direct function to get FIR Decimate filter state.
   * @param hmw          HSP middleware context
   * @param stateId      Identifier of the filter state to get
   * @param outBuffer    Float buffer containing value of state  buffer
@@ -1922,7 +2052,7 @@ __STATIC_FORCEINLINE void HSP_ACC_FirDecimateGetStateBuffer(hsp_engine_context_t
 }
 
 /**
-  * @brief Direct function to get BiquadCascadedf1 filter state
+  * @brief Direct function to get BiquadCascadedf1 filter state.
   * @param hmw          HSP middleware context
   * @param stateId      Identifier of the filter state to get
   * @param outBuffer    Float buffer containing value of state  buffer
@@ -1937,7 +2067,7 @@ __STATIC_FORCEINLINE void HSP_ACC_BiquadCascadeDf1GetStateBuffer(hsp_engine_cont
 }
 
 /**
-  * @brief Direct function to get BiquadCascadeDf2t filter state
+  * @brief Direct function to get BiquadCascadeDf2t filter state.
   * @param hmw          HSP middleware context
   * @param stateId      Identifier of the filter state to get
   * @param outBuffer    Float buffer containing value of state  buffer
@@ -1952,7 +2082,7 @@ __STATIC_FORCEINLINE void HSP_ACC_BiquadCascadeDf2TGetStateBuffer(hsp_engine_con
 }
 
 /**
-  * @brief Direct function to get LMS  filter state
+  * @brief Direct function to get LMS  filter state.
   * @param hmw          HSP middleware context
   * @param stateId      Identifier of the filter state to get
   * @param outBuffer    Float buffer containing value of state  buffer
@@ -1967,7 +2097,7 @@ __STATIC_FORCEINLINE void HSP_ACC_LmsGetStateBuffer(hsp_engine_context_t *hmw,
 }
 
 /**
-  * @brief Direct function to get IIR Lattice filter state
+  * @brief Direct function to get IIR Lattice filter state.
   * @param hmw          HSP middleware context
   * @param stateId      Identifier of the filter state to get
   * @param outBuffer    Float buffer containing value of state buffer
@@ -1982,7 +2112,7 @@ __STATIC_FORCEINLINE void HSP_ACC_IirLatticeGetStateBuffer(hsp_engine_context_t 
 }
 
 /**
-  * @brief Direct function to get IIR Df1 filter state
+  * @brief Direct function to get IIR Df1 filter state.
   * @param hmw         HSP middleware context
   * @param stateId     Identifier of the filter state to get
   * @param outBuffer   Float buffer containing value of state buffer
@@ -1997,7 +2127,7 @@ __STATIC_FORCEINLINE void HSP_ACC_IirDf1GetStateBuffer(hsp_engine_context_t *hmw
 }
 
 /**
-  * @brief Direct function to get IIR 3p3z filter state
+  * @brief Direct function to get IIR 3p3z filter state.
   * @param hmw          HSP middleware context
   * @param stateId      Identifier of the filter state to get
   * @param outBuffer    Float buffer containing value of state buffer
@@ -2012,7 +2142,7 @@ __STATIC_FORCEINLINE void HSP_ACC_Iir3P3ZGetStateBuffer(hsp_engine_context_t *hm
 }
 
 /**
-  * @brief Direct function to get IIR 2p2z  filter state
+  * @brief Direct function to get IIR 2p2z  filter state.
   * @param hmw          HSP middleware context
   * @param stateId      Identifier of the filter state to get
   * @param outBuffer    Float buffer containing value of state buffer
@@ -2036,7 +2166,7 @@ __STATIC_FORCEINLINE void HSP_ACC_Iir2P2ZGetStateBuffer(hsp_engine_context_t *hm
   * @{
   */
 /**
-  * @brief Direct function to compute a CRC32 on DROM and CROM memory
+  * @brief Direct function to compute a CRC32 on DROM and CROM memory.
   * @param hmw            HSP middleware context
   * @param pState         Pointer of memory where pState[0] = CRC pState[1] = offset
   * @param pCRC           Pointer on crc computed
@@ -2065,11 +2195,11 @@ __STATIC_FORCEINLINE void HSP_ACC_Crc32(hsp_engine_context_t *hmw, uint32_t *pSt
   */
 /**
   * @brief Direct memory transfer function to program HSP DMA in background mode to transfer data from external to
-  *        internal memory
+  *        internal memory.
   * @param hmw          HSP middleware context
   * @param inAddr       Input Buffer Address
   * @param ouAddr       Output Buffer Address
-  * @param nbElem       Number of Elements to proceed
+  * @param nbElem       Number of elements to process
   * @param eltFormat    Source element format to transfer ({0 uint16_t} {1 int16_t} {2 32-bits})
   * @param pingpong     Dest buffer is in ping-pong or single buffer
   * @param dmaChan      DMA channel number
@@ -2092,11 +2222,11 @@ __STATIC_FORCEINLINE void HSP_ACC_BackgroundExt2Int(hsp_engine_context_t *hmw, f
 
 /**
   * @brief Direct memory transfer function to program HSP DMA in background mode to transfer data
-  *        from internal (BRAM) to external (global) memory
+  *        from internal (BRAM) to external (global) memory.
   * @param hmw          HSP middleware context
   * @param inAddr       Input Buffer Address
   * @param ouAddr       Output Buffer Address
-  * @param nbElem       Number of Elements to proceed
+  * @param nbElem       Number of elements to process
   * @param eltFormat    Source element format to transfer ({0 uint16_t} {1 int16_t} {2 32-bits})
   * @param pingpong     Source buffer is in ping-pong or single buffer
   * @param dmaChan      DMA channel number
@@ -2119,7 +2249,7 @@ __STATIC_FORCEINLINE void HSP_ACC_BackgroundInt2Ext(hsp_engine_context_t *hmw, f
 
 /**
   * @brief Direct memory transfer function to suspend/resume background transfer data from external (global)
-  *        to internal (BRAM) memory
+  *        to internal (BRAM) memory.
   * @param hmw        HSP middleware context
   * @param dmaChan    DMA channel number
   * @param flag       Indicate if suspend or resume.
@@ -2143,8 +2273,9 @@ __STATIC_FORCEINLINE void HSP_ACC_BackgroundSuspendResumeExt2Int(hsp_engine_cont
   * Macros
   * @{
   */
+#if defined(HSP_CMD_COUNT_MODE_ADD)
 /**
-  * @brief Direct function to add an immediate value to a global counter
+  * @brief Direct function to add an immediate value to a global counter.
   * @param hmw        MW handle
   * @param cntIdx     Counter index [0,15]
   * @param val        Value to add to counter
@@ -2155,9 +2286,11 @@ __STATIC_FORCEINLINE void HSP_ACC_CounterAdd(hsp_engine_context_t *hmw, uint32_t
   HSP_ACC_Counter_WriteParam((hmw), cntIdx, val, HSP_CMD_COUNT_MODE_ADD);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
 }
+#endif /* HSP_CMD_COUNT_MODE_ADD */
 
+#if defined(HSP_CMD_COUNT_MODE_SET)
 /**
-  * @brief Direct function to set an immediate value to a global counter
+  * @brief Direct function to set an immediate value to a global counter.
   * @param hmw        MW handle
   * @param cntIdx     Counter index [0,15]
   * @param val        Value to add to counter
@@ -2168,19 +2301,10 @@ __STATIC_FORCEINLINE void HSP_ACC_CounterSet(hsp_engine_context_t *hmw, uint32_t
   HSP_ACC_Counter_WriteParam((hmw), cntIdx, val, HSP_CMD_COUNT_MODE_SET);
   HSP_ACC_WAIT_END_OF_DIRECT_COMMAND(hmw);
 }
-
-
-/**
-  * @}
-  */
+#endif /* HSP_CMD_COUNT_MODE_SET */
 
 /**
-  * @defgroup HSP_MODULES_DIRECT_LIB_Exported_Macros_Functions_FWERR HSP Modules Direct Functions FW Error register Command
-  * Macros
-  * @{
-  */
-/**
-  * @brief Direct function to clear FWERR register
+  * @brief Direct function to clear FWERR register.
   * @param hmw         MW handle
   * @retval            FW error cleared
   */

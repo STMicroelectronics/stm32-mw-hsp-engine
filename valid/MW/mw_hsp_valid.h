@@ -33,12 +33,26 @@ uint32_t VALIDATION_GetFirstTestFailure(void);
 
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
-#define VALIDATION_CHECK_FAIL(code)  \
-  {                                  \
+#define VALIDATION_RECORD_FAIL(code)         \
+  do                                         \
+  {                                          \
     VALIDATION_RecordTestFailure((uint32_t)(code)); \
-    printf("failed: %d\n", code);    \
-    return (uint32_t)(code);         \
-  }
+    printf("failed: %d\n", code);          \
+  } while (0)
+
+#define VALIDATION_CHECK_FAIL(code)          \
+  do                                         \
+  {                                          \
+    VALIDATION_RECORD_FAIL(code);            \
+    return (uint32_t)(code);                 \
+  } while (0)
+
+#define VALIDATION_CHECK_FAIL_GOTO(code, label) \
+  do                                            \
+  {                                             \
+    VALIDATION_RECORD_FAIL(code);               \
+    goto label;                                 \
+  } while (0)
 
 /* Literals for tests execution */
 #define VALIDATION_RETURN_TEST_DONE                0    /* Value to be returned when a test has been executed (with or without fails) */
